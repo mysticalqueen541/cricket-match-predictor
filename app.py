@@ -178,33 +178,17 @@ else:
         squads=None
         st.caption("Historical player pool unavailable.")
 
-st.markdown("### Match setup")
-with st.container(border=True,key="pitch_panel"):
-    pitch=st.pills("Pitch type",["Not known","Flat / high-scoring","Pace-friendly","Spin-friendly","Swing / seam","Dry / dusty"],default="Not known",required=True,key="pitch",width="stretch",wrap=True)
-
-c1,c2=st.columns([1.3,1],gap="medium")
-opts=["Not known",a,b] if a!=b else ["Not known",a]
-with c1:
-    with st.container(border=True,key="toss_panel"):
-        toss=st.pills("Toss winner",opts,default="Not known",required=True,key="toss_"+a+"_"+b,width="stretch",wrap=True)
-        decision=st.segmented_control("Decision",["Bat","Field"],default="Bat",required=True,key="decision",disabled=toss=="Not known",width="stretch")
-with c2:
-    with st.container(border=True,key="time_panel"):
-        timing=st.segmented_control("Match time",["Unknown","Day","Night"],default="Night" if (a,b,ground)==DEFAULT else "Unknown",required=True,key="match_time",width="stretch")
-        st.caption("Pitch and match time are scenario details only.")
-
-first=None if toss=="Not known" else toss if decision=="Bat" else b if toss==a else a
-known_chaser=None if first is None else (b if first==a else a)
-with st.container(border=True,key="target_panel"):
-    st.markdown("**Target / chase**")
-    c1,c2=st.columns(2,gap="medium")
-    with c1: target_text=st.text_input("Target runs (optional)",placeholder="e.g. 180",key="target",max_chars=3).strip()
-    target=int(target_text) if target_text.isdigit() and 1<=int(target_text)<=400 else None
-    invalid_target=bool(target_text) and target is None
-    with c2: chosen=st.pills("Chasing team",["Auto / not known",a,b] if a!=b else ["Auto / not known",a],default="Auto / not known",required=True,key="chaser_"+a+"_"+b,width="stretch",wrap=True)
-chasing=known_chaser if chosen=="Auto / not known" else chosen
-conflict=known_chaser is not None and chasing!=known_chaser
-if first is None and chasing is not None: first=b if chasing==a else a
+# Pre-toss forecast: no unknown future match inputs required.
+pitch="Not known"
+timing="Unknown"
+toss="Not known"
+decision="Bat"
+first=None
+chasing=None
+target=None
+chosen="Auto / not known"
+invalid_target=False
+conflict=False
 scenario=(a,b,ground,pitch,toss,decision,timing,target,chosen,tuple(absent[a]),tuple(absent[b]))
 if st.session_state.get("submitted")!=scenario:
     st.session_state.submitted=None
@@ -260,7 +244,7 @@ if valid and st.session_state.get("submitted")==scenario:
                         if chance is not None:
                             card(f"{bowl} chasing {hypothetical}",f'<div class="projected">{chance:.1%}</div>',"Conditional chase chance at projected target.","a" if bowl==a else "b")
         else: st.caption("The conditional result is shown in the winner card above.")
-        st.caption(f"Scenario: {pitch} pitch · {timing} match · {sum(len(x) for x in absent.values())} marked unavailable. Pitch/time and absences are not used to change the team probability.")
+        st.caption(f"Pre-toss forecast · {sum(len(x) for x in absent.values())} marked unavailable. Availability affects player evidence only, not team win probability.")
         st.markdown("### What drives the prediction")
         from features import LABELS
         factors=sorted(result.get("explanations",[]),key=lambda x:abs(x["probability_change_pp"]),reverse=True)
@@ -283,4 +267,4 @@ elif valid:
 st.caption("Cricsheet, BCCI and Cricbuzz · Data before 27 December 2026 · Coverage is partial.")
 if valid and st.session_state.get("submitted")==scenario:
     st.markdown("### How the predictions work")
-    st.caption("Team strength, recent form and venue drive the pre-match model. Batting order and target use separately tested prediction models. Pitch type, match time and availability are contextual choices; no invented probability adjustments. Predictions are estimates.")
+    st.caption("Team strength, recent form and venue drive the pre-toss model. First-innings totals and conditional chase scenarios use separate models. Player records are historical evidence, not individual performance forecasts. Predictions are estimates.")
