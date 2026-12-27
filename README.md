@@ -123,19 +123,19 @@ python predict.py
 
 ### Streamlit Community Cloud
 
-Deploy the main branch with main file path `app.py` and Python 3.12. The hosted dashboard uses the smaller `requirements.txt` and does not train on startup. It loads the verified pre-match forecast in `artifacts/prediction.json`, and only imports native XGBoost (`artifacts/model.ubj`) for changed team/venue scenarios. The four dashboard sections render individually on demand. The dataset hash, forecast metadata, model hash and original fixture are verified before serving predictions. The selected model and probabilities are unchanged.
+Deploy the main branch with main file path `app.py` and Python 3.12. The hosted dashboard uses the smaller `requirements.txt` and does not train on startup. It loads the verified pre-match forecast in `artifacts/prediction.json`, and only imports native XGBoost (`artifacts/model.ubj`) for changed team/venue scenarios. The three dashboard pages render individually on demand. The dataset hash, forecast metadata, model hash and original fixture are verified before serving predictions. The selected model and probabilities are unchanged.
 
 If Community Cloud remains on “Your app is in the oven”, inspect Manage app → logs for package installation or launch errors. Reboot the app after the new GitHub commit is pulled; do not repeatedly redeploy while dependencies are installing.
 
 For scraping, retraining or running the full offline tests, first install `python -m pip install -r requirements-training.txt`. Training exports a fresh prediction report and native XGBoost artifact when XGBoost is selected. The original joblib remains available for offline code. A future non-XGBoost selection requires training dependencies for interactive inference.
 
-The dashboard uses a navy, blue, and gold sports analytics theme, aligned probability cards, equal-height metric tiles, green/red form markers, interactive Plotly charts, and a source breakdown. `assets/dashboard.css` controls the presentation and `.streamlit/config.toml` defines the theme. The model and source data are unchanged.
+The dashboard uses a navy, blue, and gold sports analytics theme, aligned probability cards, equal-height metric tiles, green/red form markers, interactive Plotly charts, and downloadable Instagram cards. `assets/dashboard.css` controls the presentation and `.streamlit/config.toml` defines the theme. The model and source data are unchanged.
 
 ```powershell
 python -m streamlit run app.py
 ```
 
-Open the local URL printed in the terminal (usually http://localhost:8501). The app defaults to IND–SL at Pune. Sidebar allows other teams and venue labels at the same prediction date. The default forecast loads directly from the verified training output; alternate scenarios use the same fitted XGBoost model in native format. You can view win probabilities, Elo benchmark, recent form, venue sample sizes, feature sensitivity, global permutation importance, calibration plot, and model/data exports. If data or model is missing or the dataset has changed since training, the dashboard refuses to show a prediction.
+Open the local URL printed in the terminal (usually http://localhost:8501). The app defaults to IND–SL at Pune. Sidebar allows other teams and venue labels at the same prediction date. The default forecast loads directly from the verified training output; alternate scenarios use the same fitted XGBoost model in native format. The three pages show the match winner pick, recent form and head-to-head graphs, detailed match and venue statistics, and a short plain-English methodology. Three downloadable 1080×1350 Instagram cards show one prediction and two supporting statistics. The original model evaluation remains available in a technical-details expander and all training artifacts remain in the repository. If data or model is missing or the dataset has changed since training, the dashboard refuses to show a prediction.
 
 ## 5. Modeling details
 

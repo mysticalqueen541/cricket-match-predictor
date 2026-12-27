@@ -20,7 +20,7 @@ class DashboardTests(unittest.TestCase):
         self.assertFalse(app.error)
         forecast=load_dashboard_data()["forecast"]
         self.assertTrue(any(f'{forecast["probability_a"]:.2%}' in m.value for m in app.markdown))
-        for section in ["Prediction drivers","Model performance","Data & methodology","Team form"]:
+        for section in ["Match stats","How it works","Match prediction"]:
             app.radio[0].set_value(section).run()
             self.assertFalse(app.exception)
             self.assertFalse(app.error)
