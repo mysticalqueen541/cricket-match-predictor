@@ -136,7 +136,7 @@ def supporting_records(matches,a,b,ground,squads,absent):
         st.markdown("**Head-to-head**")
         pair=matches[((matches.team_a==a)&(matches.team_b==b))|((matches.team_a==b)&(matches.team_b==a))].sort_values(["date","match_id"])
         if len(pair):
-            wa=int((pair.winner==a).sum());wb=len(pair)-wa
+            wa=int((pair.winner==a).sum());wb=int((pair.winner==b).sum())
             st.markdown(f'<div class="prob-row compact"><div><span>{escape(a)}</span><strong class="blue">{wa} wins</strong></div><div><span>{escape(b)}</span><strong class="gold">{wb} wins</strong></div></div><div class="prob-track"><div class="blue-fill" style="width:{100*wa/len(pair):.6f}%"></div><div class="gold-fill" style="width:{100*wb/len(pair):.6f}%"></div></div>',unsafe_allow_html=True)
             st.markdown("**Recent head-to-head results**")
             plain_table(pair[["date","winner","venue"]].tail(5).iloc[::-1].rename(columns={"date":"Date","winner":"Winner","venue":"Venue"}))
@@ -159,25 +159,6 @@ with st.container(border=True):
     if (a,b,ground)==DEFAULT: st.caption("India vs Sri Lanka · 3rd T20I · 27 December 2026 · Pune")
 squads=published if {a,b}=={TEAM_A,TEAM_B} else None
 absent={a:[],b:[]}
-if squads:
-    for col,t,side in zip(st.columns(2,gap="medium"),[a,b],["a","b"]):
-        with col:
-            with st.container(border=True,key="squad_"+side):
-                absent[t]=st.pills(f"{t} · mark unavailable players",list(squads[t]),selection_mode="multi",default=[],key="absent_"+t,width="stretch",wrap=True)
-    st.caption("Unavailable players are excluded from player analysis. Squad impact on win probability is not trained.")
-else:
-    st.caption("Historical player pool, not a confirmed squad. Availability selections affect displayed player evidence only.")
-    try:
-        pool=evidence_data(matches,report["data_sha256"])[0]
-        squads={t:{str(n):str(n) for n in sorted(pool.loc[pool.team==t,"player"].dropna().unique())} for t in {a,b}}
-        for col,t,side in zip(st.columns(2),[a,b],["a","b"]):
-            with col:
-                if squads[t]:
-                    absent[t]=st.pills(f"{t} · historical players unavailable",list(squads[t]),selection_mode="multi",default=[],key="historical_absent_"+side+"_"+t,width="stretch",wrap=True) or []
-    except Exception:
-        squads=None
-        st.caption("Historical player pool unavailable.")
-
 # Pre-toss forecast: no unknown future match inputs required.
 pitch="Not known"
 timing="Unknown"
@@ -244,7 +225,7 @@ if valid and st.session_state.get("submitted")==scenario:
                         if chance is not None:
                             card(f"{bowl} chasing {hypothetical}",f'<div class="projected">{chance:.1%}</div>',"Conditional chase chance at projected target.","a" if bowl==a else "b")
         else: st.caption("The conditional result is shown in the winner card above.")
-        st.caption(f"Pre-toss forecast · {sum(len(x) for x in absent.values())} marked unavailable. Availability affects player evidence only, not team win probability.")
+        st.caption("Pre-toss forecast · historical data only.")
         st.markdown("### What drives the prediction")
         from features import LABELS
         factors=sorted(result.get("explanations",[]),key=lambda x:abs(x["probability_change_pp"]),reverse=True)
