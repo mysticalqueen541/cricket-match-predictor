@@ -97,7 +97,10 @@ def supporting_records(matches,a,b,ground,squads,absent):
                 rows=rows[rows.balls>=12].copy()
                 rows["SR"]=(100*rows.runs/rows.balls).round(1)
                 rows["Matchup"]=rows.apply(lambda r: "Limited sample" if r.balls<24 else "Bowler advantage" if r.dismissals>=3 and r.SR<130 else "Batter advantage" if r.SR>=150 and r.dismissals/r.balls<=0.05 else "Contested",axis=1) if len(rows) else pd.Series(dtype=str)
-                plain_table(rows.sort_values(["balls","dismissals"],ascending=False).head(5)[["batter","bowler","runs","balls","dismissals","SR","Matchup"]].rename(columns={"batter":"Batter","bowler":"Bowler","runs":"Runs","balls":"Balls","dismissals":"Outs"}))
+                if rows.empty: st.caption("No recorded matchups meeting the minimum sample.")
+                for r in rows.sort_values(["balls","dismissals"],ascending=False).head(4).itertuples(index=False):
+                    metrics=[("Runs",r.runs),("Balls",r.balls),("Outs",r.dismissals),("Strike rate",r.SR)]
+                    st.markdown('<div class="battle-tile"><div class="battle-kind">'+escape(str(r.Matchup))+'</div><div class="battle-names">'+escape(str(r.batter))+' <span>vs</span> '+escape(str(r.bowler))+'</div><div class="battle-metrics">'+''.join(f'<div><strong>{escape(str(v))}</strong><span>{escape(k)}</span></div>' for k,v in metrics)+'</div></div>',unsafe_allow_html=True)
     st.markdown("### Supporting match evidence")
     st.caption("Supporting historical records, not predicted player performance. Partial coverage.")
     for col,t,side in zip(st.columns(2),[a,b],["a","b"]):
@@ -151,11 +154,19 @@ teams=sorted(set(matches.team_a)|set(matches.team_b))
 grounds=sorted(set(matches.venue)|{VENUE})
 st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Predictor</h1></header>',unsafe_allow_html=True)
 published=load_series()["squads"]
-with st.container(border=True):
-    left,right,venue_col=st.columns(3)
-    with left: a=st.selectbox("Team A",teams,index=teams.index(TEAM_A),key="team_a_picker")
-    with right: b=st.selectbox("Team B",teams,index=teams.index(TEAM_B),key="team_b_picker")
-    with venue_col: ground=st.selectbox("Venue",grounds,index=grounds.index(VENUE),key="venue_picker")
+left,versus,right=st.columns([5,1,5],gap="small")
+with left:
+    with st.container(border=True,key="team_a_panel"):
+        st.markdown('<div class="team-kicker blue">TEAM A</div>',unsafe_allow_html=True)
+        a=st.selectbox("Team A",teams,index=teams.index(TEAM_A),key="team_a_picker",label_visibility="collapsed")
+with versus:
+    st.markdown('<div class="versus-mark">VS</div>',unsafe_allow_html=True)
+with right:
+    with st.container(border=True,key="team_b_panel"):
+        st.markdown('<div class="team-kicker gold">TEAM B</div>',unsafe_allow_html=True)
+        b=st.selectbox("Team B",teams,index=teams.index(TEAM_B),key="team_b_picker",label_visibility="collapsed")
+with st.container(border=True,key="venue_panel"):
+    ground=st.selectbox("Venue",grounds,index=grounds.index(VENUE),key="venue_picker")
     if (a,b,ground)==DEFAULT: st.caption("India vs Sri Lanka · 3rd T20I · 27 December 2026 · Pune")
 squads=published if {a,b}=={TEAM_A,TEAM_B} else None
 absent={a:[],b:[]}
@@ -233,7 +244,9 @@ if valid and st.session_state.get("submitted")==scenario:
         for factor in factors:
             delta=float(factor["probability_change_pp"])
             fav=a if delta>0 else b if delta<0 else "Neither"
-            st.markdown(f"**{LABELS.get(factor['feature'],factor['feature'])}** · {delta:+.1f} percentage points · Favours {fav}")
+            colour="#61d6ff" if delta>0 else "#ffba73" if delta<0 else "#8397aa"
+            maximum=max([abs(float(x["probability_change_pp"])) for x in factors]+[0.01])
+            st.markdown(f'<div class="factor-line"><span>{escape(LABELS.get(factor["feature"],factor["feature"]))}</span><strong>{escape(fav)} · {delta:+.1f} pp</strong></div><div class="factor-track"><div style="width:{100*abs(delta)/maximum:.2f}%;background:{colour}"></div></div>',unsafe_allow_html=True)
         st.markdown("### Match analysis")
         favourite=a if primary>.5 else b if primary<.5 else "Neither team"
         st.write(f"{favourite} has the higher estimated winning chance ({max(primary,1-primary):.1%})." if primary!=.5 else "The model gives both teams equal winning chances.")
