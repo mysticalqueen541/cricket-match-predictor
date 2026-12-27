@@ -105,9 +105,9 @@ def supporting_records(matches,a,b,ground,squads,absent):
             with st.container(border=True,key="analysis_"+side):
                 st.markdown(f"**{escape(t)}**")
                 rows=matches[(matches.team_a==t)|(matches.team_b==t)].sort_values(["date","match_id"])
-                recent=rows.tail(10);year=rows[rows.date.map(lambda d:d.year)==2025]
+                recent=rows.tail(10);last3=rows.tail(3);last5=rows.tail(5);year=rows[rows.date.map(lambda d:d.year)==2025]
                 ch=c[c.chasing==t]
-                metrics=[("Win rate since 2022",rate((rows.winner==t).sum(),len(rows))),("Chase win rate",rate((ch.winner==t).sum(),len(ch))),("Recent form · last 10",rate((recent.winner==t).sum(),len(recent))),("2025 win rate",rate((year.winner==t).sum(),len(year)))]
+                metrics=[("Win rate since 2022",rate((rows.winner==t).sum(),len(rows))),("Chase win rate",rate((ch.winner==t).sum(),len(ch))),("Last 3 wins",rate((last3.winner==t).sum(),len(last3))),("Last 5 wins",rate((last5.winner==t).sum(),len(last5))),("Recent form · last 10",rate((recent.winner==t).sum(),len(recent))),("2025 win rate",rate((year.winner==t).sum(),len(year)))]
                 st.markdown('<div class="evidence-grid">'+''.join(f'<div><span>{escape(k)}</span><strong>{escape(val)}</strong></div>' for k,val in metrics)+'</div>',unsafe_allow_html=True)
                 pr=player_rows(p,t,squads,absent[t])
                 bat=pr[pr.balls_faced>0].sort_values(["runs","balls_faced"],ascending=False).head(5).copy()
@@ -248,10 +248,20 @@ if valid and st.session_state.get("submitted")==scenario:
         else:
             score_panel(model,h,first,chasing,ground,"a" if first==a else "b")
         st.markdown("### Chase prediction")
-        if target is None: st.caption("Enter a target and chasing team to predict the chase.")
+        if target is None:
+            st.caption("Conditional chase chances at projected first-innings totals plus one run.")
+            for col,bat,bowl in zip(st.columns(2),[a,b],[b,a]):
+                with col:
+                    if first is not None and bat!=first: continue
+                    projection=score_prediction(model,h,bat,bowl,ground)
+                    if projection is not None:
+                        hypothetical=projection[0]+1
+                        chance=chase_prediction(model,h,bat,bowl,ground,hypothetical)
+                        if chance is not None:
+                            card(f"{bowl} chasing {hypothetical}",f'<div class="projected">{chance:.1%}</div>',"Conditional chase chance at projected target.","a" if bowl==a else "b")
         else: st.caption("The conditional result is shown in the winner card above.")
         st.caption(f"Scenario: {pitch} pitch · {timing} match · {sum(len(x) for x in absent.values())} marked unavailable. Pitch/time and absences are not used to change the team probability.")
-        st.markdown("### Prediction breakdown")
+        st.markdown("### What drives the prediction")
         from features import LABELS
         factors=sorted(result.get("explanations",[]),key=lambda x:abs(x["probability_change_pp"]),reverse=True)
         st.caption("Pre-match model sensitivity: change in Team A probability when each feature is neutralised separately. Not additive.")
