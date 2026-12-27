@@ -124,9 +124,16 @@ def main():
             "coverage_note":"Completeness is not guaranteed; audit annual counts and scorecards.",
             "split_dates":{"warmup":"2022","train":"2023–2025","validation":"2026 Jan–Jun","test":"2026 Jul–26 Dec"},
             "test_note":"Test metrics are from frozen training-period estimators; final estimator refitted on all eligible data."}
+    if best == "XGBoost":
+        native_path=ARTIFACTS/"model.ubj"
+        model.get_booster().save_model(str(native_path))
+        report["native_model_sha256"]=hashlib.sha256(native_path.read_bytes()).hexdigest()
     joblib.dump({"model":model,"report":report,"features":FEATURES,"metrics":metrics,"importance":importance,
                  "test_predictions":predictions},BUNDLE)
     (ARTIFACTS/"report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    from predict import prediction
+    forecast=prediction({"model":model,"report":report},matches)
+    (ARTIFACTS/"prediction.json").write_text(json.dumps(forecast,indent=2),encoding="utf-8")
     print(metrics.to_string(index=False))
     print("Selected:",best,"| Bundle:",BUNDLE)
 if __name__=="__main__":

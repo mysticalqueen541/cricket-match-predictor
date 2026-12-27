@@ -31,7 +31,6 @@ Quick start: clone this repository (or download its ZIP), open it in VS Code, in
 
 ```powershell
 python -m pip install -r requirements.txt
-python predict.py
 python -m streamlit run app.py
 ```
 
@@ -46,7 +45,7 @@ For data recreation, run the Cricsheet importer with the official archive and th
 3. Open Terminal → New Terminal. Use the same interpreter for each command. No virtual environment is required.
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-training.txt
 python -m unittest discover -s tests -v
 ```
 
@@ -122,13 +121,21 @@ python predict.py
 
 ## 4. Launch the dashboard
 
+### Streamlit Community Cloud
+
+Deploy the main branch with main file path `app.py` and Python 3.12. The hosted dashboard uses the smaller `requirements.txt` and does not train on startup. It loads the verified pre-match forecast in `artifacts/prediction.json`, and only imports native XGBoost (`artifacts/model.ubj`) for changed team/venue scenarios. The four dashboard sections render individually on demand. The dataset hash, forecast metadata, model hash and original fixture are verified before serving predictions. The selected model and probabilities are unchanged.
+
+If Community Cloud remains on “Your app is in the oven”, inspect Manage app → logs for package installation or launch errors. Reboot the app after the new GitHub commit is pulled; do not repeatedly redeploy while dependencies are installing.
+
+For scraping, retraining or running the full offline tests, first install `python -m pip install -r requirements-training.txt`. Training exports a fresh prediction report and native XGBoost artifact when XGBoost is selected. The original joblib remains available for offline code. A future non-XGBoost selection requires training dependencies for interactive inference.
+
 The dashboard uses a navy, blue, and gold sports analytics theme, aligned probability cards, equal-height metric tiles, green/red form markers, interactive Plotly charts, and a source breakdown. `assets/dashboard.css` controls the presentation and `.streamlit/config.toml` defines the theme. The model and source data are unchanged.
 
 ```powershell
 python -m streamlit run app.py
 ```
 
-Open the local URL printed in the terminal (usually http://localhost:8501). The app defaults to IND–SL at Pune. Sidebar allows other teams and venue labels at the same prediction date. You can view win probabilities, Elo benchmark, recent form, venue sample sizes, feature sensitivity, global permutation importance, calibration plot, and model/data exports. If data or model is missing or the dataset has changed since training, the dashboard refuses to show a prediction.
+Open the local URL printed in the terminal (usually http://localhost:8501). The app defaults to IND–SL at Pune. Sidebar allows other teams and venue labels at the same prediction date. The default forecast loads directly from the verified training output; alternate scenarios use the same fitted XGBoost model in native format. You can view win probabilities, Elo benchmark, recent form, venue sample sizes, feature sensitivity, global permutation importance, calibration plot, and model/data exports. If data or model is missing or the dataset has changed since training, the dashboard refuses to show a prediction.
 
 ## 5. Modeling details
 
@@ -159,7 +166,9 @@ cricket_prediction/
   features.py            Chronological state and Elo engine
   train_model.py         Training, model selection, evaluation
   predict.py             Final match forecast and local explanation
-  requirements.txt       Python dependencies
+  requirements.txt       Lean hosted dashboard dependencies
+  requirements-training.txt  Full training, scraping and test dependencies
+  dashboard_data.py      Verified read-only artifacts and lazy native model
   supplement_latest.py   Verified BCCI match supplement
   supplement_afghanistan.py  Verified Cricbuzz Afghanistan ledger merge
   tests/test_pipeline.py Offline tests; synthetic fixtures only

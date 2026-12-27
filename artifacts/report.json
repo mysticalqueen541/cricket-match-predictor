@@ -67,5 +67,6 @@
     "validation": "2026 Jan\u2013Jun",
     "test": "2026 Jul\u201326 Dec"
   },
-  "test_note": "Test metrics are from frozen training-period estimators; final estimator refitted on all eligible data."
+  "test_note": "Test metrics are from frozen training-period estimators; final estimator refitted on all eligible data.",
+  "native_model_sha256": "006f7148b4ebf64fcfd93e50e2223096bc0cbec2db44f0f90f4ad0919922539e"
 }

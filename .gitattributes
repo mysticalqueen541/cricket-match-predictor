@@ -4,3 +4,5 @@ artifacts/*.joblib binary
 *.py text eol=lf
 *.css text eol=lf
 *.toml text eol=lf
+
+artifacts/*.ubj binary

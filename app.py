@@ -1,12 +1,16 @@
 """The Cricket Decoded — responsive, source-transparent T20I analytics dashboard."""
 from html import escape
+import os
+
+# Keep hosted CPU inference bounded; never train models on app startup.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 import pandas as pd
-import plotly.express as px
 import streamlit as st
 
 from config import ROOT, TARGET, TEAM_A, TEAM_B, VENUE
-from predict import load, prediction
+from dashboard_data import load_dashboard_data, load_scenario_model
 from features import LABELS
 
 BLUE, GOLD, TEAL, RED, NAVY = "#245DD8", "#D79A28", "#168B78", "#C95066", "#13243C"
@@ -17,6 +21,21 @@ st.set_page_config(page_title="The Cricket Decoded | T20I Predictor", layout="wi
 st.markdown(f"<style>{(ROOT / 'assets/dashboard.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
 
+@st.cache_data(show_spinner=False)
+def cached_dashboard():
+    return load_dashboard_data()
+
+@st.cache_resource(show_spinner=False)
+def cached_model(report):
+    return load_scenario_model(report)
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def cached_prediction(a, b, ground, _data, data_hash, model_hash):
+    from predict import prediction
+    report = _data["report"]
+    model = cached_model(report)
+    return prediction({"model":model,"report":report},_data["matches"],a,b,ground)
+
 def chart(fig, height=330):
     fig.update_layout(height=height, font=dict(family="Arial, sans-serif", color=NAVY, size=12),
                       paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
@@ -25,15 +44,16 @@ def chart(fig, height=330):
                       hoverlabel=dict(bgcolor="white", font_color=NAVY))
     fig.update_xaxes(gridcolor="#E5EBF4", zerolinecolor="#A9B7CC", automargin=True)
     fig.update_yaxes(gridcolor="#E5EBF4", zerolinecolor="#A9B7CC", automargin=True)
-    st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
+    st.plotly_chart(fig, width="stretch", config={"displaylogo": False})
 
 
 try:
-    bundle, matches = load()
+    bundle = cached_dashboard()
+    matches = bundle["matches"]
 except Exception as exc:
     st.title("The Cricket Decoded")
     st.warning("No valid trained model is available. No forecast is shown.")
-    st.code("python -m pip install -r requirements.txt\npython train_model.py\npython -m streamlit run app.py", language="bash")
+    st.code("python -m pip install -r requirements-training.txt\npython train_model.py\npython -m streamlit run app.py", language="bash")
     st.caption(str(exc))
     st.stop()
 
@@ -53,13 +73,17 @@ st.sidebar.caption(TARGET.strftime("%d %B %Y") + " · Pre-match only")
 st.sidebar.markdown("**Data coverage**")
 st.sidebar.caption(f"{report['match_count']:,} decisive men's T20Is · through {report['max_date']}")
 st.sidebar.caption("No toss, lineup, pitch or weather inputs.")
-try:
-    result = prediction(bundle, matches, a, b, ground)
-except ValueError as exc:
-    st.error(str(exc))
-    st.stop()
-
 default = (a, b, ground) == (TEAM_A, TEAM_B, VENUE)
+try:
+    if default:
+        # Show the actual previously computed forecast immediately.
+        result = bundle["forecast"]
+    else:
+        with st.spinner("Calculating the selected match scenario…"):
+            result = cached_prediction(a,b,ground,bundle,report["data_sha256"],report.get("native_model_sha256", report["selected_model"]))
+except Exception as exc:
+    st.error(f"Unable to calculate the requested scenario: {exc}")
+    st.stop()
 date_label = TARGET.strftime("%d %B %Y")
 subtitle = f"3rd men's T20I · {date_label} · Maharashtra Cricket Association Stadium, Pune" if default else f"Men's T20I scenario · {date_label} · {escape(ground)}"
 st.markdown(f'<div class="hero"><div class="brand">The Cricket Decoded / Match prediction</div><h1>{escape(a)} vs {escape(b)}</h1><p>{subtitle}</p></div>', unsafe_allow_html=True)
@@ -88,8 +112,8 @@ if report["warnings"]:
             st.warning(warning)
         st.write("Actual sources are documented in the Data & methodology tab; ESPNcricinfo was not accessible for the supplied dataset.")
 
-overview, explain, validation, data = st.tabs(["Team form", "Prediction drivers", "Model performance", "Data & methodology"])
-with overview:
+section = st.radio("Dashboard section", ["Team form", "Prediction drivers", "Model performance", "Data & methodology"], horizontal=True, label_visibility="collapsed")
+if section == "Team form":
     st.subheader("Team strengths")
     c1,c2,c3 = st.columns(3)
     c1.metric(f"{a} Elo", f"{result['team_a_elo']:.1f}")
@@ -107,7 +131,7 @@ with overview:
                 st.caption(f"{(hist.Result=='W').sum()} wins in {len(hist)} decisive matches · oldest to latest")
                 pills="".join(f'<span class="form-pill form-{"win" if v=="W" else "loss"}">{v}</span>' for v in hist.Result)
                 st.markdown(f'<div class="form-strip">{pills}</div>',unsafe_allow_html=True)
-                st.dataframe(hist[["date","Opponent","venue","Result"]].rename(columns={"date":"Date","venue":"Venue"}).iloc[::-1],hide_index=True,use_container_width=True)
+                st.dataframe(hist[["date","Opponent","venue","Result"]].rename(columns={"date":"Date","venue":"Venue"}).iloc[::-1],hide_index=True,width="stretch")
     pair = matches[((matches.team_a==a)&(matches.team_b==b))|((matches.team_a==b)&(matches.team_b==a))].tail(10)
     st.subheader("Head-to-head & venue")
     c1,c2,c3=st.columns(3)
@@ -116,7 +140,8 @@ with overview:
     c3.metric("H2H fixtures", len(pair))
     st.caption(f"Venue sample: {a} {result['venue_a_matches']} matches; {b} {result['venue_b_matches']} matches. Small samples are shrunk toward 50%.")
 
-with explain:
+if section == "Prediction drivers":
+    import plotly.express as px
     st.subheader("What moves the prediction?")
     details=pd.DataFrame(result["explanations"])
     details["feature"]=details.feature.map(LABELS)
@@ -135,9 +160,10 @@ with explain:
                  color_discrete_sequence=[TEAL],labels={"log_loss_increase":"Increase in held-out log loss","feature":""}),410)
     st.caption("Permutation importance on the frozen test period. Negative values are possible.")
     with st.expander("Raw pre-match features"):
-        st.dataframe(pd.DataFrame({"Feature":[LABELS[k] for k in result["features"]],"Value":list(result["features"].values())}),hide_index=True,use_container_width=True)
+        st.dataframe(pd.DataFrame({"Feature":[LABELS[k] for k in result["features"]],"Value":list(result["features"].values())}),hide_index=True,width="stretch")
 
-with validation:
+if section == "Model performance":
+    import plotly.express as px
     st.subheader("Chronological backtest")
     st.caption("2022 warm-up → 2023–2025 training → Jan–Jun 2026 validation → Jul–26 Dec 2026 test")
     test_metrics=metrics[metrics.split=="test"].copy()
@@ -157,7 +183,7 @@ with validation:
         fig.update_layout(showlegend=False)
         fig.update_xaxes(rangemode="tozero")
         chart(fig,290)
-    st.dataframe(metrics.round(4),hide_index=True,use_container_width=True)
+    st.dataframe(metrics.round(4),hide_index=True,width="stretch")
     st.caption("Selection uses minimum validation log loss among ML candidates. The held-out test estimators were frozen; the final forecast model was refitted after evaluation.")
     st.subheader("Calibration")
     test=bundle["test_predictions"].copy()
@@ -172,7 +198,8 @@ with validation:
     st.caption("Marker size represents number of held-out matches in a probability bin.")
     st.download_button("Download evaluation CSV",metrics.to_csv(index=False),"metrics.csv","text/csv")
 
-with data:
+if section == "Data & methodology":
+    import plotly.express as px
     st.subheader("Dataset coverage")
     by_year=matches.assign(year=matches.date.map(lambda x:str(x.year))).copy()
     by_year["Provider"]=by_year.source.map(lambda s:"Cricbuzz" if "cricbuzz.com" in s else "BCCI" if "bcci.tv" in s else "Cricsheet" if s=="Cricsheet" else "Other")
@@ -182,7 +209,7 @@ with data:
         col.metric(provider,f"{n:,}")
     counts=by_year.groupby(["year","Provider"]).size().reset_index(name="Matches")
     chart(px.bar(counts,x="year",y="Matches",color="Provider",barmode="stack",color_discrete_map={"Cricsheet":BLUE,"Cricbuzz":GOLD,"BCCI":TEAL},labels={"year":"Year"}),330)
-    st.dataframe(matches.tail(25),hide_index=True,use_container_width=True)
+    st.dataframe(matches.tail(25),hide_index=True,width="stretch")
     st.download_button("Download cleaned matches CSV",matches.to_csv(index=False),"matches.csv","text/csv")
     st.subheader("Methodology")
     st.markdown("Same-day batch Elo (K=32), last 5/10 decisive-match form, head-to-head, venue form, experience and capped rest days. Features use strictly earlier dates; team orientation is augmented and predictions symmetrized.")

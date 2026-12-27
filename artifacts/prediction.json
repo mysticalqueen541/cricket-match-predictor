@@ -1,4 +1,6 @@
 {
+  "data_sha256": "9da42c317fe14b4029131753cf985a029abe6fcf607d45478118016b9f2513ab",
+  "selected_model": "XGBoost",
   "team_a": "India",
   "team_b": "Sri Lanka",
   "venue": "Pune",

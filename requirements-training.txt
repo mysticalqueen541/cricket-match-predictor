@@ -1,0 +1,4 @@
+-r requirements.txt
+scikit-learn==1.8.0
+lxml>=4.9,<7
+joblib==1.5.3
