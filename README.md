@@ -135,7 +135,11 @@ The new match centre uses dark navy panels, cyan and amber team accents, side-by
 python -m streamlit run app.py
 ```
 
-Open the local URL printed in the terminal (usually http://localhost:8501). Match Predictor shows side-by-side team records, last-5 and last-10 form, 2026 wins/losses, venue records and the head-to-head score and recent meetings. Choose two distinct teams and a venue, then use Predict match winner when changing the scenario. The default India–Sri Lanka forecast appears immediately from the verified artifact; no training or scraping occurs at startup. Other match-ups are hypothetical. Team Ratings computes the exact historical team ratings used by the model, with a minimum match-count filter (not official ICC rankings). Match Records shows yearly win rates, rolling recent form and match history for the selected teams. Methodology, model evaluation and source downloads are available in an expandable section. No player, toss, pitch, innings or live-score statistics are fabricated. All training artifacts and data are unchanged.
+Open the local URL printed in the terminal (usually http://localhost:8501). Match Predictor shows side-by-side team records, last-5 and last-10 form, 2026 wins/losses, venue records and the head-to-head score and recent meetings. Choose two distinct teams and a venue, then use Predict match winner when changing the scenario. The default India–Sri Lanka forecast appears immediately from the verified artifact; no training or scraping occurs at startup. Other match-ups are hypothetical. Team Ratings computes the exact historical team ratings used by the model, with a minimum match-count filter (not official ICC rankings). Match Records shows yearly win rates, rolling recent form and match history for the selected teams. Methodology, model evaluation and source downloads are available in an expandable section. The Match Predictor also shows actual 2026 batting and bowling leaders, batting-first and chasing win rates, and historical venue scoring. These are descriptive statistics, not model inputs or confirmed playing XIs. No toss forecast, pitch conditions or live scores are inferred. All training artifacts and model data are unchanged.
+
+### Ball-by-ball statistics
+
+The supplemental CSVs were generated from the [official Cricsheet men's T20I JSON archive](https://cricsheet.org/downloads/t20s_male_json.zip) by matching the 2,458 Cricsheet match IDs already in the training dataset, checking date, teams and winner. The player tables cover 577 recorded 2026 matches; venue and innings-order tables cover 2,274 standard 20-over matches (excluding DLS, revised targets and ties). Afghanistan and manually supplemented BCCI results lack ball-by-ball coverage. All records are strictly before 27 December 2026. To rebuild, download the archive and run `python build_cricket_insights.py /path/to/t20s_male_json.zip`. No downloads or scraping are performed at app startup.
 
 ## 5. Modeling details
 
@@ -163,6 +167,7 @@ cricket_prediction/
   .streamlit/config.toml Dashboard theme
   config.py              Paths, date bounds and fixture
   collect_data.py        ESPN importer + offline and Cricsheet paths
+  build_cricket_insights.py  Rebuild descriptive player/venue/innings CSVs
   features.py            Chronological state and Elo engine
   train_model.py         Training, model selection, evaluation
   predict.py             Final match forecast and local explanation

@@ -1,5 +1,7 @@
 """Test saved probabilities, match-centre cards, ratings, and scenarios."""
 import json
+import hashlib
+import pandas as pd
 import unittest
 from streamlit.testing.v1 import AppTest
 from dashboard_data import load_dashboard_data,load_scenario_model
@@ -39,6 +41,20 @@ class DashboardTests(unittest.TestCase):
         sl=table[table.Team==TEAM_B].iloc[0]
         self.assertEqual(india.Rating,round(data["forecast"]["team_a_elo"]))
         self.assertEqual(sl.Rating,round(data["forecast"]["team_b_elo"]))
+
+    def test_cricket_insights_coverage(self):
+        path=ROOT/'data'/'processed'
+        meta=json.loads((path/'cricket_insights.json').read_text())
+        self.assertEqual(meta['match_data_sha256'],hashlib.sha256((path/'matches.csv').read_bytes()).hexdigest())
+        matches=pd.read_csv(path/'matches.csv')
+        self.assertEqual(meta['cricsheet_matches_checked'],sum(matches.source=='Cricsheet'))
+        venue=pd.read_csv(path/'venue_context.csv')
+        self.assertEqual(venue.matches.sum(),meta['standard_venue_matches'])
+        self.assertTrue((venue.matches==venue.bat_first_wins+venue.chase_wins).all())
+        players=pd.read_csv(path/'player_leaders_2026.csv')
+        self.assertIn(TEAM_A,players.team.values)
+        self.assertIn(TEAM_B,players.team.values)
+        self.assertNotIn('Afghanistan',players.team.values)
 
     def test_changed_selection_requires_prediction(self):
         app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()

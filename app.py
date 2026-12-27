@@ -1,5 +1,6 @@
 """The Cricket Decoded: T20I match centre, based only on recorded results."""
 from html import escape
+import json
 import os
 os.environ.setdefault("OMP_NUM_THREADS","1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
@@ -38,6 +39,63 @@ def ratings_table(_matches,data_hash):
         count=len(rows); won=wins(rows,team)
         records.append({"Team":team,"Rating":float(state.elo[team]),"Matches":count,"Wins":won,"Losses":count-won,"Win rate":won/count})
     return pd.DataFrame(records).sort_values(["Rating","Team"],ascending=[False,True]).reset_index(drop=True)
+
+
+@st.cache_data(show_spinner=False)
+def cricket_insights(data_hash):
+    from config import PROCESSED
+    meta=json.loads((PROCESSED/"cricket_insights.json").read_text(encoding="utf-8"))
+    if meta["match_data_sha256"]!=data_hash or meta["cutoff"]!=str(TARGET):
+        raise ValueError("Cricket insight data needs to be rebuilt for this match dataset.")
+    return (meta,pd.read_csv(PROCESSED/"player_leaders_2026.csv"),
+            pd.read_csv(PROCESSED/"venue_context.csv"),pd.read_csv(PROCESSED/"team_innings_record.csv"))
+
+def player_tables(players,meta,t):
+    rows=players[players.team==t].copy()
+    if rows.empty:
+        st.caption(f"No {TARGET.year} ball-by-ball coverage for {t} in Cricsheet.")
+        return
+    bat=rows[rows.innings>0].sort_values(["runs","balls_faced","player"],ascending=[False,False,True]).head(5)
+    bowl=rows[rows.legal_balls>0].sort_values(["wickets","legal_balls","player"],ascending=[False,False,True]).head(5)
+    def table(frame,kind):
+        html=[]
+        if kind=="bat":
+            for r in frame.itertuples():
+                rate=f"{100*r.runs/r.balls_faced:.1f}" if r.balls_faced else "—"
+                html.append(f'<div class="leader-row"><span>{escape(r.player)}</span><strong>{r.runs} runs</strong><small>SR {rate}</small></div>')
+        else:
+            for r in frame.itertuples():
+                economy=f"{6*r.runs_conceded/r.legal_balls:.2f}" if r.legal_balls else "—"
+                html.append(f'<div class="leader-row"><span>{escape(r.player)}</span><strong>{r.wickets} wkts</strong><small>Econ {economy}</small></div>')
+        st.markdown('<div class="leader-list">'+"".join(html)+'</div>',unsafe_allow_html=True)
+    st.markdown(f"**Leading batters · {TARGET.year}**")
+    table(bat,"bat")
+    st.markdown(f"**Leading bowlers · {TARGET.year}**")
+    table(bowl,"bowl")
+    st.caption(f"{meta['player_matches_by_team'].get(t,0)} recorded Cricsheet T20Is in {TARGET.year}. Historical leaders, not confirmed playing XI.")
+
+def batting_order_record(styles,t):
+    r=styles[styles.team==t]
+    if r.empty:
+        st.caption("No standard 20-over innings-order data.")
+        return
+    v=r.iloc[0]
+    def percent(w,n):
+        return f"{w/n:.1%}" if n else "—"
+    st.markdown(f'<div class="order-grid"><div><span>Batting first win rate</span><strong>{percent(v.bat_first_wins,v.bat_first_matches)}</strong><small>{v.bat_first_wins}/{v.bat_first_matches} wins</small></div><div><span>Chasing win rate</span><strong>{percent(v.chase_wins,v.chase_matches)}</strong><small>{v.chase_wins}/{v.chase_matches} wins</small></div></div>',unsafe_allow_html=True)
+
+def venue_scoring(grounds,ground):
+    row=grounds[grounds.venue==ground]
+    if row.empty:
+        st.caption("No standard 20-over innings data at this ground.")
+        return
+    v=row.iloc[0]; n=int(v.matches); first=int(v.bat_first_wins); chase=int(v.chase_wins)
+    c1,c2,c3=st.columns(3)
+    c1.metric("Avg first-innings total",f"{v.first_innings_runs/n:.1f} runs")
+    c2.metric("Batting first wins",f"{first/n:.1%}")
+    c3.metric("Chasing wins",f"{chase/n:.1%}")
+    st.markdown(f'<div class="split-bar"><span class="fill-a" style="width:{100*first/n:.6f}%"></span><span class="fill-b" style="width:{100*chase/n:.6f}%"></span></div>',unsafe_allow_html=True)
+    st.caption(f"Sample: {n} standard 20-over Cricsheet matches at this venue. DLS/revised-target and Super Over games excluded; historical innings-order stats are not a toss prediction.")
 
 def wins(rows,team):
     return int((rows.winner==team).sum())
@@ -131,6 +189,11 @@ except Exception as exc:
     st.error(f"Unable to open verified match data: {exc}")
     st.stop()
 matches,report=bundle["matches"],bundle["report"]
+try:
+    insight_meta,players,venue_data,styles=cricket_insights(report["data_sha256"])
+except Exception as exc:
+    insight_meta={};players=venue_data=styles=None
+    st.warning(f"Extra ball-by-ball stats unavailable: {exc}")
 teams=sorted(set(matches.team_a)|set(matches.team_b))
 grounds=sorted(set(matches.venue)|{VENUE})
 st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Centre</h1><p>Match predictions and cricket statistics from historical results.</p></header>',unsafe_allow_html=True)
@@ -148,13 +211,24 @@ if page=="Match predictor":
         a=st.selectbox("Team A",teams,index=teams.index(sa),key="team_a_picker")
         ha=team_history(matches,a)
         team_card(a,ha,"accent-a")
+        if styles is not None:
+            with st.container(border=True):
+                batting_order_record(styles,a)
+                player_tables(players,insight_meta,a)
     with right:
         b=st.selectbox("Team B",teams,index=teams.index(sb),key="team_b_picker")
         hb=team_history(matches,b)
         team_card(b,hb,"accent-b")
+        if styles is not None:
+            with st.container(border=True):
+                batting_order_record(styles,b)
+                player_tables(players,insight_meta,b)
     with st.container(border=True):
         ground=st.selectbox("Match venue",grounds,index=grounds.index(sg),key="venue_picker")
         venue_card(matches,ground,a,b,ha,hb)
+        if venue_data is not None:
+            st.markdown("**Venue scoring & innings order**")
+            venue_scoring(venue_data,ground)
     st.session_state.selected_fixture=(a,b,ground)
     current=(a,b,ground)
     if a==b:
@@ -183,7 +257,7 @@ if page=="Match predictor":
             st.info("Selections changed. Select Predict match winner for the new match-up.")
         with st.expander("How is the winner predicted?"):
             st.write("The model compares team strength, recent form, previous meetings, experience at the venue and rest between games. It learns from old results and is tested on later matches.")
-            st.caption("The model does not use confirmed XIs, player statistics, toss, innings scores, pitch reports or weather. Estimates are not guaranteed results.")
+            st.caption("The batting, bowling and venue scoring statistics shown here are descriptive and do not change the trained winner model. The model does not use confirmed XIs, player statistics, toss, innings scores, pitch reports or weather.")
 
 elif page=="Team ratings":
     st.header("T20I team strength")
@@ -238,6 +312,10 @@ st.caption(f"Data: {report['match_count']:,} decisive men's T20Is · 2022 to {re
 with st.expander("Methodology and data"):
     st.write("We use results recorded before the chosen match date. Older games train the model and later games test it. The best validation model produces the forecast. No match-day result is used.")
     st.caption("ESPNcricinfo was inaccessible during data collection. No toss, playing XI, player-level, pitch or innings data enters this model.")
+    if insight_meta:
+        st.write(f"Supplemental descriptive statistics: {insight_meta['player_matches']} Cricsheet matches in {TARGET.year} for player leaders, {insight_meta['standard_venue_matches']} standard 20-over matches since 2022 for innings order and venue scoring. Afghanistan and BCCI-supplemented matches have no ball-by-ball coverage. Player strike rates exclude wides and unscored no-balls; bowling economy uses legal balls and excludes byes, leg-byes and penalties.")
+        st.download_button("Download player statistics",players.to_csv(index=False),"player_leaders_2026.csv","text/csv")
+        st.download_button("Download venue statistics",venue_data.to_csv(index=False),"venue_context.csv","text/csv")
     st.download_button("Download historical results",matches.to_csv(index=False),"matches.csv","text/csv")
     st.markdown("**Model evaluation**")
     st.dataframe(bundle["metrics"],hide_index=True,width="stretch")
