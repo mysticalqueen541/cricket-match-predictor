@@ -123,23 +123,19 @@ python predict.py
 
 ### Streamlit Community Cloud
 
-Deploy the main branch with main file path `app.py` and Python 3.12. The hosted dashboard uses the smaller `requirements.txt` and does not train on startup. It loads the verified pre-match forecast in `artifacts/prediction.json`, and only imports native XGBoost (`artifacts/model.ubj`) for changed team/venue scenarios. The three dashboard pages render individually on demand. The dataset hash, forecast metadata, model hash and original fixture are verified before serving predictions. The selected model and probabilities are unchanged.
+Deploy the main branch with main file path `app.py` and Python 3.12. The hosted dashboard uses the smaller `requirements.txt` and does not train on startup. It loads the verified pre-match forecast in `artifacts/prediction.json`, and only imports native XGBoost (`artifacts/model.ubj`) for changed team/venue scenarios. The dashboard renders a single prediction-only page. The dataset hash, forecast metadata, model hash and original fixture are verified before serving predictions. The selected model and probabilities are unchanged.
 
 If Community Cloud remains on “Your app is in the oven”, inspect Manage app → logs for package installation or launch errors. Reboot the app after the new GitHub commit is pulled; do not repeatedly redeploy while dependencies are installing.
 
 For scraping, retraining or running the full offline tests, first install `python -m pip install -r requirements-training.txt`. Training exports a fresh prediction report and native XGBoost artifact when XGBoost is selected. The original joblib remains available for offline code. A future non-XGBoost selection requires training dependencies for interactive inference.
 
-The new match centre uses dark navy panels, cyan and amber team accents, side-by-side team profile cards, venue statistics, head-to-head results and a prominent forecast. `assets/dashboard.css` controls the presentation and `.streamlit/config.toml` defines the theme. The model and source data are unchanged.
+The prediction dashboard uses dark navy panels with cyan and gold accents and no historical statistics tables. `assets/prediction.css` controls the presentation. Select teams and venue, optionally name the batting-first team and enter a target, then select **Predict match**. The default India–Sri Lanka pre-match forecast and alternative first-innings score scenarios appear immediately. No model training or scraping occurs at startup.
 
-```powershell
-python -m streamlit run app.py
-```
+### Additional predictive models
 
-Open the local URL printed in the terminal (usually http://localhost:8501). Match Predictor shows side-by-side team records, last-5 and last-10 form, 2026 wins/losses, venue records and the head-to-head score and recent meetings. Choose two distinct teams and a venue, then use Predict match winner when changing the scenario. The default India–Sri Lanka forecast appears immediately from the verified artifact; no training or scraping occurs at startup. Other match-ups are hypothetical. The app has a single page; comparison, match history and methodology are integrated into the predictor. Methodology, model evaluation and source downloads are available in an expandable section. The Match Predictor also shows actual 2026 batting and bowling leaders, batting-first and chasing win rates, and historical venue scoring. These are descriptive statistics, not model inputs or confirmed playing XIs. No toss forecast, pitch conditions or live scores are inferred. All training artifacts and model data are unchanged.
+Run `python forecast_extras.py` with the training dependencies installed to rebuild `artifacts/extra_forecasts.json`. The score model is ridge regression; the chase model is logistic regression. They use 2,275 verified standard-20-over scorecards, including the two December series supplements. Features are chronological and date-batched: recent batting-first totals, totals conceded in first innings, venue totals, overall recent scoring, pre-match rating difference and recent form. The chase model additionally uses the known target. The three splits are 1,350 training matches (2023–25), 306 validation matches (Jan–Jun 2026), and 229 test matches (Jul–Dec 2026); 2022 is warm-up only. Score test MAE is 28.23 runs, versus 40.91 for the historical-mean baseline. An approximate 80% range is based on the validation absolute errors and covered 87.8% of the test totals. Chase test accuracy is 82.97% and log loss 0.3744, versus 0.6914 for the training win-share baseline. These results are retrospective, not guarantees. The model predicts at the start of a full chase, not a live in-progress chase. For a target outside the training range, or insufficient team innings history, no extra prediction is shown. The pre-match winner model is unchanged; batting order and target do not modify that forecast. All inputs end before 27 December 2026.
 
-### Single-page match predictor
-
-Select both teams and venue at the top, then predict. The same page shows the winner forecast, team profiles, venue, head-to-head, historical toss and target/chase explorer, and direct player battles. Use the optional scenario inputs to inspect actual historical outcomes rather than changing the pre-match model. A target band of ±10 runs is used, across venues. Direct player battles include recorded 2026 players with at least 12 balls against each other since 2022. No pitch or confirmed XI is assumed. For India–Sri Lanka, player leaderboards and battles are filtered to the series squads sourced from the 24 December Cricbuzz match information. The two 22/24 December scorecards are separately transcribed into data/raw/december_series_scorecards.json, reconciled against innings totals, legal balls and wickets, and merged by series_supplement.py into descriptive player, venue, innings and chase records. No ball-by-ball matchups are inferred from scorecards. Model/training files are unchanged. The match context tables are compressed CSVs to keep deployment lightweight; rebuild with `python build_match_context.py /path/to/t20s_male_json.zip` after rebuilding cricket insights.
+Historical datasets are retained in the repository for reproducibility, but descriptive statistics, match records, ratings, player leaderboards and tables are not displayed in the app. The two source scorecards are stored in `data/raw/december_series_scorecards.json`, reconciled against innings totals, balls and wickets before use. No unavailable player, pitch or weather information is inferred.
 
 ### Ball-by-ball statistics
 
@@ -167,11 +163,12 @@ Explanations: global test permutation importance measures loss increase when a f
 ```
 cricket_prediction/
   app.py                 Redesigned Streamlit interface
-  assets/dashboard.css   Dashboard styles
+  assets/prediction.css  Prediction-only dashboard styles
   .streamlit/config.toml Dashboard theme
   config.py              Paths, date bounds and fixture
   collect_data.py        ESPN importer + offline and Cricsheet paths
   build_cricket_insights.py  Rebuild descriptive player/venue/innings CSVs
+  forecast_extras.py     Offline training and prediction for score and target chase
   features.py            Chronological state and Elo engine
   train_model.py         Training, model selection, evaluation
   predict.py             Final match forecast and local explanation
