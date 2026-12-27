@@ -29,19 +29,6 @@ def cached_prediction(a,b,venue,_data,data_hash,model_hash):
     return prediction({"model":cached_model(_data["report"]),"report":_data["report"]},_data["matches"],a,b,venue)
 
 @st.cache_data(show_spinner=False)
-def ratings_table(_matches,data_hash):
-    """Use exactly the same pre-match rating logic as the trained model."""
-    from features import build_features
-    _,state=build_features(_matches,before=TARGET)
-    records=[]
-    for team in sorted(state.experience):
-        rows=team_history(_matches,team)
-        count=len(rows); won=wins(rows,team)
-        records.append({"Team":team,"Rating":float(state.elo[team]),"Matches":count,"Wins":won,"Losses":count-won,"Win rate":won/count})
-    return pd.DataFrame(records).sort_values(["Rating","Team"],ascending=[False,True]).reset_index(drop=True)
-
-
-@st.cache_data(show_spinner=False)
 def cricket_insights(data_hash):
     from config import PROCESSED
     meta=json.loads((PROCESSED/"cricket_insights.json").read_text(encoding="utf-8"))
@@ -88,17 +75,23 @@ def scenario_stats(context,a,b,ground):
             st.metric("Historical chase success",f"{(rows.winner==chasing).mean():.0%}" if len(rows) else "No data")
             st.caption(f"{int((rows.winner==chasing).sum())}/{len(rows)} wins chasing targets from {max(1,target-10)} to {target+10} across all venues." if len(rows) else f"No recorded chases within 10 runs of {target}.")
             if 0<len(rows)<10: st.caption("Small sample — interpret cautiously.")
-    st.caption("Toss and target selections explore historical results only; they do not change the pre-match model prediction. Pitch, match time and confirmed XIs are not available.")
+    st.caption("Toss and target selections explore historical results only; they do not change the pre-match model prediction. No pitch report or confirmed XI is assumed.")
 
-def battle_tables(battles,a,b):
+def battle_tables(battles,a,b,squads=None):
     st.markdown("### Player battles")
-    st.caption("Direct batter vs bowler records since 2022, for players recorded in 2026. At least 12 balls faced; not confirmed squads.")
+    st.caption("Cricsheet encounters since 2022 (minimum 12 balls). The two December scorecards do not include verified batter–bowler splits.")
     cols=st.columns(2)
     for col,bat,bowl in [(cols[0],a,b),(cols[1],b,a)]:
         with col:
             with st.container(border=True):
                 st.markdown(f"**{bat} batters vs {bowl} bowlers**")
                 rows=battles[(battles.batting_team==bat)&(battles.bowling_team==bowl)].copy()
+                if squads:
+                    bat_names={alias:name for name,alias in squads[bat].items() if alias}
+                    bowl_names={alias:name for name,alias in squads[bowl].items() if alias}
+                    rows=rows[rows.batter.isin(bat_names)&rows.bowler.isin(bowl_names)].copy()
+                    rows["batter"]=rows.batter.map(bat_names)
+                    rows["bowler"]=rows.bowler.map(bowl_names)
                 if rows.empty:
                     st.caption("No qualifying direct player matchups in the archive.")
                     continue
@@ -106,8 +99,12 @@ def battle_tables(battles,a,b):
                 rows=rows.sort_values(["balls","dismissals"],ascending=False).head(8)
                 st.dataframe(rows[["batter","bowler","runs","balls","dismissals","Strike rate"]].rename(columns={"batter":"Batter","bowler":"Bowler","runs":"Runs","balls":"Balls","dismissals":"Outs"}),hide_index=True,width="stretch")
 
-def player_tables(players,meta,t):
+def player_tables(players,meta,t,squads=None):
     rows=players[players.team==t].copy()
+    if squads:
+        names={alias:name for name,alias in squads[t].items() if alias}
+        rows=rows[rows.player.isin(names)].copy()
+        rows["player"]=rows.player.map(names)
     if rows.empty:
         st.caption(f"No {TARGET.year} ball-by-ball coverage for {t} in Cricsheet.")
         return
@@ -128,7 +125,13 @@ def player_tables(players,meta,t):
     table(bat,"bat")
     st.markdown(f"**Leading bowlers · {TARGET.year}**")
     table(bowl,"bowl")
-    st.caption(f"{meta['player_matches_by_team'].get(t,0)} recorded Cricsheet T20Is in {TARGET.year}. Historical leaders, not confirmed playing XI.")
+    count=meta['player_matches_by_team'].get(t,0)
+    extra=2 if meta.get("series_supplement") and t in (TEAM_A,TEAM_B) else 0
+    st.caption(f"{count+extra} recorded {TARGET.year} T20Is for {t} ({count} Cricsheet"+(f" + {extra} verified scorecards)." if extra else ").")+" Partial coverage.")
+    if squads:
+        with st.expander("Series squad"):
+            st.write(", ".join(squads[t]))
+            st.caption("Squad listed on 24 Dec; not confirmed playing XI. Players without available archive statistics are not assigned zeros.")
 
 def batting_order_record(styles,t):
     r=styles[styles.team==t]
@@ -151,7 +154,7 @@ def venue_scoring(grounds,ground):
     c2.metric("Batting first wins",f"{first/n:.1%}")
     c3.metric("Chasing wins",f"{chase/n:.1%}")
     st.markdown(f'<div class="split-bar"><span class="fill-a" style="width:{100*first/n:.6f}%"></span><span class="fill-b" style="width:{100*chase/n:.6f}%"></span></div>',unsafe_allow_html=True)
-    st.caption(f"Sample: {n} standard 20-over Cricsheet matches at this venue. DLS/revised-target and Super Over games excluded; historical innings-order stats are not a toss prediction.")
+    st.caption(f"Sample: {n} standard 20-over recorded matches at this venue. DLS/revised-target and Super Over games excluded; historical innings-order stats are not a toss prediction.")
 
 def wins(rows,team):
     return int((rows.winner==team).sum())
@@ -169,7 +172,7 @@ def team_card(t,rows,side):
     n=len(rows);w=wins(rows,t);recent=rows.tail(10)
     yr=rows[rows.date.map(lambda d:d.year)==TARGET.year]
     yr_w=wins(yr,t)
-    cards=[("T20I win rate",f"{w/n:.1%}" if n else "—",f"{w} wins · {n} matches"),("Last 10 matches",f"{wins(recent,t)}/{len(recent)}", "Recorded wins"),
+    cards=[("Win rate since 2022",f"{w/n:.1%}" if n else "—",f"{w} wins · {n} matches"),("Last 10 matches",f"{wins(recent,t)}/{len(recent)}", "Recorded wins"),
            (f"{TARGET.year} record",f"{yr_w}–{len(yr)-yr_w}", "Wins – losses"),("Last 5 matches",f"{wins(rows.tail(5),t)}/{len(rows.tail(5))}","Recorded wins")]
     tiles="".join(f'<div class="stat-tile"><span>{escape(label)}</span><strong>{escape(value)}</strong><small>{escape(note)}</small></div>' for label,value,note in cards)
     st.markdown(f'<div class="team-panel {side}"><h2>{escape(t)}</h2><div class="stat-grid">{tiles}</div><div class="mini-label">Recent results · oldest to latest</div><div class="form-row">{recent_html(recent,t)}</div></div>',unsafe_allow_html=True)
@@ -185,7 +188,7 @@ def figure(fig,height=290,legend=True):
 def h2h_card(pair,a,b):
     n=len(pair);wa=wins(pair,a);wb=wins(pair,b)
     if n:
-        st.markdown(f'<div class="split-label"><b class="a-text">{escape(a)} · {wa} wins</b><span>{n} completed meetings</span><b class="b-text">{escape(b)} · {wb} wins</b></div><div class="split-bar"><span class="fill-a" style="width:{100*wa/n:.6f}%"></span><span class="fill-b" style="width:{100*wb/n:.6f}%"></span></div><div class="split-label"><strong class="a-text">{wa/n:.1%}</strong><strong class="b-text">{wb/n:.1%}</strong></div>',unsafe_allow_html=True)
+        st.markdown(f'<div class="split-label"><b class="a-text">{escape(a)} · {wa} wins</b><span>{n} decisive meetings since 2022</span><b class="b-text">{escape(b)} · {wb} wins</b></div><div class="split-bar"><span class="fill-a" style="width:{100*wa/n:.6f}%"></span><span class="fill-b" style="width:{100*wb/n:.6f}%"></span></div><div class="split-label"><strong class="a-text">{wa/n:.1%}</strong><strong class="b-text">{wb/n:.1%}</strong></div>',unsafe_allow_html=True)
         st.markdown("**Latest meetings**")
         tiles=[]
         for r in pair.tail(5).iloc[::-1].itertuples():
@@ -209,36 +212,6 @@ def forecast_panel(result):
     pick=a if p>q else b if q>p else "No clear favourite"
     st.markdown(f'<div class="forecast"><div class="forecast-kicker">MODEL FORECAST</div><h2>Winner pick: {escape(pick)}</h2><div class="forecast-grid"><div><span>{escape(a)}</span><strong class="a-text">{p:.2%}</strong></div><div><span>{escape(b)}</span><strong class="b-text">{q:.2%}</strong></div></div><div class="split-bar"><span class="fill-a" style="width:{p*100:.6f}%"></span><span class="fill-b" style="width:{q*100:.6f}%"></span></div><p>Estimated chances of winning, assuming the match has a winner.</p></div>',unsafe_allow_html=True)
 
-def annual_chart(ha,hb,a,b):
-    import plotly.graph_objects as go
-    fig=go.Figure()
-    years=range(2022,TARGET.year+1)
-    for rows,t,color in [(ha,a,A_COLOR),(hb,b,B_COLOR)]:
-        parts=[rows[rows.date.map(lambda d:d.year)==y] for y in years]
-        rates=[100*wins(r,t)/len(r) if len(r) else None for r in parts]
-        counts=[f"{wins(r,t)}/{len(r)} wins" for r in parts]
-        fig.add_bar(name=t,x=[str(y) for y in years],y=rates,marker_color=color,text=[f"{v:.0f}%" if v is not None else "" for v in rates],textposition="outside",cliponaxis=False,customdata=counts,hovertemplate="%{x}: %{customdata}<extra>%{fullData.name}</extra>")
-    fig.update_layout(barmode="group")
-    fig.update_yaxes(range=[0,112],ticksuffix="%",dtick=25)
-    figure(fig,310)
-
-def trend_chart(ha,hb,a,b):
-    import plotly.graph_objects as go
-    fig=go.Figure()
-    for rows,t,color in [(ha,a,A_COLOR),(hb,b,B_COLOR)]:
-        values=(rows.winner==t).astype(int).rolling(10,min_periods=10).mean()*100
-        plot=rows.assign(rate=values).dropna(subset=["rate"]).tail(25)
-        fig.add_scatter(name=t,x=plot.date.tolist(),y=plot.rate.tolist(),mode="lines+markers",line=dict(color=color,width=3),marker=dict(size=5),hovertemplate="%{x|%d %b %Y} · %{y:.0f}%<extra>%{fullData.name}</extra>")
-    fig.update_yaxes(range=[0,100],dtick=25,ticksuffix="%")
-    figure(fig,300)
-
-def rating_chart(table,top_n):
-    import plotly.graph_objects as go
-    top=table.head(top_n).iloc[::-1]
-    fig=go.Figure(go.Bar(x=top.Rating.tolist(),y=top.Team.tolist(),orientation="h",marker_color=A_COLOR,text=[f"{n:.0f}" for n in top.Rating],textposition="outside",cliponaxis=False,customdata=top.Matches.tolist(),hovertemplate="%{y}: %{x:.0f} rating · %{customdata} matches<extra></extra>"))
-    fig.update_xaxes(range=[0,max(top.Rating)*1.14],title="Historical strength rating")
-    figure(fig,max(320,top_n*26),False)
-
 try:
     bundle=cached_dashboard()
 except Exception as exc:
@@ -247,127 +220,79 @@ except Exception as exc:
 matches,report=bundle["matches"],bundle["report"]
 try:
     insight_meta,players,venue_data,styles=cricket_insights(report["data_sha256"])
+    context,battles=load_context(report["data_sha256"])
+    from series_supplement import merge_series,load_series
+    players,venue_data,styles,context=merge_series(matches,players,venue_data,styles,context)
+    series=load_series()
+    insight_meta["series_supplement"]=True
 except Exception as exc:
-    insight_meta={};players=venue_data=styles=None
-    st.warning(f"Extra ball-by-ball stats unavailable: {exc}")
+    insight_meta={};players=venue_data=styles=context=battles=series=None
+    st.warning(f"Supplemental statistics unavailable: {exc}")
 teams=sorted(set(matches.team_a)|set(matches.team_b))
 grounds=sorted(set(matches.venue)|{VENUE})
-st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Predictor</h1><p>Men’s T20 internationals · Historical data since 2022</p></header>',unsafe_allow_html=True)
-page=st.radio("Navigation",["Match predictor","Team ratings","Match records"],horizontal=True,label_visibility="collapsed")
+st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Predictor</h1><p>Men’s T20 internationals · Recorded results 2022–26</p></header>',unsafe_allow_html=True)
 if "selected_fixture" not in st.session_state:
     st.session_state.selected_fixture=DEFAULT
 if "prediction_fixture" not in st.session_state:
     st.session_state.prediction_fixture=DEFAULT
 
-if page=="Match predictor":
-    sa,sb,sg=st.session_state.selected_fixture
-    with st.container(border=True):
-        st.markdown("### Select your match")
-        left,right,venue_col=st.columns([1,1,1])
-        with left: a=st.selectbox("Team A",teams,index=teams.index(sa),key="team_a_picker")
-        with right: b=st.selectbox("Team B",teams,index=teams.index(sb),key="team_b_picker")
-        with venue_col: ground=st.selectbox("Venue",grounds,index=grounds.index(sg),key="venue_picker")
-        current=(a,b,ground)
-        st.session_state.selected_fixture=current
-        if current==DEFAULT: st.caption(f"3rd men's T20I · {TARGET:%d %B %Y} · Pune")
-        else: st.caption(f"Hypothetical match-up · {TARGET:%d %B %Y}")
-        if a!=b:
-            if st.button("Predict match winner",type="primary",width="stretch"):
-                st.session_state.prediction_fixture=current
-        else: st.warning("Select two different teams to compare and predict.")
+sa,sb,sg=st.session_state.selected_fixture
+with st.container(border=True):
+    st.markdown("### Select your match")
+    left,right,venue_col=st.columns([1,1,1])
+    with left: a=st.selectbox("Team A",teams,index=teams.index(sa),key="team_a_picker")
+    with right: b=st.selectbox("Team B",teams,index=teams.index(sb),key="team_b_picker")
+    with venue_col: ground=st.selectbox("Venue",grounds,index=grounds.index(sg),key="venue_picker")
+    current=(a,b,ground)
+    st.session_state.selected_fixture=current
+    if current==DEFAULT: st.caption(f"3rd men's T20I · {TARGET:%d %B %Y} · 7:00 PM IST · Maharashtra Cricket Association Stadium, Pune")
+    else: st.caption(f"Hypothetical match-up · {TARGET:%d %B %Y}")
     if a!=b:
-        if current==st.session_state.prediction_fixture or current==DEFAULT:
-            try:
-                if current==DEFAULT: result=bundle["forecast"]
-                else:
-                    with st.spinner("Calculating match forecast…"):
-                        result=cached_prediction(a,b,ground,bundle,report["data_sha256"],report.get("native_model_sha256",report["selected_model"]))
-                forecast_panel(result)
-            except Exception as exc:
-                st.error(f"Unable to predict this match: {exc}")
-        else: st.info("Selections changed. Select Predict match winner for the new match-up.")
-        st.markdown("### Team comparison")
-        ha,hb=team_history(matches,a),team_history(matches,b)
-        left,right=st.columns(2,gap="medium")
-        for col,t,h,side in [(left,a,ha,"accent-a"),(right,b,hb,"accent-b")]:
-            with col:
-                team_card(t,h,side)
-                if styles is not None:
-                    with st.container(border=True):
-                        batting_order_record(styles,t)
-                        player_tables(players,insight_meta,t)
-        st.markdown("### Venue & head-to-head")
-        with st.container(border=True):
-            venue_card(matches,ground,a,b,ha,hb)
-            if venue_data is not None: venue_scoring(venue_data,ground)
-        with st.container(border=True):
-            h2h_card(pair_history(matches,a,b),a,b)
+        if st.button("Predict match winner",type="primary",width="stretch"):
+            st.session_state.prediction_fixture=current
+    else: st.warning("Select two different teams to compare and predict.")
+if a!=b:
+    if current==st.session_state.prediction_fixture or current==DEFAULT:
         try:
-            context,battles=load_context(report["data_sha256"])
+            if current==DEFAULT: result=bundle["forecast"]
+            else:
+                with st.spinner("Calculating match forecast…"):
+                    result=cached_prediction(a,b,ground,bundle,report["data_sha256"],report.get("native_model_sha256",report["selected_model"]))
+            forecast_panel(result)
         except Exception as exc:
-            st.warning(f"Match context unavailable: {exc}")
-        else:
-            scenario_stats(context,a,b,ground)
-            battle_tables(battles,a,b)
-        with st.expander("How is the winner predicted?"):
-            st.write("The model compares team strength, recent form, previous meetings, experience at the venue and rest between games. It learns from old results and is tested on later matches.")
-            st.caption("Player, toss, target and venue scoring records are descriptive; they do not change the pre-match forecast. No confirmed XI, pitch or weather data is assumed.")
-
-elif page=="Team ratings":
-    st.header("T20I team strength")
-    st.caption("Model-based ratings as of the pre-match cutoff. This is not the official ICC ranking.")
-    with st.spinner("Calculating ratings from historical results…"):
-        table=ratings_table(matches,report["data_sha256"])
-    min_matches=st.selectbox("Minimum recorded matches",[1,10,20,30,50],index=2)
-    filtered=table[table.Matches>=min_matches].reset_index(drop=True)
-    filtered.insert(0,"Rank",range(1,len(filtered)+1))
-    if len(filtered):
-        top_n=min(15,len(filtered))
-        with st.container(border=True):
-            st.markdown(f"**Top {top_n} teams by model rating**")
-            rating_chart(filtered,top_n)
-        display=filtered.copy();display.Rating=display.Rating.round(0).astype(int)
-        st.dataframe(display,hide_index=True,width="stretch",column_config={"Win rate":st.column_config.NumberColumn(format="percent")})
-        st.caption("All teams start at 1500; beating stronger opponents earns more points. Ratings are derived from the same history used by the predictor.")
-    else:
-        st.info("No teams meet the selected match-count filter.")
-
-else:
-    a,b,ground=st.session_state.selected_fixture
-    if a==b:
-        st.warning("Select two different teams on Match predictor first.")
-    else:
-        ha=team_history(matches,a);hb=team_history(matches,b);pair=pair_history(matches,a,b)
-        st.header(f"{a} vs {b} · match records")
-        c1,c2=st.columns(2)
-        with c1:
-            with st.container(border=True):
-                st.markdown("**Win rate by year**")
-                annual_chart(ha,hb,a,b)
-        with c2:
-            with st.container(border=True):
-                st.markdown("**Recent form trend**")
-                trend_chart(ha,hb,a,b)
-                st.caption("Win rate over each team's previous 10 decisive matches.")
-        st.subheader("Head-to-head history")
-        st.dataframe(pair[["date","winner","venue"]].iloc[::-1].rename(columns={"date":"Date","winner":"Winner","venue":"Venue"}),hide_index=True,width="stretch")
-        st.subheader("Recent team results")
-        l,r=st.columns(2)
-        for col,t,rows in [(l,a,ha),(r,b,hb)]:
-            with col:
-                st.markdown(f"**{t} · last 10**")
-                data=rows.tail(10).copy()
-                data["Opponent"]=data.apply(lambda item:item.team_b if item.team_a==t else item.team_a,axis=1)
-                data["Result"]=data.winner.map(lambda w:"Won" if w==t else "Lost")
-                st.dataframe(data[["date","Opponent","Result"]].iloc[::-1].rename(columns={"date":"Date"}),hide_index=True,width="stretch")
+            st.error(f"Unable to predict this match: {exc}")
+    else: st.info("Selections changed. Select Predict match winner for the new match-up.")
+    squads=series["squads"] if series and {a,b}=={TEAM_A,TEAM_B} else None
+    st.markdown("### Team comparison")
+    if squads:
+        st.caption("Player leaders filtered to the published series squads (24 Dec 2026); not a confirmed XI.")
+    ha,hb=team_history(matches,a),team_history(matches,b)
+    left,right=st.columns(2,gap="medium")
+    for col,t,h,side in [(left,a,ha,"accent-a"),(right,b,hb,"accent-b")]:
+        with col:
+            team_card(t,h,side)
+            if styles is not None:
+                with st.container(border=True):
+                    batting_order_record(styles,t)
+                    player_tables(players,insight_meta,t,squads)
+    st.markdown("### Venue & head-to-head")
+    with st.container(border=True):
+        venue_card(matches,ground,a,b,ha,hb)
+        if venue_data is not None: venue_scoring(venue_data,ground)
+    with st.container(border=True):
+        h2h_card(pair_history(matches,a,b),a,b)
+    if context is not None:
+        scenario_stats(context,a,b,ground)
+        battle_tables(battles,a,b,squads)
 
 st.divider()
 st.caption(f"Data: {report['match_count']:,} decisive men's T20Is · 2022 to {report['max_date']} · Cricsheet, BCCI and Cricbuzz. Coverage is not exhaustive.")
 with st.expander("Methodology and data"):
-    st.write("We use results recorded before the chosen match date. Older games train the model and later games test it. The best validation model produces the forecast. No match-day result is used.")
+    st.write("The model compares team strength, recent form, previous meetings, venue experience and rest between games. It learns from older results and is tested on later games. All data is from before 27 December 2026. No match-day result is used.")
     st.caption("ESPNcricinfo was inaccessible during data collection. No toss, playing XI, player-level, pitch or innings data enters this model.")
     if insight_meta:
-        st.write(f"Supplemental descriptive statistics: {insight_meta['player_matches']} Cricsheet matches in {TARGET.year} for player leaders, {insight_meta['standard_venue_matches']} standard 20-over matches since 2022 for innings order and venue scoring. Afghanistan and BCCI-supplemented matches have no ball-by-ball coverage. Player strike rates exclude wides and unscored no-balls; bowling economy uses legal balls and excludes byes, leg-byes and penalties.")
+        st.write(f"Descriptive stats: {insight_meta['player_matches']} Cricsheet matches in {TARGET.year}, plus two verified December scorecards. Venue and innings-order records include {int(venue_data.matches.sum()):,} standard 20-over matches. Direct player battles remain Cricsheet-only. Afghanistan ball-by-ball records are withheld, and other coverage gaps remain. Player strike rates use recorded balls faced; bowling economy uses legal balls.")
+        st.markdown("[Cricsheet archive](https://cricsheet.org/downloads/) · [22 December scorecard](https://www.cricbuzz.com/live-cricket-scorecard/151646/sri-lanka-tour-of-india-2026-1st-t20i) · [24 December scorecard](https://www.cricbuzz.com/live-cricket-scorecard/151657/sri-lanka-tour-of-india-2026-2nd-t20i)")
         st.download_button("Download player statistics",players.to_csv(index=False),"player_leaders_2026.csv","text/csv")
         st.download_button("Download venue statistics",venue_data.to_csv(index=False),"venue_context.csv","text/csv")
     st.download_button("Download historical results",matches.to_csv(index=False),"matches.csv","text/csv")

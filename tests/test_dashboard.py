@@ -30,17 +30,25 @@ class DashboardTests(unittest.TestCase):
             self.assertIn(f"{(tail.winner==team).sum()}/{len(tail)}",text)
         pair=matches[((matches.team_a==TEAM_A)&(matches.team_b==TEAM_B))|((matches.team_a==TEAM_B)&(matches.team_b==TEAM_A))]
         self.assertIn(f"{TEAM_A} · {(pair.winner==TEAM_A).sum()} wins",text)
-        app.radio[0].set_value("Match records").run()
-        self.assertFalse(app.exception)
-        charts=[json.loads(c.proto.spec) for c in app.get("plotly_chart")]
-        self.assertEqual([c["data"][0]["type"] for c in charts],["bar","scatter"])
-        app.radio[0].set_value("Team ratings").run()
-        self.assertFalse(app.exception)
-        table=app.dataframe[0].value
-        india=table[table.Team==TEAM_A].iloc[0]
-        sl=table[table.Team==TEAM_B].iloc[0]
-        self.assertEqual(india.Rating,round(data["forecast"]["team_a_elo"]))
-        self.assertEqual(sl.Rating,round(data["forecast"]["team_b_elo"]))
+        self.assertFalse(any(r.label=="Navigation" for r in app.radio))
+        self.assertFalse(any("Team ratings" in m.value or "Match records" in m.value for m in app.markdown))
+        self.assertIn("1223 runs",text)
+        self.assertIn("Player battles",text)
+        self.assertIn("37 recorded 2026 T20Is for India", " ".join(c.value for c in app.caption))
+        self.assertFalse(app.warning)
+
+    def test_verified_series_scorecards(self):
+        from series_supplement import merge_series
+        data=load_dashboard_data()
+        path=ROOT/"data"/"processed"
+        original=[pd.read_csv(path/name) for name in ["player_leaders_2026.csv","venue_context.csv","team_innings_record.csv","match_context.csv.gz"]]
+        p,v,s,c=merge_series(data["matches"],*original)
+        self.assertEqual(len(c),len(original[3])+2)
+        self.assertEqual(v.matches.sum(),original[1].matches.sum()+2)
+        self.assertEqual(int(p[(p.team=="India")&(p.player=="Ishan Kishan")].runs.iloc[0]),1223)
+        self.assertEqual(int(p[(p.team=="India")&(p.player=="AR Patel")].wickets.iloc[0]),34)
+        self.assertEqual(set(c.tail(2).target),{169,192})
+        self.assertTrue((c.date<"2026-12-27").all())
 
     def test_cricket_insights_coverage(self):
         path=ROOT/'data'/'processed'
