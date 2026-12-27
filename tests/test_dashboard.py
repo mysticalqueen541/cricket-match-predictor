@@ -5,7 +5,7 @@ from streamlit.testing.v1 import AppTest
 from dashboard_data import load_dashboard_data,load_scenario_model
 from predict import prediction
 from config import ROOT,TEAM_A,TEAM_B,VENUE,TARGET
-from forecast_extras import load_extras,score_prediction,chase_prediction,construct,context_data
+from forecast_extras import load_extras,score_prediction,chase_prediction,order_prediction,construct,context_data
 from features import State
 
 class DashboardTests(unittest.TestCase):
@@ -19,6 +19,8 @@ class DashboardTests(unittest.TestCase):
         d=load_dashboard_data()
         artifact,h=load_extras(d["matches"])
         self.assertGreater(artifact["splits"]["test"],0)
+        self.assertLess(artifact["order"]["test_log_loss"],artifact["order"]["test_baseline_log_loss"])
+        self.assertTrue(0<order_prediction(artifact,h,TEAM_A,TEAM_B,VENUE)<1)
         self.assertLess(artifact["score"]["test_mae"],artifact["score"]["test_baseline_mae"])
         self.assertLess(artifact["chase"]["test_log_loss"],artifact["chase"]["test_baseline_log_loss"])
         for a,b in ((TEAM_A,TEAM_B),(TEAM_B,TEAM_A)):
@@ -31,41 +33,48 @@ class DashboardTests(unittest.TestCase):
             self.assertIsNone(chase_prediction(artifact,h,a,b,VENUE,400))
         self.assertIsNone(score_prediction(artifact,h,"Afghanistan",TEAM_A,VENUE))
 
-    def test_no_stats_ui(self):
+    def test_click_to_reveal(self):
         app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
-        self.assertFalse(app.warning)
         self.assertEqual(len(app.dataframe),0)
         text=" ".join(m.value for m in app.markdown)
+        self.assertNotIn("PRE-MATCH WINNER PREDICTION",text)
+        self.assertNotIn("Predicted first-innings score",text)
+        self.assertFalse(any(e.label=="Player battles" for e in app.expander))
+        app.button(key="predict_button").click().run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        text=" ".join(m.value for m in app.markdown)
         self.assertIn("PRE-MATCH WINNER PREDICTION",text)
-        self.assertIn("Projected first-innings score",text)
-        for removed in ("Leading batters","Player battles","Team comparison","Head-to-head","Team ratings","Match records"):
-            self.assertNotIn(removed,text)
-        self.assertNotIn("Chase prediction",text)
+        self.assertIn("Predicted first-innings score",text)
+        self.assertTrue(any(e.label=="Player battles" for e in app.expander))
         self.assertIn("India bats first",text)
         self.assertIn("Sri Lanka bats first",text)
 
     def test_chase_interaction(self):
         app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
-        app.selectbox[3].select(TEAM_A).run()
-        app.number_input[0].set_value(180).run()
-        app.button[0].click().run()
+        app.selectbox(key="toss_India_Sri Lanka").select(TEAM_A).run()
+        app.radio(key="decision").set_value("Bat").run()
+        app.number_input(key="target").set_value(180).run()
+        self.assertNotIn("CHASE WINNER PREDICTION", " ".join(m.value for m in app.markdown))
+        app.button(key="predict_button").click().run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
         text=" ".join(m.value for m in app.markdown)
-        self.assertIn("Winner if the target is 180",text)
-        self.assertIn("Sri Lanka chase win",text)
-        self.assertIn("India defend win",text)
+        self.assertIn("CHASE WINNER PREDICTION · TARGET 180",text)
+        app.selectbox(key="chaser_India_Sri Lanka").select(TEAM_A).run()
+        self.assertTrue(any("conflicts" in m.value for m in app.warning))
+        self.assertNotIn("CHASE WINNER PREDICTION", " ".join(m.value for m in app.markdown))
 
     def test_different_team(self):
         app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
-        app.selectbox[0].select("Afghanistan").run()
-        self.assertTrue(any("updated forecast" in m.value for m in app.info))
-        app.button[0].click().run()
+        app.selectbox(key="team_a_picker").select("Afghanistan").run()
+        self.assertTrue(any("PREDICT WINNER" in m.value for m in app.info))
+        app.button(key="predict_button").click().run()
         self.assertFalse(app.exception)
         self.assertIn("Afghanistan", " ".join(m.value for m in app.markdown))
-        app.selectbox[1].select("Afghanistan").run()
+        app.selectbox(key="team_b_picker").select("Afghanistan").run()
         self.assertTrue(any("different teams" in m.value for m in app.warning))
 
     def test_strict_temporal_context(self):
