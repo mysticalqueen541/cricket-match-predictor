@@ -3,29 +3,29 @@
   "team_b": "Sri Lanka",
   "venue": "Pune",
   "date": "2026-12-27",
-  "probability_a": 0.7856756436072457,
-  "probability_b": 0.21432435639275427,
+  "probability_a": 0.7958915979931743,
+  "probability_b": 0.20410840200682567,
   "pre_toss": {
     "score": {
-      "estimate": 178.953,
-      "low": 126,
+      "estimate": 180.44,
+      "low": 129,
       "high": 232,
-      "threshold": 160
+      "threshold": 165
     },
     "powerplay_runs": {
-      "estimate": 51.083,
-      "low": 33,
-      "high": 69,
+      "estimate": 51.818,
+      "low": 34,
+      "high": 70,
       "threshold": 45
     },
     "powerplay_wickets": {
-      "estimate": 1.692,
+      "estimate": 1.744,
       "low": 0,
       "high": 4,
       "threshold": 0
     },
     "innings_sixes": {
-      "estimate": 7.367,
+      "estimate": 7.149,
       "low": 2,
       "high": 13,
       "threshold": 5
@@ -34,25 +34,25 @@
   "batting_first": {
     "India": {
       "score": {
-        "estimate": 206.544,
+        "estimate": 206.322,
         "low": 160,
-        "high": 253,
-        "threshold": 190
+        "high": 252,
+        "threshold": 195
       },
       "powerplay_runs": {
-        "estimate": 60.209,
+        "estimate": 59.76,
         "low": 43,
         "high": 77,
         "threshold": 50
       },
       "powerplay_wickets": {
-        "estimate": 1.345,
+        "estimate": 1.36,
         "low": 0,
         "high": 3,
         "threshold": 0
       },
       "innings_sixes": {
-        "estimate": 9.716,
+        "estimate": 10.074,
         "low": 5,
         "high": 15,
         "threshold": 8
@@ -60,25 +60,25 @@
     },
     "Sri Lanka": {
       "score": {
-        "estimate": 157.377,
+        "estimate": 156.887,
         "low": 111,
-        "high": 204,
+        "high": 203,
         "threshold": 145
       },
       "powerplay_runs": {
-        "estimate": 46.41,
+        "estimate": 46.993,
         "low": 30,
-        "high": 63,
+        "high": 64,
         "threshold": 40
       },
       "powerplay_wickets": {
-        "estimate": 1.764,
+        "estimate": 1.743,
         "low": 0,
         "high": 4,
         "threshold": 1
       },
       "innings_sixes": {
-        "estimate": 4.75,
+        "estimate": 4.724,
         "low": 0,
         "high": 10,
         "threshold": 3
@@ -87,12 +87,12 @@
   },
   "chase_scenarios": {
     "Sri Lanka": {
-      "target": 208,
-      "probability": 0.07386311502908798
+      "target": 207,
+      "probability": 0.10296144011028852
     },
     "India": {
       "target": 158,
-      "probability": 0.795648707010556
+      "probability": 0.8297416533393668
     }
   }
 }

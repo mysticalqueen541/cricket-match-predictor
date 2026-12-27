@@ -159,5 +159,10 @@ def phase_prediction(model,h,a,b,ground):
     return result
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("archive",type=Path);p.add_argument("--cricbuzz-export",type=Path);a=p.parse_args()
-    train(extract(a.archive,a.cricbuzz_export))
+    p=argparse.ArgumentParser();p.add_argument("archive",type=Path,nargs="?");p.add_argument("--cricbuzz-export",type=Path);p.add_argument("--from-processed",action="store_true");a=p.parse_args()
+    if a.from_processed:
+        train(pd.read_csv(DATA,dtype={"match_id":str}))
+    elif a.archive:
+        train(extract(a.archive,a.cricbuzz_export))
+    else:
+        p.error("Provide an archive or --from-processed")

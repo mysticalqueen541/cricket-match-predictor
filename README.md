@@ -341,10 +341,56 @@ After the match, with a legal, verified delivery export and the matching publish
 
 ```bash
 python build_career_evidence.py /path/to/t20s_male_json.zip --cricbuzz-export /path/to/authorized.json
-python phase_forecasts.py /path/to/t20s_male_json.zip --cricbuzz-export /path/to/authorized.json
+python merge_scorecard_supplement.py
+python phase_forecasts.py --from-processed
 python career_forecasts.py
 python train_live.py /path/to/t20s_male_json.zip --cricbuzz-export /path/to/authorized.json
 python -m unittest discover -s tests -p 'test_live_training_inputs.py' -v
 ```
 
 Review held-out performance, dataset and fixture-level reconciliation before deploying any retrained artifact. Today's published pre-match cards should remain immutable. The training cutoff must be updated deliberately for future fixtures, but never to include a fixture being predicted.
+
+
+## Multi-source pre-match update (staged 27 December 2026)
+
+The source-of-truth inputs are the three compressed career CSVs and their
+provenance manifest. In addition to the Cricsheet archive, the supplementary
+Afghanistan T20I result/innings ledger uses public scorecard and result pages,
+including CricScore/Crickrida, TheSportsDB, Cricbuzz, ICC and BCCI. See the
+per-row source and cross-check URLs in `data/raw/afghanistan_scorecard_context.csv`.
+Some pages mirror the same underlying data; agreement is not proof of an
+independent delivery feed. The ledger contains 170 completed decisive results
+and includes three Super Over winners for the match-result model only.
+One no-result match, shortened innings, Super Overs and unresolved conflicting
+innings totals are excluded from the applicable training targets.
+`data/raw/verified_scorecard_phases.csv` adds 24 individually checked Cricbuzz
+first-innings phase aggregates, using the listed scorecards' powerplay runs,
+fall of wickets, and batting sixes. No delivery events were reconstructed.
+
+After deduplication the expanded candidate contains 3,781 decisive results,
+3,497 eligible first-innings contexts, and 3,356 first-innings phase records.
+The archive-based player encounter datasets are unchanged. Afghanistan now has
+scorecard-based outcome, score, chase and phase forecasts, but delivery-based
+player encounters remain unavailable. The phase dataset is not complete for
+all Afghanistan matches or all newly added scorecards. The live model is not
+retrained in this update; it still uses the previously verified delivery archive.
+The cutoff remains strictly before 27 December 2026.
+
+To repeat the training on the checked-in historical tables:
+
+```bash
+python merge_scorecard_supplement.py
+python phase_forecasts.py --from-processed
+python career_forecasts.py
+python -m unittest discover -s tests -p 'test_scorecard_supplement.py' -v
+```
+
+For an archive rebuild, first run build_career_evidence.py with the matching
+archive and any authorized delivery export; rebuild/merge phase history using
+the documented commands before training. Run the merge after the original raw
+data builders; it is idempotent. The candidate held-out 2026 match-winner
+accuracy is 70.2% (581 matches); the pre-toss first-innings forecast MAE is
+35.32 runs. The 27 December published prediction is preserved exactly in
+`artifacts/published_2026_12_27.json`; the candidate forecast artifact is
+separate, not an alteration of that published prediction. The production
+branch is intentionally left unchanged during the live match.

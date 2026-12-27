@@ -194,7 +194,10 @@ if valid and st.session_state.get("submitted")==scenario:
     st.markdown("### Prediction results")
     try:
         model,state=career_model()
-        result=forecast(model,state,a,b,ground)
+        if (a,b,ground)==DEFAULT and str(TARGET)=="2026-12-27":
+            result=json.loads((ROOT/"artifacts"/"published_2026_12_27.json").read_text())
+        else:
+            result=forecast(model,state,a,b,ground)
         if result["probability_a"] is None:
             card("PRE-MATCH WINNER PREDICTION","<h3>Data unavailable</h3>")
         else:
@@ -225,6 +228,6 @@ if valid and st.session_state.get("submitted")==scenario:
     except Exception as exc:
         st.error(f"Prediction unavailable: {exc}")
 coverage=json.loads((PROCESSED/"career_evidence.json").read_text())
-st.caption(f"Pre-toss estimates · Full career history · Results to {coverage['last_result_date']} · Deliveries to {coverage['last_archive_date']} · Cricsheet / BCCI / Cricbuzz")
+st.caption(f"Pre-toss estimates · Results to {coverage['last_result_date']} · Deliveries to {coverage['last_archive_date']} · Multi-source scorecards and delivery archive")
 if valid and st.session_state.get("submitted")==scenario and "Afghanistan" in (a,b) and not coverage["matches_by_team"].get("Afghanistan"):
-    st.caption("Afghanistan delivery data unavailable; results only.")
+    st.caption("Afghanistan: scorecard history available; delivery-level player matchups unavailable.")

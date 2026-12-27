@@ -9,9 +9,9 @@
   "last_archive_date": "2026-12-21",
   "last_result_date": "2026-12-24",
   "matches_with_deliveries": 3697,
-  "decisive_results_including_supplements": 3692,
-  "scorecard_only_results": 83,
-  "full_innings_context_matches": 3339,
+  "decisive_results_including_supplements": 3781,
+  "scorecard_only_results": 172,
+  "full_innings_context_matches": 3497,
   "career_battle_rows_active_players": 50781,
   "battle_rows_12_plus_balls": 7255,
   "battle_rows_24_plus_balls": 1452,
@@ -160,5 +160,23 @@
     "matches_with_deliveries": 3697,
     "non_decisive": 88
   },
-  "notes": "All published official men's T20Is before the cutoff; player battles restricted to players with recorded 2026 international activity, with all their archived T20I encounters retained. Super overs excluded. No franchise or ODI deliveries. Scorecard-only supplements enrich results and career totals where verified, but cannot supply battles. Cricsheet withholds Afghanistan; authorized Cricbuzz exports are optional and are counted separately. Early/latest coverage may remain incomplete."
+  "notes": "All published official men's T20Is before the cutoff; player battles restricted to players with recorded 2026 international activity, with all their archived T20I encounters retained. Super overs excluded. No franchise or ODI deliveries. Scorecard-only supplements enrich results and career totals where verified, but cannot supply battles. Cricsheet withholds Afghanistan; authorized Cricbuzz exports are optional and are counted separately. Early/latest coverage may remain incomplete.",
+  "phase_matches": 3356,
+  "multi_source_scorecards": {
+    "afghanistan_decisive_results_including_super_over": 170,
+    "afghanistan_regulation_contexts": 158,
+    "phase_scorecard_summaries": 24,
+    "sources": [
+      "BCCI",
+      "CricScore",
+      "Cricbuzz",
+      "CricketDatabase",
+      "Crickrida",
+      "ICC",
+      "SportsDB",
+      "Sri Lanka Cricket"
+    ],
+    "not_delivery_data": true,
+    "cutoff_exclusive": "2026-12-27"
+  }
 }

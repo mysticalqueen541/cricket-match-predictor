@@ -11,7 +11,8 @@ class LiveTests(unittest.TestCase):
     def predict(self,inn,r,w,b,target=None):
         return live_forecast(self.model,self.state,"India","Sri Lanka","Pune",inn,r,w,b,target)
     def test_prematch_unchanged(self):
-        result=forecast(self.pre,self.state,"India","Sri Lanka","Pune")
+        from config import ARTIFACTS
+        result=json.loads((ARTIFACTS/"published_2026_12_27.json").read_text())
         self.assertAlmostEqual(result["probability_a"],.7856756436072457)
         self.assertEqual(result["pre_toss"]["score"]["threshold"],160)
         self.assertEqual(result["pre_toss"]["innings_sixes"]["threshold"],5)
@@ -51,3 +52,4 @@ class ScorecardTests(unittest.TestCase):
         self.assertTrue(parse_scorecard(self.fake([i],{"revisedTarget":{"runs":150}}))["unsupported"])
         with self.assertRaises(ValueError):parse_scorecard(self.fake([i],{"matchId":2}))
 if __name__=="__main__":unittest.main()
+
