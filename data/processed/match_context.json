@@ -1,0 +1,9 @@
+{
+  "source": "https://cricsheet.org/downloads/t20s_male_json.zip",
+  "match_data_sha256": "9da42c317fe14b4029131753cf985a029abe6fcf607d45478118016b9f2513ab",
+  "cutoff": "2026-12-27",
+  "matches_checked": 2458,
+  "scenario_matches": 2273,
+  "battle_rows": 6515,
+  "minimum_balls": 12
+}

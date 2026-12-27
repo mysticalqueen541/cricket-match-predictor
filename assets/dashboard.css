@@ -62,3 +62,13 @@
 .leader-row strong{color:#55d4ff;font-size:12px;font-weight:750;white-space:nowrap}
 .leader-row small{color:#b9cce1;font-size:11px;white-space:nowrap}
 @media(max-width:500px){.leader-row{gap:5px;font-size:11px}.leader-row strong,.leader-row small{font-size:10px}}
+/* Match-first layout and brighter contrast */
+.block-container{max-width:1320px;padding-top:2.2rem}
+.stApp{background:radial-gradient(ellipse at 70% -15%,#1c4166 0%,#09182d 44%,#071426 100%)}
+.masthead h1{font-weight:850;letter-spacing:-.045em}
+.forecast{background:linear-gradient(110deg,#163d58 0%,#102b45 48%,#2d3047 100%);border-color:#5484a0;padding:22px 26px}
+.forecast-kicker{letter-spacing:.05em}
+.team-panel{border-left:none;border-top:4px solid var(--accent);background:linear-gradient(155deg,#18344e,#10233b 65%)}
+.stat-tile{min-height:92px}
+[data-testid="stBaseButton-primary"]{background:linear-gradient(95deg,#1571b7,#136c9b);font-size:16px}
+[data-testid="stVerticalBlockBorderWrapper"]{border-radius:16px}

@@ -50,6 +50,62 @@ def cricket_insights(data_hash):
     return (meta,pd.read_csv(PROCESSED/"player_leaders_2026.csv"),
             pd.read_csv(PROCESSED/"venue_context.csv"),pd.read_csv(PROCESSED/"team_innings_record.csv"))
 
+@st.cache_data(show_spinner=False)
+def load_context(data_hash):
+    from config import PROCESSED
+    meta=json.loads((PROCESSED/"match_context.json").read_text())
+    if meta["match_data_sha256"]!=data_hash or meta["cutoff"]!=str(TARGET):
+        raise ValueError("Match context does not match model history.")
+    return pd.read_csv(PROCESSED/"match_context.csv.gz"),pd.read_csv(PROCESSED/"player_battles.csv.gz")
+
+def scenario_stats(context,a,b,ground):
+    st.markdown("### Match conditions")
+    left,right=st.columns(2)
+    with left:
+        with st.container(border=True):
+            st.markdown("**Toss & innings order**")
+            toss=st.selectbox("Toss winner (optional)",["Not known",a,b],key="toss_team")
+            decision=st.radio("Decision",["Bat","Field"],horizontal=True,key="toss_decision",disabled=toss=="Not known")
+            at=context[context.venue==ground]
+            known=at[at.toss_winner.notna()]
+            if len(known):
+                st.metric("Toss winner also won at this venue",f"{(known.toss_winner==known.winner).mean():.0%}")
+                st.caption(f"{len(known)} historical matches with recorded toss.")
+            else:
+                st.caption("No verified toss records at this venue.")
+            if toss!="Not known":
+                other=b if toss==a else a
+                first,chaser=(toss,other) if decision=="Bat" else (other,toss)
+                st.write(f"{first} bats first · {chaser} chases")
+                rows=context[(context.toss_winner==toss)&(context.toss_decision==decision.lower())]
+                st.caption(f"{toss} won {int((rows.winner==toss).sum())}/{len(rows)} historical matches after winning the toss and choosing {decision.lower()}." if len(rows) else "No historical matches for this toss choice.")
+    with right:
+        with st.container(border=True):
+            st.markdown("**Target / chase explorer**")
+            chasing=st.selectbox("Chasing team",[a,b],key="chasing")
+            target=st.number_input("Target runs (hypothetical)",min_value=1,max_value=400,value=180,step=5)
+            rows=context[(context.chasing==chasing)&(context.target.between(target-10,target+10))]
+            st.metric("Historical chase success",f"{(rows.winner==chasing).mean():.0%}" if len(rows) else "No data")
+            st.caption(f"{int((rows.winner==chasing).sum())}/{len(rows)} wins chasing targets from {max(1,target-10)} to {target+10} across all venues." if len(rows) else f"No recorded chases within 10 runs of {target}.")
+            if 0<len(rows)<10: st.caption("Small sample — interpret cautiously.")
+    st.caption("Toss and target selections explore historical results only; they do not change the pre-match model prediction. Pitch, match time and confirmed XIs are not available.")
+
+def battle_tables(battles,a,b):
+    st.markdown("### Player battles")
+    st.caption("Direct batter vs bowler records since 2022, for players recorded in 2026. At least 12 balls faced; not confirmed squads.")
+    cols=st.columns(2)
+    for col,bat,bowl in [(cols[0],a,b),(cols[1],b,a)]:
+        with col:
+            with st.container(border=True):
+                st.markdown(f"**{bat} batters vs {bowl} bowlers**")
+                rows=battles[(battles.batting_team==bat)&(battles.bowling_team==bowl)].copy()
+                if rows.empty:
+                    st.caption("No qualifying direct player matchups in the archive.")
+                    continue
+                rows["Strike rate"]=(100*rows.runs/rows.balls).round(1)
+                rows=rows.sort_values(["balls","dismissals"],ascending=False).head(8)
+                st.dataframe(rows[["batter","bowler","runs","balls","dismissals","Strike rate"]].rename(columns={"batter":"Batter","bowler":"Bowler","runs":"Runs","balls":"Balls","dismissals":"Outs"}),hide_index=True,width="stretch")
+
 def player_tables(players,meta,t):
     rows=players[players.team==t].copy()
     if rows.empty:
@@ -196,7 +252,7 @@ except Exception as exc:
     st.warning(f"Extra ball-by-ball stats unavailable: {exc}")
 teams=sorted(set(matches.team_a)|set(matches.team_b))
 grounds=sorted(set(matches.venue)|{VENUE})
-st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Centre</h1><p>Match predictions and cricket statistics from historical results.</p></header>',unsafe_allow_html=True)
+st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Predictor</h1><p>Men’s T20 internationals · Historical data since 2022</p></header>',unsafe_allow_html=True)
 page=st.radio("Navigation",["Match predictor","Team ratings","Match records"],horizontal=True,label_visibility="collapsed")
 if "selected_fixture" not in st.session_state:
     st.session_state.selected_fixture=DEFAULT
@@ -205,59 +261,57 @@ if "prediction_fixture" not in st.session_state:
 
 if page=="Match predictor":
     sa,sb,sg=st.session_state.selected_fixture
-    st.markdown("### Choose your match")
-    left,right=st.columns(2,gap="medium")
-    with left:
-        a=st.selectbox("Team A",teams,index=teams.index(sa),key="team_a_picker")
-        ha=team_history(matches,a)
-        team_card(a,ha,"accent-a")
-        if styles is not None:
-            with st.container(border=True):
-                batting_order_record(styles,a)
-                player_tables(players,insight_meta,a)
-    with right:
-        b=st.selectbox("Team B",teams,index=teams.index(sb),key="team_b_picker")
-        hb=team_history(matches,b)
-        team_card(b,hb,"accent-b")
-        if styles is not None:
-            with st.container(border=True):
-                batting_order_record(styles,b)
-                player_tables(players,insight_meta,b)
     with st.container(border=True):
-        ground=st.selectbox("Match venue",grounds,index=grounds.index(sg),key="venue_picker")
-        venue_card(matches,ground,a,b,ha,hb)
-        if venue_data is not None:
-            st.markdown("**Venue scoring & innings order**")
-            venue_scoring(venue_data,ground)
-    st.session_state.selected_fixture=(a,b,ground)
-    current=(a,b,ground)
-    if a==b:
-        st.warning("Select two different teams to compare and predict.")
-    else:
-        if current==DEFAULT:
-            st.caption(f"3rd men's T20I · {TARGET:%d %B %Y} · Pune")
-        else:
-            st.caption(f"Hypothetical match-up · {TARGET:%d %B %Y}")
-        with st.container(border=True):
-            st.markdown("### Head-to-head")
-            h2h_card(pair_history(matches,a,b),a,b)
-        if st.button("Predict match winner",type="primary",width="stretch"):
-            st.session_state.prediction_fixture=current
+        st.markdown("### Select your match")
+        left,right,venue_col=st.columns([1,1,1])
+        with left: a=st.selectbox("Team A",teams,index=teams.index(sa),key="team_a_picker")
+        with right: b=st.selectbox("Team B",teams,index=teams.index(sb),key="team_b_picker")
+        with venue_col: ground=st.selectbox("Venue",grounds,index=grounds.index(sg),key="venue_picker")
+        current=(a,b,ground)
+        st.session_state.selected_fixture=current
+        if current==DEFAULT: st.caption(f"3rd men's T20I · {TARGET:%d %B %Y} · Pune")
+        else: st.caption(f"Hypothetical match-up · {TARGET:%d %B %Y}")
+        if a!=b:
+            if st.button("Predict match winner",type="primary",width="stretch"):
+                st.session_state.prediction_fixture=current
+        else: st.warning("Select two different teams to compare and predict.")
+    if a!=b:
         if current==st.session_state.prediction_fixture or current==DEFAULT:
             try:
-                if current==DEFAULT:
-                    result=bundle["forecast"]
+                if current==DEFAULT: result=bundle["forecast"]
                 else:
                     with st.spinner("Calculating match forecast…"):
                         result=cached_prediction(a,b,ground,bundle,report["data_sha256"],report.get("native_model_sha256",report["selected_model"]))
                 forecast_panel(result)
             except Exception as exc:
                 st.error(f"Unable to predict this match: {exc}")
+        else: st.info("Selections changed. Select Predict match winner for the new match-up.")
+        st.markdown("### Team comparison")
+        ha,hb=team_history(matches,a),team_history(matches,b)
+        left,right=st.columns(2,gap="medium")
+        for col,t,h,side in [(left,a,ha,"accent-a"),(right,b,hb,"accent-b")]:
+            with col:
+                team_card(t,h,side)
+                if styles is not None:
+                    with st.container(border=True):
+                        batting_order_record(styles,t)
+                        player_tables(players,insight_meta,t)
+        st.markdown("### Venue & head-to-head")
+        with st.container(border=True):
+            venue_card(matches,ground,a,b,ha,hb)
+            if venue_data is not None: venue_scoring(venue_data,ground)
+        with st.container(border=True):
+            h2h_card(pair_history(matches,a,b),a,b)
+        try:
+            context,battles=load_context(report["data_sha256"])
+        except Exception as exc:
+            st.warning(f"Match context unavailable: {exc}")
         else:
-            st.info("Selections changed. Select Predict match winner for the new match-up.")
+            scenario_stats(context,a,b,ground)
+            battle_tables(battles,a,b)
         with st.expander("How is the winner predicted?"):
             st.write("The model compares team strength, recent form, previous meetings, experience at the venue and rest between games. It learns from old results and is tested on later matches.")
-            st.caption("The batting, bowling and venue scoring statistics shown here are descriptive and do not change the trained winner model. The model does not use confirmed XIs, player statistics, toss, innings scores, pitch reports or weather.")
+            st.caption("Player, toss, target and venue scoring records are descriptive; they do not change the pre-match forecast. No confirmed XI, pitch or weather data is assumed.")
 
 elif page=="Team ratings":
     st.header("T20I team strength")

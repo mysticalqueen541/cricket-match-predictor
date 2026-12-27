@@ -56,6 +56,23 @@ class DashboardTests(unittest.TestCase):
         self.assertIn(TEAM_B,players.team.values)
         self.assertNotIn('Afghanistan',players.team.values)
 
+    def test_match_context(self):
+        path=ROOT/'data'/'processed'
+        meta=json.loads((path/'match_context.json').read_text())
+        self.assertEqual(meta['match_data_sha256'],hashlib.sha256((path/'matches.csv').read_bytes()).hexdigest())
+        ctx=pd.read_csv(path/'match_context.csv.gz')
+        battles=pd.read_csv(path/'player_battles.csv.gz')
+        self.assertEqual(len(ctx),meta['scenario_matches'])
+        self.assertEqual(len(battles),meta['battle_rows'])
+        self.assertTrue((ctx.date<meta['cutoff']).all())
+        self.assertTrue((battles.balls>=12).all())
+        app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("Player battles" in m.value for m in app.markdown))
+        app.selectbox(key="toss_team").select(TEAM_A).run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("bats first" in m.value for m in app.markdown))
+
     def test_changed_selection_requires_prediction(self):
         app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
         app.selectbox[0].select("Afghanistan").run()
