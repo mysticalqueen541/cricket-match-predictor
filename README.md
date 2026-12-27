@@ -186,3 +186,32 @@ cricket_prediction/
 ```
 
 Model files use joblib/pickle: load only artifacts generated locally by this project. For publication, verify source permissions before distributing scraped records. Cite ESPNcricinfo or Cricsheet as actually used, publish data cutoff and backtest metrics, and do not report placeholder numbers.
+
+### Career evidence (pre-match snapshot)
+
+The dashboard uses a separate historical evidence dataset built with
+`python build_career_evidence.py /path/to/t20s_male_json.zip` from the published
+[Cricsheet men's T20I JSON archive](https://cricsheet.org/downloads/t20s_male_json.zip).
+The existing prediction model and its 2022-onward training inputs are unchanged.
+
+The 27 December 2026 snapshot includes all 3,697 published official matches in
+that archive, from 17 February 2005 to 21 December 2026. Player encounters use
+regulation deliveries, stable registry IDs and the existing balls-faced convention.
+Only players with observed 2026 activity are eligible, and matches from their
+earlier careers are included. Verified India/Sri Lanka squad names are applied
+when available. Other pairings are not confirmed playing squads. The dashboard
+shows the best-supported four encounters in each direction; fewer than 24 balls
+does not receive a directional matchup classification.
+
+The career evidence tables include 3,692 decisive results (including 83 verified
+scorecard-only supplements), 3,339 standard 20-over innings/chase contexts,
+and 50,781 recorded active-player encounters, of which 7,255 have at least 12
+balls and 1,452 have at least 24 balls. Career/recent player totals also include
+the two verified December India/Sri Lanka aggregate scorecards where possible.
+Those scorecards cannot supply direct player encounters. Cricsheet withholds
+Afghanistan men's matches, and some early/latest matches may be unavailable.
+Matchup labels are descriptive, not trained individual predictions.
+
+The dataset provenance and date/coverage counts are recorded in
+`data/processed/career_evidence.json`. Run the independent regression tests with
+`python -m unittest discover -s tests -p 'test_career_evidence.py'`.

@@ -1,5 +1,7 @@
 """Single-screen T20I match scenario and prediction dashboard."""
 import os
+import json
+import hashlib
 os.environ.setdefault("OMP_NUM_THREADS","1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
 from html import escape
@@ -8,7 +10,7 @@ import streamlit as st
 from config import ROOT,TARGET,TEAM_A,TEAM_B,VENUE,PROCESSED
 from dashboard_data import load_dashboard_data,load_scenario_model
 from forecast_extras import load_extras,score_prediction,chase_prediction,order_prediction
-from series_supplement import load_series,merge_series
+from series_supplement import load_series
 
 DEFAULT=(TEAM_A,TEAM_B,VENUE)
 st.set_page_config(page_title="The Cricket Decoded | T20I Match Predictor",layout="wide",page_icon="🏏",initial_sidebar_state="collapsed")
@@ -30,10 +32,16 @@ def predict_match(a,b,ground,_bundle,data_hash):
 def extras(_matches,data_hash): return load_extras(_matches)
 
 @st.cache_data(show_spinner=False)
-def evidence_data(_matches,data_hash):
-    paths=["player_leaders_2026.csv","venue_context.csv","team_innings_record.csv","match_context.csv.gz"]
-    p,v,s,c=merge_series(_matches,*[pd.read_csv(PROCESSED/path) for path in paths])
-    return p,v,s,c,pd.read_csv(PROCESSED/"player_battles.csv.gz")
+def evidence_data(_matches,data_hash,career_hash):
+    p=pd.read_csv(PROCESSED/"career_recent_players.csv.gz")
+    career=pd.read_csv(PROCESSED/"career_players.csv.gz")
+    battles=pd.read_csv(PROCESSED/"career_battles.csv.gz")
+    history=pd.read_csv(PROCESSED/"career_results.csv.gz",dtype={"match_id":str})
+    history["date"]=pd.to_datetime(history.date).dt.date
+    full=pd.read_csv(PROCESSED/"career_context.csv.gz",dtype={"match_id":str})
+    venue_all=full.assign(first_innings_runs=full.target-1,bat_first_wins=(full.winner==full.batting_first).astype(int),chase_wins=(full.winner==full.chasing).astype(int)).groupby("venue",as_index=False).agg(matches=("match_id","size"),first_innings_runs=("first_innings_runs","sum"),bat_first_wins=("bat_first_wins","sum"),chase_wins=("chase_wins","sum"))
+    meta=json.loads((PROCESSED/"career_evidence.json").read_text())
+    return p,venue_all,full,battles,history,career,meta
 
 def card(title,body,note="",side="neutral"):
     st.markdown(f'<div class="prediction-card {side}"><div class="card-label">{escape(title)}</div>{body}<div class="card-note">{escape(note)}</div></div>',unsafe_allow_html=True)
@@ -81,9 +89,11 @@ def plain_table(frame, empty="No verified records for this selection."):
     st.markdown(f'<div class="plain-table"><table><thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table></div>',unsafe_allow_html=True)
 
 def supporting_records(matches,a,b,ground,squads,absent):
-    p,v,s,c,battles=evidence_data(matches,report["data_sha256"])
+    evidence_hash=hashlib.sha256((PROCESSED/"career_evidence.json").read_bytes()).hexdigest()
+    p,v,c,battles,history,career,meta=evidence_data(matches,report["data_sha256"],evidence_hash)
     st.markdown("### Player battles")
-    st.caption("Direct historical matchups · minimum 12 balls. Labels are descriptive rules, not trained player forecasts; fewer than 24 balls is a limited sample.")
+    if not squads: st.caption("Current squads not verified for this pairing; displayed players had recorded 2026 activity and may not be selected.")
+    st.caption(f"Career T20I encounters from {meta['first_date'][:4]} to {meta['last_archive_date']} · {meta['archive_matches']:,} archived matches. Players with recorded 2026 activity, filtered to verified squads when available; no IPL or ODI data. Fewer than 24 balls: no advantage assigned.")
     for col,bat,bowl,side in zip(st.columns(2),[a,b],[b,a],["a","b"]):
         with col:
             with st.container(border=True,key="battle_"+side):
@@ -94,27 +104,31 @@ def supporting_records(matches,a,b,ground,squads,absent):
                     bo={x:n for n,x in squads[bowl].items() if x and n not in absent[bowl]}
                     rows=rows[rows.batter.isin(ba)&rows.bowler.isin(bo)].copy()
                     rows["batter"]=rows.batter.map(ba);rows["bowler"]=rows.bowler.map(bo)
-                rows=rows[rows.balls>=12].copy()
+                rows=rows[rows.balls>0].copy()
                 rows["SR"]=(100*rows.runs/rows.balls).round(1)
-                rows["Matchup"]=rows.apply(lambda r: "Limited sample" if r.balls<24 else "Bowler advantage" if r.dismissals>=3 and r.SR<130 else "Batter advantage" if r.SR>=150 and r.dismissals/r.balls<=0.05 else "Contested",axis=1) if len(rows) else pd.Series(dtype=str)
-                if rows.empty: st.caption("No recorded matchups meeting the minimum sample.")
+                rows["Matchup"]=rows.apply(lambda r: "Small sample · no edge assigned" if r.balls<24 else "Bowler advantage" if r.dismissals>=3 and r.SR<130 else "Batter advantage" if r.SR>=150 and r.dismissals/r.balls<=0.05 else "Contested",axis=1) if len(rows) else pd.Series(dtype=str)
+                if rows.empty: st.caption("No recorded head-to-head deliveries for the eligible players in the available archive.")
                 for r in rows.sort_values(["balls","dismissals"],ascending=False).head(4).itertuples(index=False):
                     metrics=[("Runs",r.runs),("Balls",r.balls),("Outs",r.dismissals),("Strike rate",r.SR)]
-                    st.markdown('<div class="battle-tile"><div class="battle-kind">'+escape(str(r.Matchup))+'</div><div class="battle-names">'+escape(str(r.batter))+' <span>vs</span> '+escape(str(r.bowler))+'</div><div class="battle-metrics">'+''.join(f'<div><strong>{escape(str(v))}</strong><span>{escape(k)}</span></div>' for k,v in metrics)+'</div></div>',unsafe_allow_html=True)
+                    st.markdown('<div class="battle-tile"><div class="battle-kind">'+escape(str(r.Matchup))+'</div><div class="battle-names">'+escape(str(r.batter))+' <span>vs</span> '+escape(str(r.bowler))+'</div><div class="battle-metrics">'+''.join(f'<div><strong>{escape(str(v))}</strong><span>{escape(k)}</span></div>' for k,v in metrics)+'</div><div class="card-note">'+escape(f"{r.matches} T20I match{'es' if r.matches!=1 else ''} · {r.first_date} to {r.last_date}")+'</div></div>',unsafe_allow_html=True)
     st.markdown("### Supporting match evidence")
-    st.caption("Supporting historical records, not predicted player performance. Partial coverage.")
+    st.caption(f"Historical evidence, not player forecasts · {len(history):,} decisive results through {meta['last_result_date']}; venue/chase records use standard 20-over matches only. Archive coverage is incomplete.")
     for col,t,side in zip(st.columns(2),[a,b],["a","b"]):
         with col:
             with st.container(border=True,key="analysis_"+side):
                 st.markdown(f"**{escape(t)}**")
-                rows=matches[(matches.team_a==t)|(matches.team_b==t)].sort_values(["date","match_id"])
+                rows=history[(history.team_a==t)|(history.team_b==t)].sort_values(["date","match_id"])
                 recent=rows.tail(10);last3=rows.tail(3);last5=rows.tail(5);year=rows[rows.date.map(lambda d:d.year)==2025]
                 ch=c[c.chasing==t]
-                metrics=[("Win rate since 2022",rate((rows.winner==t).sum(),len(rows))),("Chase win rate",rate((ch.winner==t).sum(),len(ch))),("Last 3 wins",rate((last3.winner==t).sum(),len(last3))),("Last 5 wins",rate((last5.winner==t).sum(),len(last5))),("Recent form · last 10",rate((recent.winner==t).sum(),len(recent))),("2025 win rate",rate((year.winner==t).sum(),len(year)))]
+                metrics=[("Recorded career win rate",rate((rows.winner==t).sum(),len(rows))),("Chase win rate",rate((ch.winner==t).sum(),len(ch))),("Last 3 wins",rate((last3.winner==t).sum(),len(last3))),("Last 5 wins",rate((last5.winner==t).sum(),len(last5))),("Recent form · last 10",rate((recent.winner==t).sum(),len(recent))),("2025 win rate",rate((year.winner==t).sum(),len(year)))]
                 st.markdown('<div class="evidence-grid">'+''.join(f'<div><span>{escape(k)}</span><strong>{escape(val)}</strong></div>' for k,val in metrics)+'</div>',unsafe_allow_html=True)
                 pr=player_rows(p,t,squads,absent[t])
                 bat=pr[pr.balls_faced>0].sort_values(["runs","balls_faced"],ascending=False).head(5).copy()
                 bowl=pr[pr.legal_balls>0].sort_values(["wickets","legal_balls"],ascending=False).head(5).copy()
+                career_rows=player_rows(career,t,squads,absent[t])
+                career_by_name=career_rows.groupby("player")[["runs","wickets"]].sum()
+                bat["Career runs"]=bat.player.map(career_by_name.runs).astype("Int64")
+                bowl["Career wickets"]=bowl.player.map(career_by_name.wickets).astype("Int64")
                 bat["Strike rate"]=(100*bat.runs/bat.balls_faced).round(1)
                 bowl["Economy"]=(6*bowl.runs_conceded/bowl.legal_balls).round(2)
                 st.markdown("**Top batters · 2026 recorded**")
@@ -124,9 +138,9 @@ def supporting_records(matches,a,b,ground,squads,absent):
                     run_share=original.runs.sum()/total.runs.sum() if total.runs.sum()>0 else 0
                     wicket_share=original.wickets.sum()/total.wickets.sum() if total.wickets.sum()>0 else 0
                     st.caption(f"Marked unavailable players account for {run_share:.1%} of recorded 2026 runs and {wicket_share:.1%} of wickets in this team dataset. Historical contribution, not predicted probability impact.")
-                plain_table(bat[["player","runs","Strike rate"]].rename(columns={"player":"Player","runs":"Runs"}))
+                plain_table(bat[["player","runs","Strike rate","Career runs"]].rename(columns={"player":"Player","runs":"Runs"}))
                 st.markdown("**Top bowlers · 2026 recorded**")
-                plain_table(bowl[["player","wickets","Economy"]].rename(columns={"player":"Player","wickets":"Wickets"}))
+                plain_table(bowl[["player","wickets","Economy","Career wickets"]].rename(columns={"player":"Player","wickets":"Wickets"}))
     with st.container(border=True,key="result_venue"):
         st.markdown(f"**Venue · {escape(ground)}**")
         at=v[v.venue==ground]
@@ -136,8 +150,8 @@ def supporting_records(matches,a,b,ground,squads,absent):
             st.markdown('<div class="evidence-grid four">'+''.join(f'<div><span>{escape(k)}</span><strong>{escape(val)}</strong></div>' for k,val in metrics)+'</div>',unsafe_allow_html=True)
         else: st.caption("No verified full-innings records at this venue.")
     with st.container(border=True,key="result_h2h"):
-        st.markdown("**Head-to-head**")
-        pair=matches[((matches.team_a==a)&(matches.team_b==b))|((matches.team_a==b)&(matches.team_b==a))].sort_values(["date","match_id"])
+        st.markdown("**Head-to-head · recorded T20I history**")
+        pair=history[((history.team_a==a)&(history.team_b==b))|((history.team_a==b)&(history.team_b==a))].sort_values(["date","match_id"])
         if len(pair):
             wa=int((pair.winner==a).sum());wb=int((pair.winner==b).sum())
             st.markdown(f'<div class="prob-row compact"><div><span>{escape(a)}</span><strong class="blue">{wa} wins</strong></div><div><span>{escape(b)}</span><strong class="gold">{wb} wins</strong></div></div><div class="prob-track"><div class="blue-fill" style="width:{100*wa/len(pair):.6f}%"></div><div class="gold-fill" style="width:{100*wb/len(pair):.6f}%"></div></div>',unsafe_allow_html=True)
@@ -258,7 +272,7 @@ if valid and st.session_state.get("submitted")==scenario:
         st.error(f"Prediction unavailable: {exc}")
 elif valid:
     st.info("Select PREDICT WINNER to reveal the complete prediction.")
-st.caption("Cricsheet, BCCI and Cricbuzz · Data before 27 December 2026 · Coverage is partial.")
+st.caption("Cricsheet, BCCI and Cricbuzz · Pre-match cutoff: 27 December 2026 · Scorecard-only matches cannot supply player battles; Afghanistan ball-by-ball data is unavailable in Cricsheet.")
 if valid and st.session_state.get("submitted")==scenario:
     st.markdown("### How the predictions work")
     st.caption("Team strength, recent form and venue drive the pre-toss model. First-innings totals and conditional chase scenarios use separate models. Player records are historical evidence, not individual performance forecasts. Predictions are estimates.")
