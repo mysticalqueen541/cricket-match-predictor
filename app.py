@@ -59,60 +59,57 @@ teams=sorted(set(matches.team_a)|set(matches.team_b))
 grounds=sorted(set(matches.venue)|{VENUE})
 st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Predictor</h1></header>',unsafe_allow_html=True)
 with st.container(border=True):
-    left,right,venue=st.columns(3)
+    left,right=st.columns(2)
     with left: a=st.selectbox("Team A",teams,index=teams.index(TEAM_A),key="team_a_picker")
     with right: b=st.selectbox("Team B",teams,index=teams.index(TEAM_B),key="team_b_picker")
-    with venue: ground=st.selectbox("Venue",grounds,index=grounds.index(VENUE),key="venue_picker")
-    current=(a,b,ground)
-    if current==DEFAULT:
-        st.caption("India vs Sri Lanka · 3rd T20I · 27 December 2026 · 7:00 PM IST · Pune")
+    ground=st.selectbox("Venue",grounds,index=grounds.index(VENUE),key="venue_picker")
+    if (a,b,ground)==DEFAULT:
+        st.caption("India vs Sri Lanka · 3rd T20I · 27 December 2026 · Pune")
     else:
-        st.caption("Hypothetical match · 27 December 2026")
-    left,right=st.columns(2)
-    order_options=["Not known yet",a,b] if a!=b else ["Not known yet",a]
-    with left: batting=st.selectbox("Team batting first",order_options,key="first_"+a+"_"+b)
-    with right: target=st.number_input("Target to chase (optional)",min_value=1,max_value=400,value=None,step=1,placeholder="Enter actual or hypothetical target")
-    if a==b:
-        st.warning("Select two different teams.")
-    else:
-        st.button("Predict match",type="primary",width="stretch",key="predict_button",on_click=lambda:st.session_state.update(submitted=(a,b,ground,batting,target)))
-
-if "submitted" not in st.session_state:
-    st.session_state.submitted=(*DEFAULT,"Not known yet",None)
-if a!=b:
-    if st.session_state.submitted!=(a,b,ground,batting,target):
-        st.info("Select Predict match to calculate your updated forecast.")
-    else:
-        try:
-            result=predict_match(a,b,ground,bundle,report["data_sha256"])
-            winner_panel(result)
-        except Exception as exc:
-            st.error(f"Winner prediction unavailable: {exc}")
-        try:
-            model,h=extras(matches,report["data_sha256"])
-            st.markdown("### Projected first-innings score")
+        st.caption("Hypothetical T20I match")
+    with st.form("predict_form"):
+        left,right=st.columns(2)
+        with left:
+            toss=st.radio("Toss winner",["Not known yet",a,b] if a!=b else ["Not known yet",a],horizontal=True,key="toss_"+a+"_"+b)
+        with right:
+            decision=st.radio("Toss decision",["Bat","Field"],horizontal=True)
+        target=st.number_input("Target to chase (optional)",min_value=1,max_value=400,value=None,step=1)
+        st.caption("Toss determines batting order for score and chase projections; the pre-match winner model does not use toss.")
+        submitted=st.form_submit_button("Predict match",type="primary",width="stretch")
+    batting="Not known yet" if toss=="Not known yet" else toss if decision=="Bat" else b if toss==a else a
+if a==b:
+    st.warning("Select two different teams.")
+elif submitted:
+    try:
+        result=predict_match(a,b,ground,bundle,report["data_sha256"])
+        winner_panel(result)
+    except Exception as exc:
+        st.error(f"Winner prediction unavailable: {exc}")
+    try:
+        model,h=extras(matches,report["data_sha256"])
+        st.markdown("### Projected first-innings score")
+        if batting=="Not known yet":
+            cols=st.columns(2)
+            with cols[0]: score_panel(model,h,a,b,ground,"a")
+            with cols[1]: score_panel(model,h,b,a,ground,"b")
+            st.caption("Alternative projections depending on which team bats first, not scores for both innings.")
+        else:
+            other=b if batting==a else a
+            score_panel(model,h,batting,other,ground,"a" if batting==a else "b")
+        if target is not None:
+            st.markdown("### Chase prediction")
             if batting=="Not known yet":
-                cols=st.columns(2)
-                with cols[0]: score_panel(model,h,a,b,ground,"a")
-                with cols[1]: score_panel(model,h,b,a,ground,"b")
-                st.caption("Alternative projections depending on which team bats first, not scores for both innings.")
+                st.info("Choose the team batting first to calculate a chase prediction.")
             else:
-                other=b if batting==a else a
-                score_panel(model,h,batting,other,ground,"a" if batting==a else "b")
-            if target is not None:
-                st.markdown("### Chase prediction")
-                if batting=="Not known yet":
-                    st.info("Choose the team batting first to calculate a chase prediction.")
+                chasing=b if batting==a else a
+                chance=chase_prediction(model,h,batting,chasing,ground,target)
+                if chance is None:
+                    st.info("No reliable chase prediction for this target and pairing within the model's training coverage.")
                 else:
-                    chasing=b if batting==a else a
-                    chance=chase_prediction(model,h,batting,chasing,ground,target)
-                    if chance is None:
-                        st.info("No reliable chase prediction for this target and pairing within the model's training coverage.")
-                    else:
-                        pick=chasing if chance>.5 else batting if chance<.5 else "No clear favourite"
-                        card(f"Winner if the target is {target}",f'<h2>{escape(pick)}</h2><div class="prob-row"><div><span>{escape(chasing)} chase win</span><strong class="blue">{chance:.1%}</strong></div><div><span>{escape(batting)} defend win</span><strong class="gold">{1-chance:.1%}</strong></div></div><div class="prob-track"><div class="blue-fill" style="width:{100*chance:.6f}%"></div><div class="gold-fill" style="width:{100*(1-chance):.6f}%"></div></div>',"Conditional prediction at the start of the chase; not a live ball-by-ball forecast.")
-        except Exception as exc:
-            st.warning(f"Score or chase prediction unavailable: {exc}")
+                    pick=chasing if chance>.5 else batting if chance<.5 else "No clear favourite"
+                    card(f"Winner if the target is {target}",f'<h2>{escape(pick)}</h2><div class="prob-row"><div><span>{escape(chasing)} chase win</span><strong class="blue">{chance:.1%}</strong></div><div><span>{escape(batting)} defend win</span><strong class="gold">{1-chance:.1%}</strong></div></div><div class="prob-track"><div class="blue-fill" style="width:{100*chance:.6f}%"></div><div class="gold-fill" style="width:{100*(1-chance):.6f}%"></div></div>',"Conditional prediction at the start of the chase; not a live ball-by-ball forecast.")
+    except Exception as exc:
+        st.warning(f"Score or chase prediction unavailable: {exc}")
 st.caption("Historical data before 27 December 2026 · Cricsheet, BCCI and Cricbuzz · Coverage is partial.")
 with st.expander("How the predictions work"):
     st.write("Match winner: compares team strength, recent results and venue experience. Score: learns from previous first-innings totals and the teams' past batting and bowling. Chase: combines the target with the teams' experience and form. The score range reflects uncertainty measured on later games. All models are tested on games after training, with no match-day result used.")
