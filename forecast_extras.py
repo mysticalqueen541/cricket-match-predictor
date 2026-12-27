@@ -80,7 +80,7 @@ def fit_extras():
     valid=frame[(frame.date>=VALID_START)&(frame.date<TEST_START)]
     test=frame[frame.date>=TEST_START]
     out={"hashes":source_hashes(),"cutoff":str(TARGET),"rows":len(frame),"splits":{"train":len(train),"validation":len(valid),"test":len(test)}}
-    for name,cols,y,est in [("score",SCORE,"score",Ridge(alpha=10)),("order",SCORE,"chase_win",LogisticRegression(C=1,max_iter=1000)),("chase",CHASE,"chase_win",LogisticRegression(C=1,max_iter=1000))]:
+    for name,cols,y,est in [("score",SCORE,"score",Ridge(alpha=10)),("chase",CHASE,"chase_win",LogisticRegression(C=1,max_iter=1000))]:
         scaler=StandardScaler().fit(train[cols]); est.fit(scaler.transform(train[cols]),train[y])
         p=lambda d: est.predict(scaler.transform(d[cols])) if name=="score" else est.predict_proba(scaler.transform(d[cols]))[:,1]
         obj={"features":cols,"mean":scaler.mean_.tolist(),"scale":scaler.scale_.tolist(),"coef":est.coef_.reshape(-1).tolist(),"intercept":float(np.asarray(est.intercept_).reshape(-1)[0])}
@@ -117,9 +117,5 @@ def chase_prediction(artifact,h,first,chasing,venue,target):
     m=artifact["chase"]
     if not m["target_min"]<=target<=m["target_max"] or len(h.bat[first])<5 or len(h.bowl[chasing])<5: return None
     return outcome(m,h.snapshot(first,chasing,venue,TARGET,target),True)
-
-def order_prediction(artifact,h,first,chasing,venue):
-    if len(h.bat[first])<5 or len(h.bowl[chasing])<5: return None
-    return outcome(artifact["order"],h.snapshot(first,chasing,venue,TARGET),True)
 
 if __name__=="__main__": fit_extras()
