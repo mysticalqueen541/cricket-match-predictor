@@ -274,3 +274,30 @@ score and chase models require a separate verified data/retraining cycle to
 incorporate new delivery records. Missing fixtures not already in the ledger
 must first be independently reconciled into the match-level data. Never
 publish a licensed raw export unless its license permits redistribution.
+
+## Full-career pre-toss models (2026-12-27)
+
+Run `python career_forecasts.py` with the training requirements installed. The
+dashboard uses the resulting `artifacts/career_forecasts.json` instead of the
+legacy 2022+ model artifacts (which remain available for comparison). The data
+inputs are the checked-in career results, innings context and phase history
+(3,692 decisive results, 3,339 eligible first innings, 3,332 eligible phase
+records). The latest aggregate/ball-by-ball dates differ. No live fields or
+future results are features. Each metric uses separate availability checks.
+
+The history starts in 2005; model fitting includes all eligible fixtures through
+2024, with at least five prior observations per relevant team. Candidate ridge
+and logistic models (including recency-weighted variants) and simple baselines
+are selected on 2025 only; 2026 is held out. Same-day matches are never used
+for one another's features. First-innings predictions before the toss use
+symmetric team features; distinct batting-first scenarios and target-conditioned
+chase scenarios are displayed separately. The card thresholds use the 35th
+percentile of 2025 signed prediction residuals, rounded down to a practical
+integer threshold. They are estimates, not outcome guarantees. Central error
+bands use the 80th percentile of absolute validation residuals. The report
+includes 2026 MAE/log loss, interval coverage and threshold hit rates.
+
+`artifacts/career_prediction.json` is the frozen default fixture's forecast.
+The three Instagram calls for this fixture are derived from its winner and
+pre-toss score/sixes thresholds. No additional player-level forecasts are
+claimed, and unavailable Afghanistan delivery-level data is not imputed.

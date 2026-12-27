@@ -8,10 +8,9 @@ from html import escape
 import pandas as pd
 import streamlit as st
 from config import ROOT,TARGET,TEAM_A,TEAM_B,VENUE,PROCESSED
-from dashboard_data import load_dashboard_data,load_scenario_model
-from forecast_extras import load_extras,score_prediction,chase_prediction
+from dashboard_data import load_dashboard_data
 from series_supplement import load_series
-from phase_forecasts import load_phase_forecasts,phase_prediction
+from career_forecasts import load_career_forecasts, forecast
 
 DEFAULT=(TEAM_A,TEAM_B,VENUE)
 st.set_page_config(page_title="The Cricket Decoded | T20I Match Predictor",layout="wide",page_icon="🏏",initial_sidebar_state="collapsed")
@@ -21,19 +20,7 @@ st.markdown(f"<style>{(ROOT/'assets/prediction.css').read_text(encoding='utf-8')
 def dashboard(): return load_dashboard_data()
 
 @st.cache_resource(show_spinner=False)
-def native_model(report): return load_scenario_model(report)
-
-@st.cache_data(show_spinner=False,max_entries=64)
-def predict_match(a,b,ground,_bundle,data_hash):
-    if (a,b,ground)==DEFAULT and _bundle["forecast"].get("explanations"): return _bundle["forecast"]
-    from predict import prediction
-    return prediction({"model":native_model(_bundle["report"]),"report":_bundle["report"]},_bundle["matches"],a,b,ground)
-
-@st.cache_resource(show_spinner=False)
-def extras(_matches,data_hash): return load_extras(_matches)
-
-@st.cache_resource(show_spinner=False)
-def phases(): return load_phase_forecasts()
+def career_model(): return load_career_forecasts()
 
 @st.cache_data(show_spinner=False)
 def evidence_data(_matches,data_hash,career_hash):
@@ -56,22 +43,20 @@ def winner_panel(a,b,p,label):
     winner=a if p>q else b if q>p else "No clear favourite"
     st.markdown(f'<section class="winner-panel"><div class="card-label">{escape(label)}</div><h2>{escape(winner)}</h2><div class="prob-row"><div><span>{escape(a)}</span><strong class="blue">{p:.1%}</strong></div><div><span>{escape(b)}</span><strong class="gold">{q:.1%}</strong></div></div><div class="prob-track"><div class="blue-fill" style="width:{100*p:.6f}%"></div><div class="gold-fill" style="width:{100*q:.6f}%"></div></div></section>',unsafe_allow_html=True)
 
-def score_panel(model,h,first,other,ground,side):
-    projected=score_prediction(model,h,first,other,ground)
+def score_panel(first, projected, side):
     if projected is None:
         card(f"{first} bats first","<h3>Data unavailable</h3>",side=side)
         return
-    estimate,low,high=projected
+    estimate,low,high=round(projected["estimate"]),projected["low"],projected["high"]
     card(f"{first} bats first",f'<div class="projected">{estimate}<small> runs</small></div><div class="range-track"><span></span></div><div class="range-label"><span>{low}</span><span>{high}</span></div>',side=side)
 
-def phase_panel(model,h,first,other,ground,side):
-    forecast=phase_prediction(model,h,first,other,ground)
-    if forecast is None:
+def phase_panel(first, values, side):
+    pp,six,wk=values["powerplay_runs"],values["innings_sixes"],values["powerplay_wickets"]
+    if pp is None or six is None:
         card(f"{first} bats first","<h3>Data unavailable</h3>",side=side)
         return
-    pp,lo,hi=forecast["powerplay_runs"]
-    six,sl,sh=forecast["innings_sixes"]
-    card(f"{first} bats first",f'<div class="projected">{round(pp)}<small> runs · 6 overs</small></div><div class="range-label"><span>{round(lo)}</span><span>{round(hi)}</span></div><div class="evidence-grid"><div><span>Predicted innings sixes</span><strong>{round(six)}</strong></div><div><span>Sixes range</span><strong>{round(sl)}–{round(sh)}</strong></div></div>',side=side)
+    wickets="" if wk is None else f'<div><span>Powerplay wickets</span><strong>{wk["estimate"]:.1f}</strong></div>'
+    card(f"{first} bats first",f'<div class="projected">{round(pp["estimate"])}<small> runs · 6 overs</small></div><div class="range-label"><span>{pp["low"]}</span><span>{pp["high"]}</span></div><div class="evidence-grid"><div><span>Predicted innings sixes</span><strong>{round(six["estimate"])}</strong></div><div><span>Sixes range</span><strong>{six["low"]}–{six["high"]}</strong></div>{wickets}</div>',side=side)
 
 def rate(n,d):
     return f"{n/d:.1%} ({n}/{d})" if d else "No data"
@@ -203,29 +188,38 @@ valid=a!=b
 if valid and st.session_state.get("submitted")==scenario:
     st.markdown("### Prediction results")
     try:
-        result=predict_match(a,b,ground,bundle,report["data_sha256"])
-        model,h=extras(matches,report["data_sha256"])
-        winner_panel(a,b,result["probability_a"],"PRE-MATCH WINNER PREDICTION")
-        st.markdown("### Predicted first-innings score")
-        for col,bat,bowl,side in zip(st.columns(2),[a,b],[b,a],["a","b"]):
-            with col: score_panel(model,h,bat,bowl,ground,side)
-        st.markdown("### Chase prediction")
-        for col,bat,bowl,side in zip(st.columns(2),[a,b],[b,a],["b","a"]):
+        model,state=career_model()
+        result=forecast(model,state,a,b,ground)
+        if result["probability_a"] is None:
+            card("PRE-MATCH WINNER PREDICTION","<h3>Data unavailable</h3>")
+        else:
+            winner_panel(a,b,result["probability_a"],"PRE-MATCH WINNER PREDICTION")
+        st.markdown("### Pre-toss predictions")
+        for col,key,label,unit,side in zip(st.columns(3),["score","powerplay_runs","innings_sixes"],["First-innings total","First-innings powerplay","First-innings sixes"],["runs","runs","sixes"],["a","neutral","b"]):
             with col:
-                projection=score_prediction(model,h,bat,bowl,ground)
-                chance=None if projection is None else chase_prediction(model,h,bat,bowl,ground,projection[0]+1)
+                val=result["pre_toss"][key]
+                if val is None:
+                    card(label,"<h3>Data unavailable</h3>",side=side)
+                else:
+                    card(label,f'<div class="projected">{val["threshold"]}+ <small>{unit}</small></div><div class="card-note">Projected {round(val["estimate"])} · Range {val["low"]}–{val["high"]}</div>',side=side)
+        st.markdown("### Predicted first-innings score")
+        for col,bat,side in zip(st.columns(2),[a,b],["a","b"]):
+            with col: score_panel(bat,result["batting_first"][bat]["score"],side)
+        st.markdown("### Chase prediction")
+        for col,bowl,side in zip(st.columns(2),[b,a],["b","a"]):
+            with col:
+                chance=result["chase_scenarios"][bowl]
                 if chance is None:
                     card(f"{bowl} chasing","<h3>Data unavailable</h3>",side=side)
                 else:
-                    card(f"{bowl} chasing {projection[0]+1}",f'<div class="projected">{chance:.1%}</div>',side=side)
+                    card(f"{bowl} chasing {chance['target']}",f'<div class="projected">{chance["probability"]:.1%}</div>',side=side)
         st.markdown("### Powerplay & sixes prediction")
-        phase_model,phase_history=phases()
-        for col,bat,bowl,side in zip(st.columns(2),[a,b],[b,a],["a","b"]):
-            with col: phase_panel(phase_model,phase_history,bat,bowl,ground,side)
+        for col,bat,side in zip(st.columns(2),[a,b],["a","b"]):
+            with col: phase_panel(bat,result["batting_first"][bat],side)
         supporting_records(matches,a,b,ground,squads)
     except Exception as exc:
         st.error(f"Prediction unavailable: {exc}")
 coverage=json.loads((PROCESSED/"career_evidence.json").read_text())
-st.caption(f"Estimates · Results to {coverage['last_result_date']} · Deliveries to {coverage['last_archive_date']} · Cricsheet / BCCI / Cricbuzz")
+st.caption(f"Pre-toss estimates · Full career history · Results to {coverage['last_result_date']} · Deliveries to {coverage['last_archive_date']} · Cricsheet / BCCI / Cricbuzz")
 if valid and st.session_state.get("submitted")==scenario and "Afghanistan" in (a,b) and not coverage["matches_by_team"].get("Afghanistan"):
     st.caption("Afghanistan delivery data unavailable; results only.")
