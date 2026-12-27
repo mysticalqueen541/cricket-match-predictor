@@ -98,7 +98,7 @@ def supporting_records(matches,a,b,ground,squads,absent):
                 rows["SR"]=(100*rows.runs/rows.balls).round(1)
                 rows["Matchup"]=rows.apply(lambda r: "Limited sample" if r.balls<24 else "Bowler advantage" if r.dismissals>=3 and r.SR<130 else "Batter advantage" if r.SR>=150 and r.dismissals/r.balls<=0.05 else "Contested",axis=1) if len(rows) else pd.Series(dtype=str)
                 plain_table(rows.sort_values(["balls","dismissals"],ascending=False).head(5)[["batter","bowler","runs","balls","dismissals","SR","Matchup"]].rename(columns={"batter":"Batter","bowler":"Bowler","runs":"Runs","balls":"Balls","dismissals":"Outs"}))
-    st.markdown("### Match analysis")
+    st.markdown("### Supporting match evidence")
     st.caption("Supporting historical records, not predicted player performance. Partial coverage.")
     for col,t,side in zip(st.columns(2),[a,b],["a","b"]):
         with col:
@@ -150,15 +150,13 @@ matches,report=bundle["matches"],bundle["report"]
 teams=sorted(set(matches.team_a)|set(matches.team_b))
 grounds=sorted(set(matches.venue)|{VENUE})
 st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Predictor</h1></header>',unsafe_allow_html=True)
-st.markdown("### Select teams")
-left,right=st.columns(2,gap="medium")
 published=load_series()["squads"]
-with left:
-    with st.container(border=True,key="team_a_panel"):
-        a=button_picker("Team A",teams,["India","Sri Lanka","Australia","England","South Africa","New Zealand","Pakistan","West Indies","Afghanistan","Bangladesh"],TEAM_A,"team_a_picker")
-with right:
-    with st.container(border=True,key="team_b_panel"):
-        b=button_picker("Team B",teams,["Sri Lanka","India","Australia","England","South Africa","New Zealand","Pakistan","West Indies","Afghanistan","Bangladesh"],TEAM_B,"team_b_picker")
+with st.container(border=True):
+    left,right,venue_col=st.columns(3)
+    with left: a=st.selectbox("Team A",teams,index=teams.index(TEAM_A),key="team_a_picker")
+    with right: b=st.selectbox("Team B",teams,index=teams.index(TEAM_B),key="team_b_picker")
+    with venue_col: ground=st.selectbox("Venue",grounds,index=grounds.index(VENUE),key="venue_picker")
+    if (a,b,ground)==DEFAULT: st.caption("India vs Sri Lanka · 3rd T20I · 27 December 2026 · Pune")
 squads=published if {a,b}=={TEAM_A,TEAM_B} else None
 absent={a:[],b:[]}
 if squads:
@@ -181,9 +179,6 @@ else:
         st.caption("Historical player pool unavailable.")
 
 st.markdown("### Match setup")
-with st.container(border=True,key="venue_panel"):
-    ground=button_picker("Venue",grounds,["Pune","Mumbai","Chennai","Bengaluru","Kolkata","Delhi","Ahmedabad","Dubai","Colombo","Rajkot"],VENUE,"venue_picker")
-    if (a,b,ground)==DEFAULT: st.caption("3rd T20I · 27 December 2026 · 7:00 PM IST · Pune")
 with st.container(border=True,key="pitch_panel"):
     pitch=st.pills("Pitch type",["Not known","Flat / high-scoring","Pace-friendly","Spin-friendly","Swing / seam","Dry / dusty"],default="Not known",required=True,key="pitch",width="stretch",wrap=True)
 
