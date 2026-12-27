@@ -301,3 +301,33 @@ includes 2026 MAE/log loss, interval coverage and threshold hit rates.
 The three Instagram calls for this fixture are derived from its winner and
 pre-toss score/sixes thresholds. No additional player-level forecasts are
 claimed, and unavailable Afghanistan delivery-level data is not imputed.
+
+## Live match mode (2026-12-27)
+
+The existing pre-match forecasts and card thresholds are unchanged. Select
+"Live match" on the same page to enable live match-state prediction for a
+standard 20-over T20I. For the verified IND–SL Pune fixture (Cricbuzz 151668),
+the app reads the public scorecard and refreshes every 30 seconds while the
+page is open. The source can lag or be unavailable; the app identifies the
+checked and source-score times, offers manual entry, and never fabricates live
+scores. Automatic updating is only enabled for that verified fixture. The
+manual mode can be used for other teams with sufficient historical results.
+Revised-target matches, shortened innings and super overs are unsupported.
+If official final status is returned, the prediction panel becomes the result.
+The three immutable Instagram calls are tracked against the reported score.
+
+Train offline with the same public Cricsheet archive:
+`python train_live.py /path/to/t20s_male_json.zip`.
+The checked-in lightweight JSON artifact enables inference without sklearn at
+runtime. It is trained on 3,322 eligible full-innings T20Is (769,174 deliveries
+read; correlated states subsampled during fitting), with pre-fixture rating
+and historical scoring context reconstructed chronologically. Model fitting
+uses matches before 2025, validation selects hyperparameters in 2025, and 2026
+is held out. The score projection predicts remaining runs. The first-innings
+winner and chase winner models use only the current score, wickets, legal
+balls, pre-fixture context and (in the chase only) the known target.
+
+Held-out 2026 evaluation: 532 matches, 76.3% first-innings score-state winner
+accuracy, 87.1% chase score-state winner accuracy, 18.3-run mean absolute error
+for projected first innings. These state-level metrics are not independent
+match-level accuracy and do not guarantee today's result.

@@ -177,6 +177,11 @@ with st.container(border=True,key="venue_panel"):
     if (a,b,ground)==DEFAULT: st.caption("India vs Sri Lanka · 3rd T20I · 27 December 2026 · Pune")
 squads=published if {a,b}=={TEAM_A,TEAM_B} else None
 scenario=(a,b,ground)
+mode=st.radio("Prediction mode",["Pre-match","Live match"],horizontal=True,key="prediction_mode")
+if mode=="Live match":
+    from live_ui import render_live
+    render_live(a,b,ground,career_model,forecast,card,winner_panel)
+    st.stop()
 if st.session_state.get("submitted")!=scenario:
     st.session_state.submitted=None
 if a==b:
