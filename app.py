@@ -22,7 +22,7 @@ def native_model(report): return load_scenario_model(report)
 
 @st.cache_data(show_spinner=False,max_entries=64)
 def predict_match(a,b,ground,_bundle,data_hash):
-    if (a,b,ground)==DEFAULT: return _bundle["forecast"]
+    if (a,b,ground)==DEFAULT and _bundle["forecast"].get("explanations"): return _bundle["forecast"]
     from predict import prediction
     return prediction({"model":native_model(_bundle["report"]),"report":_bundle["report"]},_bundle["matches"],a,b,ground)
 
@@ -64,12 +64,13 @@ def player_rows(players,t,squads,unavailable):
 def button_picker(label, options, preferred, default, key):
     """Searchable visible chips. No popup or dropdown, and retain selected option."""
     current=st.session_state.get(key,default)
-    q=st.text_input(f"Search {label.lower()}",key=key+"_search",placeholder=f"Type a {label.lower()} name").strip().casefold()
+    q=st.text_input(f"Search {label.lower()}",key=key+"_search",placeholder=f"Search all {label.lower()} options").strip().casefold()
     if q:
         shown=[x for x in options if q in x.casefold()]
         if not shown: st.caption("No matches found.")
     else:
-        shown=[x for x in preferred if x in options] + [x for x in options if x not in preferred]
+        shown=[x for x in preferred if x in options]
+        if label != "Venue": shown += [x for x in options if x not in preferred]
     shown=list(dict.fromkeys([current,*shown])) if current in options else list(dict.fromkeys([default,*shown]))
     return st.pills(label,shown,default=current if current in shown else default,required=True,key=key,width="stretch",wrap=True)
 
@@ -177,7 +178,7 @@ with c1:
 with c2:
     with st.container(border=True,key="time_panel"):
         timing=st.segmented_control("Match time",["Unknown","Day","Night"],default="Night" if (a,b,ground)==DEFAULT else "Unknown",required=True,key="match_time",width="stretch")
-        st.caption("Pitch and match time are scenario details only.")
+        st.caption("Context only · not trained model inputs.")
 
 first=None if toss=="Not known" else toss if decision=="Bat" else b if toss==a else a
 known_chaser=None if first is None else (b if first==a else a)
@@ -236,6 +237,17 @@ if valid and st.session_state.get("submitted")==scenario:
         if target is not None:
             st.caption("The target-based forecast is shown in the winner card above.")
         st.caption(f"Scenario: {pitch} pitch · {timing} match · {sum(len(x) for x in absent.values())} marked unavailable. Pitch/time and absences are not used to change the team probability.")
+        st.markdown("### What drives the pre-match forecast?")
+        st.caption(f"Change in {a}'s pre-match win probability compared with neutralising one feature at a time. These are model sensitivity estimates, not additive or causal effects.")
+        factors=sorted(result.get("explanations",[]),key=lambda item:abs(item["probability_change_pp"]),reverse=True)
+        if factors:
+            for item in factors[:6]:
+                name=item["feature"].replace("_"," ").replace("diff","difference").replace("elo","Elo").title()
+                delta=float(item["probability_change_pp"])
+                tone="positive" if delta>=0 else "negative"
+                st.markdown(f'<div class="forecast-factor"><span>{escape(name)}</span><strong class="{tone}">{delta:+.1f} pp</strong></div>',unsafe_allow_html=True)
+        else:
+            st.caption("Feature sensitivity is unavailable for this forecast.")
         supporting_records(matches,a,b,ground,squads,absent)
     except Exception as exc:
         st.error(f"Prediction unavailable: {exc}")
