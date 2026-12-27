@@ -59,3 +59,17 @@
 [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) p{color:#e7f7ff;font-weight:750;}
 [data-testid="stCaptionContainer"] p{font-size:12px;line-height:1.4}
 @media(max-width:650px){.forecast-head strong{font-size:15px}.block-container{padding:.9rem .8rem 2rem}.score-team{padding:14px 12px}.hero{padding:19px 16px;}.hero h1{font-size:30px;}}
+
+/* Self-contained match setup and result panels */
+[data-testid="stForm"]{border:1px solid #36556f!important;background:#102641;border-radius:16px;padding:18px 20px;box-shadow:0 6px 20px #0002;}
+[data-testid="stForm"] h3{font-size:20px;margin:0;padding:0;color:#f2f7ff;}
+[data-testid="stForm"] label p{font-weight:650;color:#b9cde5;}
+[data-testid="stForm"] [data-baseweb="select"] > div{background:#0c2038;border:1px solid #42617d;border-radius:9px;}
+[data-testid="stForm"] [data-testid="stFormSubmitButton"] button{background:linear-gradient(100deg,#2589e5,#286bc3);border:1px solid #489ae8;border-radius:9px;color:#fff;font-weight:750;min-height:43px;}
+[data-testid="stForm"] [data-testid="stFormSubmitButton"] button:hover{background:#307fe0;border-color:#70b9ff;}
+.match-title{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:14px;background:#102641;border:1px solid #36556f;border-left:5px solid #54B8FF;}
+.match-title h2{color:#f2f7ff;font-size:clamp(22px,3vw,34px);line-height:1.15;padding:0;margin:0 0 6px;font-weight:800;}
+.match-title h2 span{color:#a8c7e8;font-size:.72em;font-weight:500;}
+.match-title p{font-size:13px;margin:0;color:#bbcee4;}
+.match-type{display:inline-block;padding:7px 10px;border:1px solid #397a72;background:#173b43;color:#75e6c0;border-radius:20px;font-size:11px;font-weight:750;letter-spacing:.05em;}
+@media(max-width:650px){[data-testid="stForm"]{padding:12px}.match-title{padding:14px 12px}.match-title h2{font-size:24px}}

@@ -41,7 +41,9 @@ class DashboardTests(unittest.TestCase):
             self.assertFalse(app.error)
             if section=="Match stats":
                 self.assertGreaterEqual(len(app.get("plotly_chart")),5)
-        app.selectbox[0].select("Afghanistan").run()
+        app.selectbox[0].select("Afghanistan")
+        app.button[0].click().run()
+        self.assertTrue(any("Afghanistan" in m.value and "Sri Lanka" in m.value for m in app.markdown))
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
 

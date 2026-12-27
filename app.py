@@ -10,7 +10,7 @@ from config import ROOT, TARGET, TEAM_A, TEAM_B, VENUE
 from dashboard_data import load_dashboard_data, load_scenario_model
 
 BLUE, GOLD, TEXT, MUTED, GRID, GREEN, RED = "#54B8FF", "#FFD166", "#F2F7FF", "#B5C7DF", "#294663", "#55E0B0", "#FF8BA7"
-st.set_page_config(page_title="The Cricket Decoded | T20I Predictor",layout="wide",page_icon="🏏")
+st.set_page_config(page_title="The Cricket Decoded | T20I Predictor",layout="wide",page_icon="🏏",initial_sidebar_state="collapsed")
 st.markdown(f"<style>{(ROOT/'assets/dashboard.css').read_text(encoding='utf-8')}</style>",unsafe_allow_html=True)
 
 @st.cache_data(show_spinner=False)
@@ -42,17 +42,30 @@ except Exception as exc:
     st.stop()
 matches,report=bundle["matches"],bundle["report"]
 teams=sorted(set(matches.team_a)|set(matches.team_b))
-with st.sidebar:
-    st.markdown('<div class="side-brand">THE CRICKET<br><span>DECODED</span></div>',unsafe_allow_html=True)
-    st.markdown("### Match centre")
-    a=st.selectbox("Team A",teams,index=teams.index(TEAM_A))
-    options=[t for t in teams if t!=a]
-    b=st.selectbox("Team B",options,index=options.index(TEAM_B) if TEAM_B in options else 0)
-    grounds=sorted(set(matches.venue)|{VENUE})
-    ground=st.selectbox("Venue",grounds,index=grounds.index(VENUE))
-    st.caption("Other selections are hypothetical match-ups, not scheduled fixtures.")
-    st.divider()
-    st.caption(f"Historical results · {report['match_count']:,} matches · through {report['max_date']} (coverage may be incomplete).")
+grounds=sorted(set(matches.venue)|{VENUE})
+st.markdown('<div class="hero"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Preview</h1><p>Pre-match prediction · Team form · Head-to-head · Venue records</p></div>',unsafe_allow_html=True)
+section=st.radio("Page",["Match prediction","Match stats","How it works"],horizontal=True,label_visibility="collapsed")
+if "active_fixture" not in st.session_state:
+    st.session_state.active_fixture=(TEAM_A,TEAM_B,VENUE)
+if section=="Match prediction":
+    active=st.session_state.active_fixture
+    with st.form("match_setup",border=True):
+        st.markdown("### Match setup")
+        col1,col2,col3=st.columns([1,1,1.2])
+        with col1:
+            sel_a=st.selectbox("Team A",teams,index=teams.index(active[0]),key="setup_a")
+        with col2:
+            sel_b=st.selectbox("Team B",teams,index=teams.index(active[1]),key="setup_b")
+        with col3:
+            sel_ground=st.selectbox("Venue",grounds,index=grounds.index(active[2]),key="setup_venue")
+        submitted=st.form_submit_button("Generate match prediction",type="primary",width="stretch")
+        st.caption(f"Historical cutoff: {report['max_date']} · Fixture date: {TARGET:%d %B %Y} · Other match-ups are hypothetical.")
+    if submitted:
+        if sel_a==sel_b:
+            st.warning("Choose two different teams. The previous prediction remains displayed.")
+        else:
+            st.session_state.active_fixture=(sel_a,sel_b,sel_ground)
+a,b,ground=st.session_state.active_fixture
 default=(a,b,ground)==(TEAM_A,TEAM_B,VENUE)
 try:
     if default:
@@ -65,8 +78,7 @@ except Exception as exc:
     st.stop()
 
 subtitle=f"3rd men's T20I · {TARGET:%d %B %Y} · Maharashtra Cricket Association Stadium, Pune" if default else f"Hypothetical match-up · {TARGET:%d %B %Y} · {escape(ground)}"
-st.markdown(f'<div class="hero"><div class="brand">MATCH PREVIEW · MEN’S T20I</div><h1>{escape(a)} <span class="versus">vs</span> {escape(b)}</h1><p>{subtitle}</p></div>',unsafe_allow_html=True)
-section=st.radio("Page",["Match prediction","Match stats","How it works"],horizontal=True,label_visibility="collapsed")
+st.markdown(f'<div class="match-title"><div><h2>{escape(a)} <span>vs</span> {escape(b)}</h2><p>{subtitle}</p></div><span class="match-type">{"PRE-MATCH" if default else "SCENARIO"}</span></div>',unsafe_allow_html=True)
 hist,pair,venue=match_stats(matches,a,b,ground)
 recent={t:hist[t].tail(10) for t in (a,b)}
 h2h=pair.tail(10)
@@ -250,6 +262,19 @@ if section=="Match prediction":
         st.markdown(f'<span style="color:{BLUE}">● {escape(a)}</span> &nbsp;&nbsp; <span style="color:{GOLD}">● {escape(b)}</span>',unsafe_allow_html=True)
         st.caption("Each dot represents the actual winner of one meeting, oldest to newest.")
     st.caption(f"Venue data is limited to recorded results at {ground}; it does not measure pitch conditions.")
+    with st.expander("What the predictor considered"):
+        st.markdown("The model uses past match results, recent form, head-to-head history, strength ratings, venue experience and rest.")
+        st.markdown("**Team strength rating**")
+        ca,cb=st.columns(2)
+        ca.metric(a,f"{result['team_a_elo']:.0f}")
+        cb.metric(b,f"{result['team_b_elo']:.0f}")
+        st.caption("A higher rating indicates stronger historical performance after accounting for opponents. This is a model rating, not an official ICC ranking.")
+        st.markdown("**Recorded venue wins**")
+        c1,c2=st.columns(2)
+        c1.metric(a,f"{wins(venue[a],a)} / {len(venue[a])}")
+        c2.metric(b,f"{wins(venue[b],b)} / {len(venue[b])}")
+        st.caption("Small venue samples should be treated cautiously.")
+
 
 elif section=="Match stats":
     st.subheader("Team performance")
