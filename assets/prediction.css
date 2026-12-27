@@ -50,3 +50,17 @@
 .st-key-predict_button button{min-height:58px!important;background:linear-gradient(105deg,#1668c5,#187eaa 46%,#109d80)!important;border-color:#5ad9c3!important;box-shadow:0 6px 25px #139d7d44;font-weight:800!important;letter-spacing:.06em}
 .winner-panel{background:linear-gradient(115deg,#153b58,#162d46 50%,#313249);border-top-color:#60e6a6;box-shadow:0 12px 35px #0004}
 @media(max-width:650px){.block-container{padding:.9rem .7rem 2rem}[data-testid="stButtonGroup"] button{min-height:38px} .st-key-pitch_panel [data-testid="stButtonGroup"] button{min-height:43px}}
+/* Streamlit exposes single/multi selections as ARIA radio/checkbox buttons. */
+[data-testid="stButtonGroup"] button[aria-checked="true"],
+[data-testid="stButtonGroup"] [role="radio"][aria-checked="true"],
+[data-testid="stButtonGroup"] [role="checkbox"][aria-checked="true"]{
+  background:var(--accent,#65d7ff)!important;border-color:var(--accent,#65d7ff)!important;color:#071827!important;font-weight:800!important;box-shadow:0 3px 13px color-mix(in srgb,var(--accent,#65d7ff) 30%,transparent)!important
+}
+[data-testid="stButtonGroup"] [aria-checked="true"] p{color:#071827!important}
+:is(.st-key-squad_a,.st-key-squad_b) [data-testid="stButtonGroup"] [aria-checked="true"]{background:#693044!important;border-color:#ff96aa!important;color:#ffd8df!important;text-decoration:line-through;box-shadow:inset 0 0 0 1px #ff96aa!important}
+:is(.st-key-squad_a,.st-key-squad_b) [data-testid="stButtonGroup"] [aria-checked="true"] p{color:#ffd8df!important}
+[data-testid="stButtonGroup"] button:disabled{opacity:.48;transform:none}
+@media(min-width:900px){
+  :is(.st-key-squad_a,.st-key-squad_b)[data-testid="stVerticalBlock"]{min-height:248px}
+  :is(.st-key-toss_panel,.st-key-time_panel)[data-testid="stVerticalBlock"]{min-height:190px}
+}
