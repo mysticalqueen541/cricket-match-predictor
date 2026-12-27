@@ -83,7 +83,7 @@ def plain_table(frame, empty="No verified records for this selection."):
 def supporting_records(matches,a,b,ground,squads,absent):
     p,v,s,c,battles=evidence_data(matches,report["data_sha256"])
     st.markdown("### Player battles")
-    st.caption("Direct historical matchups · minimum 12 balls · no fabricated December matchup splits.")
+    st.caption("Direct historical matchups · minimum 12 balls. Labels are descriptive rules, not trained player forecasts; fewer than 24 balls is a limited sample.")
     for col,bat,bowl,side in zip(st.columns(2),[a,b],[b,a],["a","b"]):
         with col:
             with st.container(border=True,key="battle_"+side):
@@ -94,8 +94,10 @@ def supporting_records(matches,a,b,ground,squads,absent):
                     bo={x:n for n,x in squads[bowl].items() if x and n not in absent[bowl]}
                     rows=rows[rows.batter.isin(ba)&rows.bowler.isin(bo)].copy()
                     rows["batter"]=rows.batter.map(ba);rows["bowler"]=rows.bowler.map(bo)
+                rows=rows[rows.balls>=12].copy()
                 rows["SR"]=(100*rows.runs/rows.balls).round(1)
-                plain_table(rows.sort_values(["balls","dismissals"],ascending=False).head(5)[["batter","bowler","runs","balls","dismissals","SR"]].rename(columns={"batter":"Batter","bowler":"Bowler","runs":"Runs","balls":"Balls","dismissals":"Outs"}))
+                rows["Matchup"]=rows.apply(lambda r: "Limited sample" if r.balls<24 else "Bowler advantage" if r.dismissals>=3 and r.SR<130 else "Batter advantage" if r.SR>=150 and r.dismissals/r.balls<=0.05 else "Contested",axis=1) if len(rows) else pd.Series(dtype=str)
+                plain_table(rows.sort_values(["balls","dismissals"],ascending=False).head(5)[["batter","bowler","runs","balls","dismissals","SR","Matchup"]].rename(columns={"batter":"Batter","bowler":"Bowler","runs":"Runs","balls":"Balls","dismissals":"Outs"}))
     st.markdown("### Match analysis")
     st.caption("Supporting historical records, not predicted player performance. Partial coverage.")
     for col,t,side in zip(st.columns(2),[a,b],["a","b"]):
@@ -113,6 +115,12 @@ def supporting_records(matches,a,b,ground,squads,absent):
                 bat["Strike rate"]=(100*bat.runs/bat.balls_faced).round(1)
                 bowl["Economy"]=(6*bowl.runs_conceded/bowl.legal_balls).round(2)
                 st.markdown("**Top batters · 2026 recorded**")
+                if squads and absent[t]:
+                    original=p[(p.team==t)&p.player.isin([squads[t].get(n) for n in absent[t]])]
+                    total=p[p.team==t]
+                    run_share=original.runs.sum()/total.runs.sum() if total.runs.sum()>0 else 0
+                    wicket_share=original.wickets.sum()/total.wickets.sum() if total.wickets.sum()>0 else 0
+                    st.caption(f"Marked unavailable players account for {run_share:.1%} of recorded 2026 runs and {wicket_share:.1%} of wickets in this team dataset. Historical contribution, not predicted probability impact.")
                 plain_table(bat[["player","runs","Strike rate"]].rename(columns={"player":"Player","runs":"Runs"}))
                 st.markdown("**Top bowlers · 2026 recorded**")
                 plain_table(bowl[["player","wickets","Economy"]].rename(columns={"player":"Player","wickets":"Wickets"}))
@@ -159,7 +167,18 @@ if squads:
             with st.container(border=True,key="squad_"+side):
                 absent[t]=st.pills(f"{t} · mark unavailable players",list(squads[t]),selection_mode="multi",default=[],key="absent_"+t,width="stretch",wrap=True)
     st.caption("Unavailable players are excluded from player analysis. Squad impact on win probability is not trained.")
-else: st.caption("Verified series squad selections are available for India vs Sri Lanka only.")
+else:
+    st.caption("Historical player pool, not a confirmed squad. Availability selections affect displayed player evidence only.")
+    try:
+        pool=evidence_data(matches,report["data_sha256"])[0]
+        squads={t:{str(n):str(n) for n in sorted(pool.loc[pool.team==t,"player"].dropna().unique())} for t in {a,b}}
+        for col,t,side in zip(st.columns(2),[a,b],["a","b"]):
+            with col:
+                if squads[t]:
+                    absent[t]=st.pills(f"{t} · historical players unavailable",list(squads[t]),selection_mode="multi",default=[],key="historical_absent_"+side+"_"+t,width="stretch",wrap=True) or []
+    except Exception:
+        squads=None
+        st.caption("Historical player pool unavailable.")
 
 st.markdown("### Match setup")
 with st.container(border=True,key="venue_panel"):
