@@ -18,7 +18,7 @@ PAIR_COLUMNS = ["batting_team", "bowling_team", "batter", "bowler", "runs", "bal
 RESULT_COLUMNS = ["date", "team_a", "team_b", "winner", "venue", "source", "match_id"]
 CONTEXT_COLUMNS = ["match_id", "date", "venue", "batting_first", "chasing", "target", "winner"]
 
-def build(archive):
+def build(archive, cricbuzz_export=None):
     # Use stable registry IDs for the aggregation; names from observed 2026 activity
     # are preferred so the existing verified squad alias mapping remains usable.
     leaders = pd.read_csv(PROCESSED / "player_leaders_2026.csv", dtype={"player_id":str})
@@ -34,99 +34,105 @@ def build(archive):
     seen_ids = set()
     seen_dates = []
     raw_balls = raw_runs = raw_outs = 0
-    with zipfile.ZipFile(archive) as z:
-        for file in sorted(z.namelist()):
-            if not file.endswith(".json"):
-                continue
-            data = json.loads(z.read(file))
-            info = data["info"]
-            if info.get("gender") != "male" or not (info.get("match_type") == "IT20" or (info.get("match_type") == "T20" and info.get("team_type") == "international" and info.get("match_type_number") is not None)):
-                flags["non_official_or_wrong_format"] += 1
-                continue
-            date = max(info["dates"])
-            if date >= str(TARGET):
-                flags["after_cutoff"] += 1
-                continue
-            mid = Path(file).stem
-            assert mid not in seen_ids, f"Duplicate match {mid}"
-            seen_ids.add(mid)
-            seen_dates.append(date)
-            years[date[:4]] += 1
-            a, b = sorted(team(t) for t in info["teams"])
-            team_coverage.update((a,b))
-            ground = venue(info.get("city") or info.get("venue",""))
-            outcome = info["outcome"]
-            winner = team(outcome.get("winner") or outcome.get("eliminator") or "")
-            decisive = winner in (a,b)
-            if decisive:
-                results.append([date,a,b,winner,ground,"Cricsheet",mid])
-            else:
-                flags["non_decisive"] += 1
-            reg = info.get("registry",{}).get("people",{})
-            innings = [i for i in data.get("innings",[]) if not i.get("super_over")]
-            match_pairs = set()
-            match_has_delivery = False
-            for inn in innings:
-                bt = team(inn["team"])
-                assert bt in (a,b)
-                bw = b if bt == a else a
-                bat_seen = set()
-                for over in inn.get("overs", []):
-                    for d in over.get("deliveries", []):
-                        match_has_delivery = True
-                        batter, bowler = d["batter"], d["bowler"]
-                        # Missing registry IDs must never silently merge unrelated people.
-                        bid = reg.get(batter)
-                        wid = reg.get(bowler)
-                        assert bid and wid, f"Missing registry ID: {mid}, {batter}, {bowler}"
-                        bk, wk = (bt,bid),(bw,wid)
-                        names.setdefault(bk,batter)
-                        names.setdefault(wk,bowler)
-                        if date.startswith(str(TARGET.year)):
-                            active.update((bk,wk))
-                        bat_seen.add(bk)
-                        ns = d.get("non_striker")
-                        if ns and reg.get(ns):
-                            nk = (bt,reg[ns])
-                            names.setdefault(nk,ns)
-                            bat_seen.add(nk)
-                            if date.startswith(str(TARGET.year)):
-                                active.add(nk)
-                        runs = d["runs"]["batter"]
-                        ex = d.get("extras", {})
-                        # Match existing scorecard convention: wides and unscored
-                        # no-balls are excluded from balls faced.
-                        balls = int("wides" not in ex and ("noballs" not in ex or runs > 0))
-                        outs = sum(w["kind"] in CREDITED and w["player_out"] == batter for w in d.get("wickets",[]))
-                        assert runs >= 0 and outs <= 1
-                        raw_balls += balls; raw_runs += runs; raw_outs += outs
-                        k = (bk,wk)
-                        x = pair[k]
-                        x[0] += runs; x[1] += balls; x[2] += outs
-                        x[4] = min(x[4],date); x[5] = max(x[5],date)
-                        match_pairs.add(k)
-                        for accumulator in (players,recent) if date.startswith(str(TARGET.year)) else (players,):
-                            accumulator[bk][0] += runs; accumulator[bk][1] += balls
-                            accumulator[wk][3] += sum(w["kind"] in CREDITED for w in d.get("wickets",[]))
-                            accumulator[wk][4] += int("wides" not in ex and "noballs" not in ex)
-                            accumulator[wk][5] += d["runs"]["total"] - sum(ex.get(k,0) for k in ("byes","legbyes","penalty"))
-                for k in bat_seen:
-                    players[k][2] += 1
+    imported={}
+    if cricbuzz_export:
+        from cricbuzz_import import load_verified_export
+        imported=load_verified_export(cricbuzz_export,archive)
+    def source_matches():
+        with zipfile.ZipFile(archive) as z:
+            for file in sorted(z.namelist()):
+                if file.endswith(".json"):
+                    yield Path(file).stem,json.loads(z.read(file)),"Cricsheet"
+        for mid,obj in imported.items():
+            yield mid,obj,"Cricbuzz licensed export"
+    for mid,data,source in source_matches():
+        info = data["info"]
+        if info.get("gender") != "male" or not (info.get("match_type") == "IT20" or (info.get("match_type") == "T20" and info.get("team_type") == "international" and info.get("match_type_number") is not None)):
+            flags["non_official_or_wrong_format"] += 1
+            continue
+        date = max(info["dates"])
+        if date >= str(TARGET):
+            flags["after_cutoff"] += 1
+            continue
+        assert mid not in seen_ids, f"Duplicate match {mid}"
+        seen_ids.add(mid)
+        seen_dates.append(date)
+        years[date[:4]] += 1
+        a, b = sorted(team(t) for t in info["teams"])
+        team_coverage.update((a,b))
+        ground = venue(info.get("city") or info.get("venue",""))
+        outcome = info["outcome"]
+        winner = team(outcome.get("winner") or outcome.get("eliminator") or "")
+        decisive = winner in (a,b)
+        if decisive:
+            results.append([date,a,b,winner,ground,source,mid])
+        else:
+            flags["non_decisive"] += 1
+        reg = info.get("registry",{}).get("people",{})
+        innings = [i for i in data.get("innings",[]) if not i.get("super_over")]
+        match_pairs = set()
+        match_has_delivery = False
+        for inn in innings:
+            bt = team(inn["team"])
+            assert bt in (a,b)
+            bw = b if bt == a else a
+            bat_seen = set()
+            for over in inn.get("overs", []):
+                for d in over.get("deliveries", []):
+                    match_has_delivery = True
+                    batter, bowler = d["batter"], d["bowler"]
+                    # Missing registry IDs must never silently merge unrelated people.
+                    bid = reg.get(batter)
+                    wid = reg.get(bowler)
+                    assert bid and wid, f"Missing registry ID: {mid}, {batter}, {bowler}"
+                    bk, wk = (bt,bid),(bw,wid)
+                    names.setdefault(bk,batter)
+                    names.setdefault(wk,bowler)
                     if date.startswith(str(TARGET.year)):
-                        recent[k][2] += 1
-            for k in match_pairs:
-                pair[k][3] += 1
-            flags["matches_with_deliveries"] += int(match_has_delivery)
-            if not decisive or len(innings)!=2 or info.get("overs")!=20 or outcome.get("method") or outcome.get("eliminator") or outcome.get("result")=="tie":
-                continue
-            first, chase = innings
-            target = chase.get("target",{})
-            if target.get("overs",20) != 20:
-                continue
-            total = sum(d["runs"]["total"] for ov in first.get("overs",[]) for d in ov.get("deliveries",[])) + sum(first.get("penalty_runs",{}).values())
-            if target.get("runs",total+1) != total+1:
-                continue
-            contexts.append([mid,date,ground,team(first["team"]),team(chase["team"]),total+1,winner])
+                        active.update((bk,wk))
+                    bat_seen.add(bk)
+                    ns = d.get("non_striker")
+                    if ns and reg.get(ns):
+                        nk = (bt,reg[ns])
+                        names.setdefault(nk,ns)
+                        bat_seen.add(nk)
+                        if date.startswith(str(TARGET.year)):
+                            active.add(nk)
+                    runs = d["runs"]["batter"]
+                    ex = d.get("extras", {})
+                    # Match existing scorecard convention: wides and unscored
+                    # no-balls are excluded from balls faced.
+                    balls = int("wides" not in ex and ("noballs" not in ex or runs > 0))
+                    outs = sum(w["kind"] in CREDITED and w["player_out"] == batter for w in d.get("wickets",[]))
+                    assert runs >= 0 and outs <= 1
+                    raw_balls += balls; raw_runs += runs; raw_outs += outs
+                    k = (bk,wk)
+                    x = pair[k]
+                    x[0] += runs; x[1] += balls; x[2] += outs
+                    x[4] = min(x[4],date); x[5] = max(x[5],date)
+                    match_pairs.add(k)
+                    for accumulator in (players,recent) if date.startswith(str(TARGET.year)) else (players,):
+                        accumulator[bk][0] += runs; accumulator[bk][1] += balls
+                        accumulator[wk][3] += sum(w["kind"] in CREDITED for w in d.get("wickets",[]))
+                        accumulator[wk][4] += int("wides" not in ex and "noballs" not in ex)
+                        accumulator[wk][5] += d["runs"]["total"] - sum(ex.get(k,0) for k in ("byes","legbyes","penalty"))
+            for k in bat_seen:
+                players[k][2] += 1
+                if date.startswith(str(TARGET.year)):
+                    recent[k][2] += 1
+        for k in match_pairs:
+            pair[k][3] += 1
+        flags["matches_with_deliveries"] += int(match_has_delivery)
+        if not decisive or len(innings)!=2 or info.get("overs")!=20 or outcome.get("method") or outcome.get("eliminator") or outcome.get("result")=="tie":
+            continue
+        first, chase = innings
+        target = chase.get("target",{})
+        if target.get("overs",20) != 20:
+            continue
+        total = sum(d["runs"]["total"] for ov in first.get("overs",[]) for d in ov.get("deliveries",[])) + sum(first.get("penalty_runs",{}).values())
+        if target.get("runs",total+1) != total+1:
+            continue
+        contexts.append([mid,date,ground,team(first["team"]),team(chase["team"]),total+1,winner])
     # Validate complete delivery aggregation before applying active-player display filter.
     assert sum(v[0] for v in pair.values()) == raw_runs == sum(v[0] for v in players.values())
     assert sum(v[1] for v in pair.values()) == raw_balls == sum(v[1] for v in players.values())
@@ -174,11 +180,13 @@ def build(archive):
         ("career_results.csv.gz",result,["date","match_id"]),
         ("career_context.csv.gz",context,["date","match_id"])]:
         frame.sort_values(sort).to_csv(PROCESSED / filename,index=False,compression={"method":"gzip","mtime":0})
-    meta = {"source":SOURCE, "archive_sha256":hashlib.sha256(Path(archive).read_bytes()).hexdigest(),"cutoff_exclusive":str(TARGET),"archive_matches":len(seen_ids),"first_date":min(seen_dates),"last_archive_date":max(seen_dates),"last_result_date":result.date.max(),"matches_with_deliveries":flags["matches_with_deliveries"],"decisive_results_including_supplements":len(result),"scorecard_only_results":int((result.source!="Cricsheet").sum()),"full_innings_context_matches":len(context),"career_battle_rows_active_players":len(battles),"battle_rows_12_plus_balls":int((battles.balls>=12).sum()),"battle_rows_24_plus_balls":int((battles.balls>=24).sum()),"all_pair_keys_before_active_filter":len(pair),"active_players":len(career),"regulation_balls_faced":raw_balls,"regulation_batter_runs":raw_runs,"credited_dismissals":raw_outs,"years":dict(sorted(years.items())),"matches_by_team":dict(sorted(team_coverage.items())),"excluded":dict(flags),"notes":"All published official men's T20Is before the cutoff; player battles restricted to players with recorded 2026 international activity, with all their archived T20I encounters retained. Super overs excluded. No franchise or ODI deliveries. Scorecard-only supplements enrich results and career totals where verified, but cannot supply battles. Afghanistan archive withheld; incomplete early and latest coverage is possible."}
+    meta = {"source":SOURCE, "archive_sha256":hashlib.sha256(Path(archive).read_bytes()).hexdigest(),"cutoff_exclusive":str(TARGET),"archive_matches":len(seen_ids)-len(imported),"cricbuzz_delivery_matches":len(imported),"cricbuzz_export_sha256":hashlib.sha256(Path(cricbuzz_export).read_bytes()).hexdigest() if cricbuzz_export else None,"first_date":min(seen_dates),"last_archive_date":max(seen_dates),"last_result_date":result.date.max(),"matches_with_deliveries":flags["matches_with_deliveries"],"decisive_results_including_supplements":len(result),"scorecard_only_results":int((~result.source.isin(["Cricsheet","Cricbuzz licensed export"])).sum()),"full_innings_context_matches":len(context),"career_battle_rows_active_players":len(battles),"battle_rows_12_plus_balls":int((battles.balls>=12).sum()),"battle_rows_24_plus_balls":int((battles.balls>=24).sum()),"all_pair_keys_before_active_filter":len(pair),"active_players":len(career),"regulation_balls_faced":raw_balls,"regulation_batter_runs":raw_runs,"credited_dismissals":raw_outs,"years":dict(sorted(years.items())),"matches_by_team":dict(sorted(team_coverage.items())),"excluded":dict(flags),"notes":"All published official men's T20Is before the cutoff; player battles restricted to players with recorded 2026 international activity, with all their archived T20I encounters retained. Super overs excluded. No franchise or ODI deliveries. Scorecard-only supplements enrich results and career totals where verified, but cannot supply battles. Cricsheet withholds Afghanistan; authorized Cricbuzz exports are optional and are counted separately. Early/latest coverage may remain incomplete."}
     (PROCESSED/"career_evidence.json").write_text(json.dumps(meta,indent=2)+"\n")
     print(json.dumps({k:v for k,v in meta.items() if k not in {"years","matches_by_team"}},indent=2))
 
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
-    build(p.parse_args().archive)
+    p.add_argument("--cricbuzz-export",type=Path)
+    a=p.parse_args()
+    build(a.archive,a.cricbuzz_export)

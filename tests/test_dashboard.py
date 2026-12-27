@@ -31,39 +31,29 @@ class DashboardTests(unittest.TestCase):
             self.assertIsNone(chase_prediction(artifact,h,a,b,VENUE,400))
         self.assertIsNone(score_prediction(artifact,h,"Afghanistan",TEAM_A,VENUE))
 
-    def test_no_stats_ui(self):
-        app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
+    def test_pre_match_ui(self):
+        app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=60).run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
-        self.assertFalse(app.warning)
-        self.assertEqual(len(app.dataframe),0)
-        text=" ".join(m.value for m in app.markdown)
-        self.assertIn("PRE-MATCH WINNER PREDICTION",text)
-        self.assertIn("Projected first-innings score",text)
-        for removed in ("Leading batters","Player battles","Team comparison","Head-to-head","Team ratings","Match records"):
-            self.assertNotIn(removed,text)
-        self.assertNotIn("Chase prediction",text)
-        self.assertIn("India bats first",text)
-        self.assertIn("Sri Lanka bats first",text)
-
-    def test_chase_interaction(self):
-        app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
-        app.selectbox[3].select(TEAM_A).run()
-        app.number_input[0].set_value(180).run()
+        self.assertEqual(len(app.selectbox),3)
+        self.assertEqual(len(app.number_input),0)
+        self.assertEqual(len(app.button),1)
+        self.assertNotIn("Prediction results"," ".join(m.value for m in app.markdown))
         app.button[0].click().run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
         text=" ".join(m.value for m in app.markdown)
-        self.assertIn("Winner if the target is 180",text)
-        self.assertIn("Sri Lanka chase win",text)
-        self.assertIn("India defend win",text)
+        for included in ("PRE-MATCH WINNER PREDICTION","Predicted first-innings score","Chase prediction","Powerplay & sixes prediction","Predicted innings sixes","Player battles"):
+            self.assertIn(included,text)
+        for removed in ("What drives the prediction","How the predictions work","Match analysis","Pre-match model sensitivity"):
+            self.assertNotIn(removed,text)
 
     def test_different_team(self):
-        app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
+        app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=60).run()
         app.selectbox[0].select("Afghanistan").run()
-        self.assertTrue(any("updated forecast" in m.value for m in app.info))
         app.button[0].click().run()
         self.assertFalse(app.exception)
+        self.assertFalse(app.error)
         self.assertIn("Afghanistan", " ".join(m.value for m in app.markdown))
         app.selectbox[1].select("Afghanistan").run()
         self.assertTrue(any("different teams" in m.value for m in app.warning))

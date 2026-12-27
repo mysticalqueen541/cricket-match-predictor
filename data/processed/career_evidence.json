@@ -3,6 +3,8 @@
   "archive_sha256": "c0badceef89d3b425022bbe1594189ef2a95c411c959373dd2374f3d044be16c",
   "cutoff_exclusive": "2026-12-27",
   "archive_matches": 3697,
+  "cricbuzz_delivery_matches": 0,
+  "cricbuzz_export_sha256": null,
   "first_date": "2005-02-17",
   "last_archive_date": "2026-12-21",
   "last_result_date": "2026-12-24",
@@ -158,5 +160,5 @@
     "matches_with_deliveries": 3697,
     "non_decisive": 88
   },
-  "notes": "All published official men's T20Is before the cutoff; player battles restricted to players with recorded 2026 international activity, with all their archived T20I encounters retained. Super overs excluded. No franchise or ODI deliveries. Scorecard-only supplements enrich results and career totals where verified, but cannot supply battles. Afghanistan archive withheld; incomplete early and latest coverage is possible."
+  "notes": "All published official men's T20Is before the cutoff; player battles restricted to players with recorded 2026 international activity, with all their archived T20I encounters retained. Super overs excluded. No franchise or ODI deliveries. Scorecard-only supplements enrich results and career totals where verified, but cannot supply battles. Cricsheet withholds Afghanistan; authorized Cricbuzz exports are optional and are counted separately. Early/latest coverage may remain incomplete."
 }

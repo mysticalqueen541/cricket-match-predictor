@@ -215,3 +215,62 @@ Matchup labels are descriptive, not trained individual predictions.
 The dataset provenance and date/coverage counts are recorded in
 `data/processed/career_evidence.json`. Run the independent regression tests with
 `python -m unittest discover -s tests -p 'test_career_evidence.py'`.
+
+### Pre-match powerplay and sixes predictions
+
+The dashboard replaces its model-sensitivity explanations with first-innings
+powerplay runs (first six complete overs) and total innings sixes. Both models
+use rolling team batting, opposing bowling, venue and overall historical
+statistics. They were trained on pre-2025 records, selected on 2025 validation
+and tested on 2026 before the prediction cutoff. The powerplay run model's
+held-out MAE is 10.72 runs versus 12.09 for the rolling global baseline; the
+sixes model's MAE is 3.09 versus 3.60. The full historical phase dataset has
+3,332 eligible first innings. Prediction ranges use validation residuals.
+Wickets were investigated but did not outperform the baseline on validation;
+a misleading matchup-specific wicket forecast is not shown. The original
+winner, first-innings total, and chase models remain unmodified.
+
+Rebuild with the downloaded Cricsheet ZIP:
+
+```bash
+python phase_forecasts.py /path/to/t20s_male_json.zip
+```
+
+### Authorized Cricbuzz ball-by-ball supplement
+
+Cricbuzz's public commentary pages do not offer a permitted bulk delivery export.
+The current dataset therefore has **zero Cricbuzz delivery-level fixtures**;
+81 Afghanistan and two India–Sri Lanka match-level/scorecard supplements remain
+as previously verified. No ball-by-ball events were inferred from totals.
+
+If an authorized export is obtained (with permission to publish derived data in
+this project), normalize it to a JSON object with `format: "cricbuzz-normalized-v1"`
+and a `matches` array. Each item must contain:
+
+- `ledger_match_id`: a unique existing non-Cricsheet ID in `data/processed/matches.csv`
+- `source_url`: the actual HTTPS Cricbuzz match commentary/scorecard URL
+- `match`: normalized Cricsheet-style match object, including men's official T20I
+  metadata, date, teams, ground, outcome, match number, two regulation innings,
+  zero-indexed overs, and all deliveries with batter, non-striker, bowler, runs,
+  extras and dismissal events. Registry IDs must be stable; known players must use
+  their existing Cricsheet registry ID (map provider IDs explicitly), and new
+  players should have a stable namespaced Cricbuzz ID.
+- `scorecards`: two independently supplied innings totals, each containing
+  `team`, `runs`, `wickets`, and `legal_balls`.
+
+The offline importer checks match identity, overlap, cutoff, roster IDs, complete
+overs and reconciliation of every innings with scorecard totals. Previously
+verified December series scorecards are cross-checked. It does not request any
+Cricbuzz URL or use an undocumented API. The two rebuild commands are:
+
+```bash
+python build_career_evidence.py /path/to/t20s_male_json.zip --cricbuzz-export /path/to/authorized.json
+python phase_forecasts.py /path/to/t20s_male_json.zip --cricbuzz-export /path/to/authorized.json
+```
+
+The imported data affect career/recent records, direct matchups, historical
+venue/chase summaries and the phase forecasts. The frozen initial winner,
+score and chase models require a separate verified data/retraining cycle to
+incorporate new delivery records. Missing fixtures not already in the ledger
+must first be independently reconciled into the match-level data. Never
+publish a licensed raw export unless its license permits redistribution.
