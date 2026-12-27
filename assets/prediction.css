@@ -64,3 +64,29 @@
   :is(.st-key-squad_a,.st-key-squad_b)[data-testid="stVerticalBlock"]{min-height:248px}
   :is(.st-key-toss_panel,.st-key-time_panel)[data-testid="stVerticalBlock"]{min-height:190px}
 }
+
+/* Inline chapterless match page — no selects, disclosures or sortable grids. */
+.block-container{max-width:1320px;padding-top:3rem}
+.masthead{margin:0 0 .65rem}
+:is(.st-key-team_a_panel,.st-key-team_b_panel) [data-testid="stButtonGroup"] button{min-height:39px;font-size:13px}
+:is(.st-key-team_a_panel,.st-key-team_b_panel,.st-key-venue_panel) input{background:#0b1c30;color:#f5f7ff}
+.st-key-battle_a,.st-key-analysis_a{--accent:#56d4ff;--tint:#174063;--card:#122c44}
+.st-key-battle_b,.st-key-analysis_b{--accent:#ffb764;--tint:#593b35;--card:#302a3f}
+.st-key-result_venue{--accent:#60e6a6;--card:#132e35}
+.st-key-result_h2h{--accent:#c0a2ff;--card:#272a46}
+:is(.st-key-battle_a,.st-key-battle_b,.st-key-analysis_a,.st-key-analysis_b,.st-key-result_venue,.st-key-result_h2h)[data-testid="stVerticalBlock"]{border:1px solid color-mix(in srgb,var(--accent) 34%,#30475d);border-top:4px solid var(--accent);border-radius:15px;background:linear-gradient(130deg,var(--card),#102238);padding:16px 18px;box-shadow:0 8px 24px #0003}
+.evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.evidence-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.evidence-grid>div{background:#0c2034;border:1px solid #39536b;border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;min-width:0;gap:4px}
+.evidence-grid span{font-size:12px;font-weight:650;color:#b9cbe0}
+.evidence-grid strong{font-size:18px;font-weight:850;line-height:1.25;color:var(--accent,#65d7ff);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.plain-table{width:100%;overflow-x:auto;border:1px solid #354d65;border-radius:10px;margin:6px 0 14px}
+.plain-table table{width:100%;border-collapse:collapse;background:#102238;font-size:12px;color:#e7f1fb}
+.plain-table th{font-size:11px;line-height:1.2;padding:10px 8px;text-align:left;color:#b6c9df;background:#17314a;white-space:nowrap}
+.plain-table td{padding:10px 8px;border-top:1px solid #30465d;line-height:1.3;white-space:normal}
+.plain-table tr:nth-child(even) td{background:#142a40}
+.plain-table td:first-child{font-weight:650;color:#f0f5fb}
+.plain-table td:not(:first-child){font-variant-numeric:tabular-nums}
+.compact strong{font-size:clamp(22px,3vw,35px)}
+[data-testid="stHeaderActionElements"]{display:none}
+@media(max-width:750px){.evidence-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.plain-table th,.plain-table td{padding:8px 6px}}

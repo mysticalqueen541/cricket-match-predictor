@@ -61,58 +61,78 @@ def player_rows(players,t,squads,unavailable):
         rows=rows[rows.player.isin(aliases)].copy();rows["player"]=rows.player.map(aliases)
     return rows
 
+def button_picker(label, options, preferred, default, key):
+    """Searchable visible chips. No popup or dropdown, and retain selected option."""
+    current=st.session_state.get(key,default)
+    q=st.text_input(f"Search {label.lower()}",key=key+"_search",placeholder=f"Type a {label.lower()} name").strip().casefold()
+    if q:
+        shown=[x for x in options if q in x.casefold()][:14]
+        if not shown: st.caption("No matches found.")
+    else:
+        shown=[x for x in preferred if x in options]
+    shown=list(dict.fromkeys([current,*shown])) if current in options else list(dict.fromkeys([default,*shown]))
+    return st.pills(label,shown,default=current if current in shown else default,required=True,key=key,width="stretch",wrap=True)
+
+def plain_table(frame, empty="No verified records for this selection."):
+    if frame.empty:
+        st.caption(empty);return
+    headings="".join(f"<th>{escape(str(c))}</th>" for c in frame.columns)
+    rows="".join("<tr>"+"".join(f"<td>{escape(str(v))}</td>" for v in row)+"</tr>" for row in frame.itertuples(index=False,name=None))
+    st.markdown(f'<div class="plain-table"><table><thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table></div>',unsafe_allow_html=True)
+
 def supporting_records(matches,a,b,ground,squads,absent):
     p,v,s,c,battles=evidence_data(matches,report["data_sha256"])
-    st.markdown("### Match analysis")
-    with st.expander("Team form, top batters & top bowlers"):
-        st.caption("Recorded historical evidence, not predicted player performances. Available series squad only when verified.")
-        for col,t in zip(st.columns(2),[a,b]):
-            with col:
-                st.markdown(f"**{escape(t)}**")
-                rows=matches[(matches.team_a==t)|(matches.team_b==t)].sort_values(["date","match_id"])
-                recent=rows.tail(10);year=rows[rows.date.map(lambda d:d.year)==2025]
-                ch=c[c.chasing==t]
-                st.write("Win rate since 2022:",rate((rows.winner==t).sum(),len(rows)))
-                st.write("Chasing win rate:",rate((ch.winner==t).sum(),len(ch)))
-                st.write("Recent form:",rate((recent.winner==t).sum(),len(recent)))
-                st.write("2025 win rate:",rate((year.winner==t).sum(),len(year)))
-                pr=player_rows(p,t,squads,absent[t])
-                bat=pr[pr.balls_faced>0].sort_values(["runs","balls_faced"],ascending=False).head(5).copy()
-                bowl=pr[pr.legal_balls>0].sort_values(["wickets","legal_balls"],ascending=False).head(5).copy()
-                bat["Strike rate"]=(100*bat.runs/bat.balls_faced).round(1)
-                bowl["Economy"]=(6*bowl.runs_conceded/bowl.legal_balls).round(2)
-                st.markdown("**Top batters · 2026 recorded**")
-                st.dataframe(bat[["player","runs","Strike rate"]].rename(columns={"player":"Player","runs":"Runs"}),hide_index=True,width="stretch")
-                st.markdown("**Top bowlers · 2026 recorded**")
-                st.dataframe(bowl[["player","wickets","Economy"]].rename(columns={"player":"Player","wickets":"Wickets"}),hide_index=True,width="stretch")
-    with st.expander("Venue & head-to-head"):
-        at=v[v.venue==ground]
-        if len(at):
-            row=at.iloc[0];n=int(row.matches)
-            for col,label,value in zip(st.columns(4),["Avg 1st innings","Batting-first wins","Chasing wins","Matches"],[f"{row.first_innings_runs/n:.1f}",rate(row.bat_first_wins,n),rate(row.chase_wins,n),str(n)]):
-                col.metric(label,value)
-        else: st.caption("No verified full-innings records at this venue.")
-        pair=matches[((matches.team_a==a)&(matches.team_b==b))|((matches.team_a==b)&(matches.team_b==a))].sort_values(["date","match_id"])
-        if len(pair):
-            st.write(f"{a}: {(pair.winner==a).sum()} wins · {b}: {(pair.winner==b).sum()} wins · {len(pair)} decisive meetings since 2022")
-            st.markdown("**Recent head-to-head results**")
-            st.dataframe(pair[["date","winner","venue"]].tail(5).iloc[::-1],hide_index=True,width="stretch")
-        else: st.caption("No recorded head-to-head results.")
-    with st.expander("Player battles"):
-        st.caption("Historical direct matchups, 12+ balls faced. December scorecards lack verified direct matchup splits.")
-        for col,bat,bowl in zip(st.columns(2),[a,b],[b,a]):
-            with col:
-                st.markdown(f"**{escape(bat)} vs {escape(bowl)}**")
+    st.markdown("### Player battles")
+    st.caption("Direct historical matchups · minimum 12 balls · no fabricated December matchup splits.")
+    for col,bat,bowl,side in zip(st.columns(2),[a,b],[b,a],["a","b"]):
+        with col:
+            with st.container(border=True,key="battle_"+side):
+                st.markdown(f"**{escape(bat)} batters vs {escape(bowl)} bowlers**")
                 rows=battles[(battles.batting_team==bat)&(battles.bowling_team==bowl)].copy()
                 if squads:
                     ba={x:n for n,x in squads[bat].items() if x and n not in absent[bat]}
                     bo={x:n for n,x in squads[bowl].items() if x and n not in absent[bowl]}
                     rows=rows[rows.batter.isin(ba)&rows.bowler.isin(bo)].copy()
                     rows["batter"]=rows.batter.map(ba);rows["bowler"]=rows.bowler.map(bo)
-                if rows.empty: st.caption("No qualifying verified matchups.")
-                else:
-                    rows["Strike rate"]=(100*rows.runs/rows.balls).round(1)
-                    st.dataframe(rows.sort_values(["balls","dismissals"],ascending=False).head(8)[["batter","bowler","runs","balls","dismissals","Strike rate"]],hide_index=True,width="stretch")
+                rows["SR"]=(100*rows.runs/rows.balls).round(1)
+                plain_table(rows.sort_values(["balls","dismissals"],ascending=False).head(5)[["batter","bowler","runs","balls","dismissals","SR"]].rename(columns={"batter":"Batter","bowler":"Bowler","runs":"Runs","balls":"Balls","dismissals":"Outs"}))
+    st.markdown("### Match analysis")
+    st.caption("Supporting historical records, not predicted player performance. Partial coverage.")
+    for col,t,side in zip(st.columns(2),[a,b],["a","b"]):
+        with col:
+            with st.container(border=True,key="analysis_"+side):
+                st.markdown(f"**{escape(t)}**")
+                rows=matches[(matches.team_a==t)|(matches.team_b==t)].sort_values(["date","match_id"])
+                recent=rows.tail(10);year=rows[rows.date.map(lambda d:d.year)==2025]
+                ch=c[c.chasing==t]
+                metrics=[("Win rate since 2022",rate((rows.winner==t).sum(),len(rows))),("Chase win rate",rate((ch.winner==t).sum(),len(ch))),("Recent form · last 10",rate((recent.winner==t).sum(),len(recent))),("2025 win rate",rate((year.winner==t).sum(),len(year)))]
+                st.markdown('<div class="evidence-grid">'+''.join(f'<div><span>{escape(k)}</span><strong>{escape(val)}</strong></div>' for k,val in metrics)+'</div>',unsafe_allow_html=True)
+                pr=player_rows(p,t,squads,absent[t])
+                bat=pr[pr.balls_faced>0].sort_values(["runs","balls_faced"],ascending=False).head(5).copy()
+                bowl=pr[pr.legal_balls>0].sort_values(["wickets","legal_balls"],ascending=False).head(5).copy()
+                bat["Strike rate"]=(100*bat.runs/bat.balls_faced).round(1)
+                bowl["Economy"]=(6*bowl.runs_conceded/bowl.legal_balls).round(2)
+                st.markdown("**Top batters · 2026 recorded**")
+                plain_table(bat[["player","runs","Strike rate"]].rename(columns={"player":"Player","runs":"Runs"}))
+                st.markdown("**Top bowlers · 2026 recorded**")
+                plain_table(bowl[["player","wickets","Economy"]].rename(columns={"player":"Player","wickets":"Wickets"}))
+    with st.container(border=True,key="result_venue"):
+        st.markdown(f"**Venue · {escape(ground)}**")
+        at=v[v.venue==ground]
+        if len(at):
+            row=at.iloc[0];n=int(row.matches)
+            metrics=[("Avg 1st innings",f"{row.first_innings_runs/n:.1f}"),("Batting-first wins",rate(row.bat_first_wins,n)),("Chasing wins",rate(row.chase_wins,n)),("Recorded matches",str(n))]
+            st.markdown('<div class="evidence-grid four">'+''.join(f'<div><span>{escape(k)}</span><strong>{escape(val)}</strong></div>' for k,val in metrics)+'</div>',unsafe_allow_html=True)
+        else: st.caption("No verified full-innings records at this venue.")
+    with st.container(border=True,key="result_h2h"):
+        st.markdown("**Head-to-head**")
+        pair=matches[((matches.team_a==a)&(matches.team_b==b))|((matches.team_a==b)&(matches.team_b==a))].sort_values(["date","match_id"])
+        if len(pair):
+            wa=int((pair.winner==a).sum());wb=len(pair)-wa
+            st.markdown(f'<div class="prob-row compact"><div><span>{escape(a)}</span><strong class="blue">{wa} wins</strong></div><div><span>{escape(b)}</span><strong class="gold">{wb} wins</strong></div></div><div class="prob-track"><div class="blue-fill" style="width:{100*wa/len(pair):.6f}%"></div><div class="gold-fill" style="width:{100*wb/len(pair):.6f}%"></div></div>',unsafe_allow_html=True)
+            st.markdown("**Recent head-to-head results**")
+            plain_table(pair[["date","winner","venue"]].tail(5).iloc[::-1].rename(columns={"date":"Date","winner":"Winner","venue":"Venue"}))
+        else: st.caption("No recorded head-to-head results.")
 
 try:
     bundle=dashboard()
@@ -127,10 +147,10 @@ left,right=st.columns(2,gap="medium")
 published=load_series()["squads"]
 with left:
     with st.container(border=True,key="team_a_panel"):
-        a=st.selectbox("Team A",teams,index=teams.index(TEAM_A),key="team_a_picker")
+        a=button_picker("Team A",teams,["India","Sri Lanka","Australia","England","South Africa","New Zealand","Pakistan","West Indies","Afghanistan","Bangladesh"],TEAM_A,"team_a_picker")
 with right:
     with st.container(border=True,key="team_b_panel"):
-        b=st.selectbox("Team B",teams,index=teams.index(TEAM_B),key="team_b_picker")
+        b=button_picker("Team B",teams,["Sri Lanka","India","Australia","England","South Africa","New Zealand","Pakistan","West Indies","Afghanistan","Bangladesh"],TEAM_B,"team_b_picker")
 squads=published if {a,b}=={TEAM_A,TEAM_B} else None
 absent={a:[],b:[]}
 if squads:
@@ -143,7 +163,7 @@ else: st.caption("Verified series squad selections are available for India vs Sr
 
 st.markdown("### Match setup")
 with st.container(border=True,key="venue_panel"):
-    ground=st.selectbox("Venue",grounds,index=grounds.index(VENUE),key="venue_picker")
+    ground=button_picker("Venue",grounds,["Pune","Mumbai","Chennai","Bengaluru","Kolkata","Delhi","Ahmedabad","Dubai","Colombo","Rajkot"],VENUE,"venue_picker")
     if (a,b,ground)==DEFAULT: st.caption("3rd T20I · 27 December 2026 · 7:00 PM IST · Pune")
 with st.container(border=True,key="pitch_panel"):
     pitch=st.pills("Pitch type",["Not known","Flat / high-scoring","Pace-friendly","Spin-friendly","Swing / seam","Dry / dusty"],default="Not known",required=True,key="pitch",width="stretch",wrap=True)
@@ -164,7 +184,9 @@ known_chaser=None if first is None else (b if first==a else a)
 with st.container(border=True,key="target_panel"):
     st.markdown("**Target / chase**")
     c1,c2=st.columns(2,gap="medium")
-    with c1: target=st.number_input("Target runs (optional)",min_value=1,max_value=400,value=None,step=1,placeholder="Leave blank before the innings",key="target")
+    with c1: target_text=st.text_input("Target runs (optional)",placeholder="e.g. 180",key="target",max_chars=3).strip()
+    target=int(target_text) if target_text.isdigit() and 1<=int(target_text)<=400 else None
+    invalid_target=bool(target_text) and target is None
     with c2: chosen=st.pills("Chasing team",["Auto / not known",a,b] if a!=b else ["Auto / not known",a],default="Auto / not known",required=True,key="chaser_"+a+"_"+b,width="stretch",wrap=True)
 chasing=known_chaser if chosen=="Auto / not known" else chosen
 conflict=known_chaser is not None and chasing!=known_chaser
@@ -172,7 +194,9 @@ if first is None and chasing is not None: first=b if chasing==a else a
 scenario=(a,b,ground,pitch,toss,decision,timing,target,chosen,tuple(absent[a]),tuple(absent[b]))
 if st.session_state.get("submitted")!=scenario:
     st.session_state.submitted=None
-if a==b:
+if invalid_target:
+    st.warning("Enter a target from 1 to 400 runs, or leave it blank.")
+elif a==b:
     st.warning("Select two different teams.")
 elif conflict:
     st.warning("The chasing team conflicts with the toss decision. Choose Auto or the correct team.")
@@ -181,7 +205,7 @@ elif target is not None and chasing is None:
 else:
     clicked=st.button("PREDICT WINNER",type="primary",width="stretch",key="predict_button")
     if clicked: st.session_state.submitted=scenario
-valid=a!=b and not conflict and not (target is not None and chasing is None)
+valid=not invalid_target and a!=b and not conflict and not (target is not None and chasing is None)
 if valid and st.session_state.get("submitted")==scenario:
     st.markdown("### Prediction results")
     try:
@@ -219,5 +243,6 @@ if valid and st.session_state.get("submitted")==scenario:
 elif valid:
     st.info("Select PREDICT WINNER to reveal the complete prediction.")
 st.caption("Cricsheet, BCCI and Cricbuzz · Data before 27 December 2026 · Coverage is partial.")
-with st.expander("How the predictions work"):
-    st.write("The winner model uses team strength, form and venue. The innings-order model uses which team bats first. The chase model uses the target, and the score model estimates a full first innings. These were trained on older matches and tested on later matches. Pitch type, time and player availability are recorded scenario details; they do not change probabilities because suitable training data is unavailable.")
+if valid and st.session_state.get("submitted")==scenario:
+    st.markdown("### How the predictions work")
+    st.caption("Team strength, recent form and venue drive the pre-match model. Batting order and target use separately tested prediction models. Pitch type, match time and availability are contextual choices; no invented probability adjustments. Predictions are estimates.")
