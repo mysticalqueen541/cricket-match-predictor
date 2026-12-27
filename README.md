@@ -331,3 +331,20 @@ Held-out 2026 evaluation: 532 matches, 76.3% first-innings score-state winner
 accuracy, 87.1% chase score-state winner accuracy, 18.3-run mean absolute error
 for projected first innings. These state-level metrics are not independent
 match-level accuracy and do not guarantee today's result.
+
+
+### Licensed historical delivery rebuild (staged during the 27 Dec 2026 fixture)
+
+The live trainer now consumes the same validated Cricbuzz export as career and phase training. It rejects an omitted or different source archive/export, duplicated fixture IDs, and eligible fixtures missing from training input. Rebuilt live artifacts bind to the hashes of the career results, innings contexts and phases. The current released artifact remains usable until the new data is obtained. No additional historical deliveries were acquired in this patch.
+
+After the match, with a legal, verified delivery export and the matching published archive, run in a separate checkout:
+
+```bash
+python build_career_evidence.py /path/to/t20s_male_json.zip --cricbuzz-export /path/to/authorized.json
+python phase_forecasts.py /path/to/t20s_male_json.zip --cricbuzz-export /path/to/authorized.json
+python career_forecasts.py
+python train_live.py /path/to/t20s_male_json.zip --cricbuzz-export /path/to/authorized.json
+python -m unittest discover -s tests -p 'test_live_training_inputs.py' -v
+```
+
+Review held-out performance, dataset and fixture-level reconciliation before deploying any retrained artifact. Today's published pre-match cards should remain immutable. The training cutoff must be updated deliberately for future fixtures, but never to include a fixture being predicted.

@@ -45,6 +45,10 @@ def load_live():
     artifact=json.loads(PATH.read_text())
     if artifact["version"]!=VERSION or artifact["cutoff_exclusive"]!=str(TARGET):
         raise ValueError("Live forecast artifact does not match this release.")
+    if "source_hashes" in artifact:
+        from career_forecasts import hashes
+        if artifact["source_hashes"]!=hashes():
+            raise ValueError("Live forecasts must be rebuilt with the current career data.")
     return artifact
 
 def live_forecast(artifact,state,batting,bowling,ground,innings,runs,wickets,balls,target=None):
@@ -73,3 +77,4 @@ def live_forecast(artifact,state,batting,bowling,ground,innings,runs,wickets,bal
         projected=runs if end else max(runs,round(runs+max(0,float(infer(artifact["models"]["remaining_runs"],x)))))
         return {"probability_batting":probability,"state":"innings_break" if end else "first_innings","projected":projected}
     return {"probability_batting":probability,"state":"chasing","projected":None}
+
