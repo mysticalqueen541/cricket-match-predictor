@@ -18,12 +18,16 @@ class DashboardTests(unittest.TestCase):
         app = AppTest.from_file(str(ROOT/"app.py"),default_timeout=30).run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
+        self.assertGreaterEqual(len(app.get("plotly_chart")),2)
+        self.assertFalse(app.get("download_button"))
         forecast=load_dashboard_data()["forecast"]
         self.assertTrue(any(f'{forecast["probability_a"]:.2%}' in m.value for m in app.markdown))
         for section in ["Match stats","How it works","Match prediction"]:
             app.radio[0].set_value(section).run()
             self.assertFalse(app.exception)
             self.assertFalse(app.error)
+            if section=="Match stats":
+                self.assertGreaterEqual(len(app.get("plotly_chart")),5)
         app.selectbox[0].select("Afghanistan").run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
