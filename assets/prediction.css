@@ -23,3 +23,30 @@
 .range-track{height:10px;border-radius:99px;background:#38526b;display:flex;justify-content:center;margin-top:10px}.range-track span{width:4px;height:14px;background:#f3f7fd;border-radius:3px;transform:translateY(-2px)}
 .range-label{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;font-weight:700;color:#d5e4f2}
 @media(max-width:650px){.block-container{padding:1rem .75rem 2rem}.winner-panel,.prediction-card{padding:17px}.projected{font-size:42px}}
+
+/* Original, colour-coded match configuration cards. */
+.block-container{max-width:1200px}
+.stApp{background:radial-gradient(ellipse at 6% -18%,#103b5d99 0%,transparent 45%),radial-gradient(ellipse at 96% 0%,#4b326344 0%,transparent 42%),#071427}
+.stApp h3{font-weight:780;letter-spacing:-.025em}
+.st-key-team_a_panel,.st-key-squad_a{--accent:#56d4ff;--tint:#174063;--card:#122c44}
+.st-key-team_b_panel,.st-key-squad_b{--accent:#ffb764;--tint:#593b35;--card:#302a3f}
+.st-key-venue_panel{--accent:#56d4ff;--tint:#174063;--card:#122c44}
+.st-key-pitch_panel{--accent:#60e6a6;--tint:#194c3d;--card:#132e35}
+.st-key-toss_panel{--accent:#ffca6d;--tint:#59452a;--card:#302c36}
+.st-key-time_panel{--accent:#c0a2ff;--tint:#453964;--card:#272a46}
+.st-key-target_panel{--accent:#f795be;--tint:#5b3048;--card:#30283e}
+:is(.st-key-team_a_panel,.st-key-team_b_panel,.st-key-squad_a,.st-key-squad_b,.st-key-venue_panel,.st-key-pitch_panel,.st-key-toss_panel,.st-key-time_panel,.st-key-target_panel)[data-testid="stVerticalBlock"],
+:is(.st-key-team_a_panel,.st-key-team_b_panel,.st-key-squad_a,.st-key-squad_b,.st-key-venue_panel,.st-key-pitch_panel,.st-key-toss_panel,.st-key-time_panel,.st-key-target_panel):is([data-testid="stVerticalBlockBorderWrapper"],[data-testid="stVerticalBlock"]) {
+    border:1px solid color-mix(in srgb,var(--accent) 34%,#30475d);border-top:4px solid var(--accent);border-radius:16px;
+    background:linear-gradient(135deg,var(--card),#102238 95%);box-shadow:0 8px 26px #0004; padding:16px 18px;
+}
+:is(.st-key-team_a_panel,.st-key-team_b_panel,.st-key-squad_a,.st-key-squad_b,.st-key-venue_panel,.st-key-pitch_panel,.st-key-toss_panel,.st-key-time_panel,.st-key-target_panel) [data-testid="stWidgetLabel"] p{color:var(--accent);font-size:15px;font-weight:750}
+[data-testid="stButtonGroup"] button{min-height:40px;border:1px solid #47627f!important;background:#152b42!important;color:#eaf3fc!important;border-radius:10px;font-weight:650;transition:background .15s,border-color .15s,transform .15s}
+[data-testid="stButtonGroup"] button:hover:not(:disabled){border-color:var(--accent,#65d7ff)!important;background:var(--tint,#244260)!important;transform:translateY(-1px)}
+[data-testid="stButtonGroup"] button[aria-pressed="true"],[data-testid="stButtonGroup"] button[data-testid*="Active"],[data-testid="stButtonGroup"] button[data-testid*="active"]{background:var(--tint,#284e64)!important;border-color:var(--accent,#65d7ff)!important;color:var(--accent,#65d7ff)!important;box-shadow:inset 0 0 0 1px var(--accent,#65d7ff)}
+:is(.st-key-squad_a,.st-key-squad_b) [data-testid="stButtonGroup"] button{font-size:12px;min-height:33px;border-radius:8px}
+:is(.st-key-squad_a,.st-key-squad_b) [data-testid="stButtonGroup"] button[aria-pressed="true"],:is(.st-key-squad_a,.st-key-squad_b) [data-testid="stButtonGroup"] button[data-testid*="Active"]{background:#64354a!important;border-color:#ff96aa!important;color:#ffd2db!important;text-decoration:line-through;box-shadow:none}
+.st-key-pitch_panel [data-testid="stButtonGroup"] button{min-height:47px;flex:1 1 auto}
+.st-key-predict_button button{min-height:58px!important;background:linear-gradient(105deg,#1668c5,#187eaa 46%,#109d80)!important;border-color:#5ad9c3!important;box-shadow:0 6px 25px #139d7d44;font-weight:800!important;letter-spacing:.06em}
+.winner-panel{background:linear-gradient(115deg,#153b58,#162d46 50%,#313249);border-top-color:#60e6a6;box-shadow:0 12px 35px #0004}
+@media(max-width:650px){.block-container{padding:.9rem .7rem 2rem}[data-testid="stButtonGroup"] button{min-height:38px} .st-key-pitch_panel [data-testid="stButtonGroup"] button{min-height:43px}}

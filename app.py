@@ -123,54 +123,64 @@ teams=sorted(set(matches.team_a)|set(matches.team_b))
 grounds=sorted(set(matches.venue)|{VENUE})
 st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Predictor</h1></header>',unsafe_allow_html=True)
 st.markdown("### Select teams")
-left,right=st.columns(2)
+left,right=st.columns(2,gap="medium")
 published=load_series()["squads"]
 with left:
-    with st.container(border=True):
+    with st.container(border=True,key="team_a_panel"):
         a=st.selectbox("Team A",teams,index=teams.index(TEAM_A),key="team_a_picker")
 with right:
-    with st.container(border=True):
+    with st.container(border=True,key="team_b_panel"):
         b=st.selectbox("Team B",teams,index=teams.index(TEAM_B),key="team_b_picker")
 squads=published if {a,b}=={TEAM_A,TEAM_B} else None
 absent={a:[],b:[]}
 if squads:
-    for col,t in zip(st.columns(2),[a,b]):
+    for col,t,side in zip(st.columns(2,gap="medium"),[a,b],["a","b"]):
         with col:
-            absent[t]=st.multiselect(f"{t} · unavailable players",list(squads[t]),placeholder="Mark absent from series squad",key="absent_"+t)
-    st.caption("Availability filters player analysis after prediction. The team models do not estimate individual absence effects.")
+            with st.container(border=True,key="squad_"+side):
+                absent[t]=st.pills(f"{t} · mark unavailable players",list(squads[t]),selection_mode="multi",default=[],key="absent_"+t,width="stretch",wrap=True)
+    st.caption("Unavailable players are excluded from player analysis, but do not change the team probabilities.")
 else: st.caption("Verified series squad selections are available for India vs Sri Lanka only.")
+
 st.markdown("### Match setup")
-with st.container(border=True):
-    left,right=st.columns(2)
-    with left: ground=st.selectbox("Venue",grounds,index=grounds.index(VENUE),key="venue_picker")
-    with right: pitch=st.selectbox("Pitch type",["Not known","Flat / high-scoring","Pace-friendly","Spin-friendly","Swing / seam","Dry / dusty"],key="pitch")
+with st.container(border=True,key="venue_panel"):
+    ground=st.selectbox("Venue",grounds,index=grounds.index(VENUE),key="venue_picker")
     if (a,b,ground)==DEFAULT: st.caption("3rd T20I · 27 December 2026 · 7:00 PM IST · Pune")
-    st.caption("Pitch and match time are scenario notes; verified historical labels are unavailable for training.")
-    st.markdown("**Toss & match time**")
-    c1,c2,c3=st.columns(3)
-    opts=["Not known",a,b] if a!=b else ["Not known",a]
-    with c1: toss=st.selectbox("Toss winner",opts,key="toss_"+a+"_"+b)
-    with c2: decision=st.radio("Decision",["Bat","Field"],horizontal=True,key="decision",disabled=toss=="Not known")
-    with c3: timing=st.radio("Match time",["Unknown","Day","Night"],horizontal=True,index=2 if (a,b,ground)==DEFAULT else 0,key="match_time")
-    first=None if toss=="Not known" else toss if decision=="Bat" else b if toss==a else a
-    known_chaser=None if first is None else (b if first==a else a)
+with st.container(border=True,key="pitch_panel"):
+    pitch=st.pills("Pitch type",["Not known","Flat / high-scoring","Pace-friendly","Spin-friendly","Swing / seam","Dry / dusty"],default="Not known",required=True,key="pitch",width="stretch",wrap=True)
+
+c1,c2=st.columns([1.3,1],gap="medium")
+opts=["Not known",a,b] if a!=b else ["Not known",a]
+with c1:
+    with st.container(border=True,key="toss_panel"):
+        toss=st.pills("Toss winner",opts,default="Not known",required=True,key="toss_"+a+"_"+b,width="stretch",wrap=True)
+        decision=st.segmented_control("Decision",["Bat","Field"],default="Bat",required=True,key="decision",disabled=toss=="Not known",width="stretch")
+with c2:
+    with st.container(border=True,key="time_panel"):
+        timing=st.segmented_control("Match time",["Unknown","Day","Night"],default="Night" if (a,b,ground)==DEFAULT else "Unknown",required=True,key="match_time",width="stretch")
+        st.caption("Pitch and match time are scenario details only.")
+
+first=None if toss=="Not known" else toss if decision=="Bat" else b if toss==a else a
+known_chaser=None if first is None else (b if first==a else a)
+with st.container(border=True,key="target_panel"):
     st.markdown("**Target / chase**")
-    c1,c2=st.columns(2)
+    c1,c2=st.columns(2,gap="medium")
     with c1: target=st.number_input("Target runs (optional)",min_value=1,max_value=400,value=None,step=1,placeholder="Leave blank before the innings",key="target")
-    with c2: chosen=st.selectbox("Chasing team",["Auto / not known",a,b] if a!=b else ["Auto / not known",a],key="chaser_"+a+"_"+b)
-    chasing=known_chaser if chosen=="Auto / not known" else chosen
-    conflict=known_chaser is not None and chasing!=known_chaser
-    if first is None and chasing is not None: first=b if chasing==a else a
-    scenario=(a,b,ground,pitch,toss,decision,timing,target,chosen,tuple(absent[a]),tuple(absent[b]))
-    if a==b:
-        st.warning("Select two different teams.")
-    elif conflict:
-        st.warning("The chasing team conflicts with the toss decision. Choose Auto or the correct team.")
-    elif target is not None and chasing is None:
-        st.warning("Choose a chasing team or enter the toss result before predicting a target.")
-    else:
-        clicked=st.button("PREDICT WINNER",type="primary",width="stretch",key="predict_button")
-        if clicked: st.session_state.submitted=scenario
+    with c2: chosen=st.pills("Chasing team",["Auto / not known",a,b] if a!=b else ["Auto / not known",a],default="Auto / not known",required=True,key="chaser_"+a+"_"+b,width="stretch",wrap=True)
+chasing=known_chaser if chosen=="Auto / not known" else chosen
+conflict=known_chaser is not None and chasing!=known_chaser
+if first is None and chasing is not None: first=b if chasing==a else a
+scenario=(a,b,ground,pitch,toss,decision,timing,target,chosen,tuple(absent[a]),tuple(absent[b]))
+if st.session_state.get("submitted")!=scenario:
+    st.session_state.submitted=None
+if a==b:
+    st.warning("Select two different teams.")
+elif conflict:
+    st.warning("The chasing team conflicts with the toss decision. Choose Auto or the correct team.")
+elif target is not None and chasing is None:
+    st.warning("Choose a chasing team or enter the toss result before predicting a target.")
+else:
+    clicked=st.button("PREDICT WINNER",type="primary",width="stretch",key="predict_button")
+    if clicked: st.session_state.submitted=scenario
 valid=a!=b and not conflict and not (target is not None and chasing is None)
 if valid and st.session_state.get("submitted")==scenario:
     st.markdown("### Prediction results")
