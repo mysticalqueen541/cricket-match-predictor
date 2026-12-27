@@ -66,10 +66,10 @@ def button_picker(label, options, preferred, default, key):
     current=st.session_state.get(key,default)
     q=st.text_input(f"Search {label.lower()}",key=key+"_search",placeholder=f"Type a {label.lower()} name").strip().casefold()
     if q:
-        shown=[x for x in options if q in x.casefold()][:14]
+        shown=[x for x in options if q in x.casefold()]
         if not shown: st.caption("No matches found.")
     else:
-        shown=[x for x in preferred if x in options]
+        shown=[x for x in preferred if x in options] + [x for x in options if x not in preferred]
     shown=list(dict.fromkeys([current,*shown])) if current in options else list(dict.fromkeys([default,*shown]))
     return st.pills(label,shown,default=current if current in shown else default,required=True,key=key,width="stretch",wrap=True)
 
@@ -142,7 +142,7 @@ matches,report=bundle["matches"],bundle["report"]
 teams=sorted(set(matches.team_a)|set(matches.team_b))
 grounds=sorted(set(matches.venue)|{VENUE})
 st.markdown('<header class="masthead"><div class="brand">THE CRICKET DECODED</div><h1>T20I Match Predictor</h1></header>',unsafe_allow_html=True)
-st.markdown("### Select teams")
+st.markdown("### 01 · Choose your matchup")
 left,right=st.columns(2,gap="medium")
 published=load_series()["squads"]
 with left:
@@ -161,7 +161,7 @@ if squads:
     st.caption("Unavailable players are excluded from player analysis, but do not change the team probabilities.")
 else: st.caption("Verified series squad selections are available for India vs Sri Lanka only.")
 
-st.markdown("### Match setup")
+st.markdown("### 02 · Match conditions")
 with st.container(border=True,key="venue_panel"):
     ground=button_picker("Venue",grounds,["Pune","Mumbai","Chennai","Bengaluru","Kolkata","Delhi","Ahmedabad","Dubai","Colombo","Rajkot"],VENUE,"venue_picker")
     if (a,b,ground)==DEFAULT: st.caption("3rd T20I · 27 December 2026 · 7:00 PM IST · Pune")
@@ -203,11 +203,11 @@ elif conflict:
 elif target is not None and chasing is None:
     st.warning("Choose a chasing team or enter the toss result before predicting a target.")
 else:
-    clicked=st.button("PREDICT WINNER",type="primary",width="stretch",key="predict_button")
+    clicked=st.button("PREDICT MATCH",type="primary",width="stretch",key="predict_button")
     if clicked: st.session_state.submitted=scenario
 valid=not invalid_target and a!=b and not conflict and not (target is not None and chasing is None)
 if valid and st.session_state.get("submitted")==scenario:
-    st.markdown("### Prediction results")
+    st.markdown("### 03 · Match forecast")
     try:
         result=predict_match(a,b,ground,bundle,report["data_sha256"])
         model,h=extras(matches,report["data_sha256"])
@@ -233,9 +233,8 @@ if valid and st.session_state.get("submitted")==scenario:
             st.caption("Alternative projections depending on who bats first.")
         else:
             score_panel(model,h,first,chasing,ground,"a" if first==a else "b")
-        st.markdown("### Chase prediction")
-        if target is None: st.caption("Enter a target and chasing team to predict the chase.")
-        else: st.caption("The conditional result is shown in the winner card above.")
+        if target is not None:
+            st.caption("The target-based forecast is shown in the winner card above.")
         st.caption(f"Scenario: {pitch} pitch · {timing} match · {sum(len(x) for x in absent.values())} marked unavailable. Pitch/time and absences are not used to change the team probability.")
         supporting_records(matches,a,b,ground,squads,absent)
     except Exception as exc:
