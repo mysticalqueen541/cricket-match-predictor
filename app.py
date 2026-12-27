@@ -9,7 +9,7 @@ import streamlit as st
 from config import ROOT, TARGET, TEAM_A, TEAM_B, VENUE
 from dashboard_data import load_dashboard_data, load_scenario_model
 
-BLUE, GOLD, TEXT, MUTED, GRID, GREEN, RED = "#64A9FF", "#FFCF66", "#F2F7FF", "#B5C7DF", "#304C68", "#60D9AC", "#FF9AAF"
+BLUE, GOLD, TEXT, MUTED, GRID, GREEN, RED = "#54B8FF", "#FFD166", "#F2F7FF", "#B5C7DF", "#294663", "#55E0B0", "#FF8BA7"
 st.set_page_config(page_title="The Cricket Decoded | T20I Predictor",layout="wide",page_icon="🏏")
 st.markdown(f"<style>{(ROOT/'assets/dashboard.css').read_text(encoding='utf-8')}</style>",unsafe_allow_html=True)
 
@@ -43,7 +43,8 @@ except Exception as exc:
 matches,report=bundle["matches"],bundle["report"]
 teams=sorted(set(matches.team_a)|set(matches.team_b))
 with st.sidebar:
-    st.title("Match predictor")
+    st.markdown('<div class="side-brand">THE CRICKET<br><span>DECODED</span></div>',unsafe_allow_html=True)
+    st.markdown("### Match centre")
     a=st.selectbox("Team A",teams,index=teams.index(TEAM_A))
     options=[t for t in teams if t!=a]
     b=st.selectbox("Team B",options,index=options.index(TEAM_B) if TEAM_B in options else 0)
@@ -64,7 +65,7 @@ except Exception as exc:
     st.stop()
 
 subtitle=f"3rd men's T20I · {TARGET:%d %B %Y} · Maharashtra Cricket Association Stadium, Pune" if default else f"Hypothetical match-up · {TARGET:%d %B %Y} · {escape(ground)}"
-st.markdown(f'<div class="hero"><div class="brand">The Cricket Decoded</div><h1>{escape(a)} vs {escape(b)}</h1><p>{subtitle}</p></div>',unsafe_allow_html=True)
+st.markdown(f'<div class="hero"><div class="brand">MATCH PREVIEW · MEN’S T20I</div><h1>{escape(a)} <span class="versus">vs</span> {escape(b)}</h1><p>{subtitle}</p></div>',unsafe_allow_html=True)
 section=st.radio("Page",["Match prediction","Match stats","How it works"],horizontal=True,label_visibility="collapsed")
 hist,pair,venue=match_stats(matches,a,b,ground)
 recent={t:hist[t].tail(10) for t in (a,b)}
@@ -72,9 +73,9 @@ h2h=pair.tail(10)
 p=result["probability_a"];q=result["probability_b"]
 
 def chart(fig,height=300,legend=True):
-    fig.update_layout(template="plotly_dark",height=height,paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Arial, sans-serif",size=13,color=TEXT),margin=dict(l=10,r=16,t=42 if legend else 12,b=30),
-        showlegend=legend,legend=dict(orientation="h",y=1.08,x=0,font=dict(color=TEXT),title_text=""),
+    fig.update_layout(template="plotly_dark",height=height,paper_bgcolor="#102641",plot_bgcolor="#102641",
+        font=dict(family="Arial, sans-serif",size=13,color=TEXT),margin=dict(l=12,r=20,t=45 if legend else 12,b=32),
+        showlegend=legend,legend=dict(orientation="h",yanchor="bottom",y=1.02,x=0,font=dict(color=TEXT),title_text=""),
         hoverlabel=dict(bgcolor="#102641",font_color=TEXT))
     fig.update_xaxes(gridcolor=GRID,zerolinecolor=GRID,tickfont=dict(color=MUTED),automargin=True)
     fig.update_yaxes(gridcolor=GRID,zerolinecolor=GRID,tickfont=dict(color=MUTED),automargin=True)
@@ -86,17 +87,77 @@ def form_strip(t,rows):
     st.markdown(f'<div class="form-strip">{pills}</div>',unsafe_allow_html=True)
 
 def grouped_form():
+    """Dumbbell comparisons keep the two teams on one common percentage scale."""
     import plotly.graph_objects as go
-    fig=go.Figure()
-    windows=[5,10,None];labels=["Last 5","Last 10","Since 2022"]
-    for t,color in [(a,BLUE),(b,GOLD)]:
+    labels=["Since 2022","Last 10","Last 5"]
+    windows=[None,10,5]
+    points={}
+    for t in (a,b):
         subsets=[hist[t].tail(n) if n else hist[t] for n in windows]
-        vals=[100*wins(r,t)/len(r) if len(r) else None for r in subsets]
-        counts=[f"{wins(r,t)}/{len(r)}" if len(r) else "No matches" for r in subsets]
-        fig.add_bar(name=t,x=labels,y=vals,marker_color=color,text=[f"{v:.0f}%" if v is not None else "" for v in vals],textposition="outside",cliponaxis=False,customdata=counts,hovertemplate="%{x}<br>%{customdata} wins (%{y:.1f}%)<extra>%{fullData.name}</extra>")
-    fig.update_layout(barmode="group",bargap=.35,margin=dict(t=30))
-    fig.update_yaxes(range=[0,112],ticksuffix="%",dtick=25)
-    chart(fig,290)
+        points[t]=[(100*wins(r,t)/len(r) if len(r) else None,f"{wins(r,t)}/{len(r)} wins") for r in subsets]
+    fig=go.Figure()
+    for i,label in enumerate(labels):
+        av,bv=points[a][i][0],points[b][i][0]
+        if av is not None and bv is not None:
+            fig.add_scatter(x=[av,bv],y=[label,label],mode="lines",line=dict(color="#647D9C",width=3),showlegend=False,hoverinfo="skip")
+    for t,color,symbol in [(a,BLUE,"circle"),(b,GOLD,"diamond")]:
+        vals=[v for v,_ in points[t]]
+        fig.add_scatter(name=t,x=vals,y=labels,mode="markers+text",marker=dict(size=15,color=color,symbol=symbol,line=dict(color="#102641",width=2)),
+                        text=[f"{v:.0f}%" if v is not None else "" for v in vals],textposition="top center" if t==a else "bottom center",textfont=dict(color=color,size=13),customdata=[n for _,n in points[t]],hovertemplate="%{y}: %{customdata} (%{x:.1f}%)<extra>%{fullData.name}</extra>")
+    fig.update_xaxes(range=[-4,104],tickvals=[0,25,50,75,100],ticksuffix="%")
+    fig.update_yaxes(categoryorder="array",categoryarray=labels,showgrid=False)
+    chart(fig,285)
+
+def result_heatmap():
+    """Two rows of actual matches, aligned by match recency (not calendar date)."""
+    import plotly.graph_objects as go
+    z=[]; labels=[]; hover=[]
+    for t in (a,b):
+        rows=recent[t]; pad=10-len(rows)
+        z.append([None]*pad+[1 if r.winner==t else 0 for r in rows.itertuples()])
+        labels.append([""]*pad+["W" if r.winner==t else "L" for r in rows.itertuples()])
+        hover.append(["No result"]*pad+[f"{r.date:%d %b %Y}<br>{escape(t)} vs {escape(r.team_b if r.team_a==t else r.team_a)}<br>{'Won' if r.winner==t else 'Lost'} · {escape(r.venue)}" for r in rows.itertuples()])
+    fig=go.Figure(go.Heatmap(z=z,x=list(range(1,11)),y=[a,b],text=labels,texttemplate="%{text}",textfont=dict(size=17,color="#08172C"),customdata=hover,hovertemplate="%{customdata}<extra></extra>",colorscale=[[0,RED],[.49,RED],[.5,GREEN],[1,GREEN]],zmin=0,zmax=1,showscale=False,xgap=7,ygap=8,hoverongaps=False))
+    fig.update_xaxes(tickmode="array",tickvals=list(range(1,11)),ticktext=["Oldest"]+[""]*8+["Latest"],showgrid=False,zeroline=False)
+    fig.update_yaxes(autorange="reversed",showgrid=False)
+    chart(fig,175,False)
+
+def opponents_chart():
+    """Compare against the same opponents, using real sample sizes."""
+    import plotly.graph_objects as go
+    def summary(t):
+        r=hist[t].copy()
+        r["opponent"]=r.apply(lambda m:m.team_b if m.team_a==t else m.team_a,axis=1)
+        r["win"]=(r.winner==t).astype(int)
+        return r.groupby("opponent").win.agg(["sum","count"])
+    aa,bb=summary(a),summary(b)
+    common=sorted((set(aa.index)&set(bb.index))-{a,b})
+    common=[o for o in common if aa.loc[o,"count"]>=3 and bb.loc[o,"count"]>=3]
+    common=sorted(common,key=lambda o:(-(aa.loc[o,"count"]+bb.loc[o,"count"]),o))[:8]
+    if not common:
+        st.info("No common opponent has at least three recorded matches against both teams.")
+        return
+    common=common[::-1]; fig=go.Figure()
+    for t,color,table,symbol in [(a,BLUE,aa,"circle"),(b,GOLD,bb,"diamond")]:
+        values=[100*table.loc[o,"sum"]/table.loc[o,"count"] for o in common]
+        counts=[f"{int(table.loc[o,'sum'])}/{int(table.loc[o,'count'])} wins" for o in common]
+        fig.add_scatter(name=t,x=values,y=common,mode="markers",marker=dict(size=15,color=color,symbol=symbol,line=dict(color="#102641",width=1.5)),customdata=counts,hovertemplate="%{y}: %{customdata} (%{x:.1f}%)<extra>%{fullData.name}</extra>")
+    fig.update_xaxes(range=[-3,103],ticksuffix="%",tickvals=[0,25,50,75,100])
+    fig.update_yaxes(showgrid=True,categoryorder="array",categoryarray=common)
+    chart(fig,330)
+
+def last_meetings():
+    import plotly.graph_objects as go
+    rows=pair.tail(12)
+    if not len(rows):
+        st.info("No recorded meetings.")
+        return
+    idx=list(range(1,len(rows)+1))
+    fig=go.Figure(go.Scatter(x=idx,y=[1]*len(rows),mode="markers+text",marker=dict(size=18,color=[BLUE if r.winner==a else GOLD for r in rows.itertuples()],line=dict(color="#102641",width=2)),text=[r.date.strftime("%d %b<br>%Y") if i in (0,len(rows)-1) else "" for i,r in enumerate(rows.itertuples())],textposition="bottom center",textfont=dict(size=10,color=MUTED),
+    customdata=[[r.winner,r.venue,r.date.strftime("%d %b %Y")] for r in rows.itertuples()],hovertemplate="%{customdata[2]}<br>Winner: %{customdata[0]}<br>%{customdata[1]}<extra></extra>"))
+    fig.update_xaxes(range=[0,len(rows)+1],showticklabels=False,showgrid=False,zeroline=False)
+    fig.update_yaxes(range=[.3,1.5],visible=False)
+    chart(fig,150,False)
 
 def donut(rows):
     import plotly.graph_objects as go
@@ -104,9 +165,9 @@ def donut(rows):
     if not count:
         st.info("No meetings recorded in this dataset.")
         return
-    fig=go.Figure(go.Pie(labels=[a,b],values=[wins(rows,a),wins(rows,b)],hole=.66,sort=False,marker=dict(colors=[BLUE,GOLD],line=dict(color="#102641",width=3)),textinfo="label+value",textposition="inside",insidetextfont=dict(color="#08172C",size=14),hovertemplate="%{label}: %{value} wins<extra></extra>"))
+    fig=go.Figure(go.Pie(labels=[a,b],values=[wins(rows,a),wins(rows,b)],hole=.66,sort=False,marker=dict(colors=[BLUE,GOLD],line=dict(color="#102641",width=3)),textinfo="value",textposition="inside",insidetextfont=dict(color="#08172C",size=17),hovertemplate="%{label}: %{value} wins<extra></extra>"))
     fig.add_annotation(x=.5,y=.5,text=f"<b>{count}</b><br>matches",showarrow=False,font=dict(size=18,color=TEXT))
-    chart(fig,290,False)
+    chart(fig,285,True)
 
 def record_bars(rows):
     import plotly.graph_objects as go
@@ -159,31 +220,36 @@ def h2h_years():
 
 if section=="Match prediction":
     pick=a if p>q else b if q>p else "No clear favourite"
-    st.subheader(f"Winner pick: {pick}")
+    st.markdown(f'<div class="forecast-head"><span>PRE-MATCH FORECAST</span><strong>Winner pick: {escape(pick)}</strong></div>',unsafe_allow_html=True)
     st.markdown(f'<div class="score-grid"><div class="score-team a"><div class="team">{escape(a)}</div><div class="p">{p:.2%}</div><div class="sub">Chance of winning</div></div><div class="score-team b"><div class="team">{escape(b)}</div><div class="p">{q:.2%}</div><div class="sub">Chance of winning</div></div></div><div class="probbar"><div class="first" style="width:{p*100}%"></div><div class="second" style="width:{q*100}%"></div></div>',unsafe_allow_html=True)
     st.caption("Pre-match estimate assuming a decisive result, not a guarantee.")
-    st.subheader("Recent form & head-to-head")
-    left,right=st.columns([1,1])
+    st.markdown("### Match-up at a glance")
+    metrics=st.columns(3)
+    metrics[0].metric("Recent form · wins",f"{wins(recent[a],a)} – {wins(recent[b],b)}",help=f"{a}: {len(recent[a])} matches; {b}: {len(recent[b])} matches.")
+    metrics[1].metric("Last 10 meetings · wins",f"{wins(h2h,a)} – {wins(h2h,b)}",help=f"{len(h2h)} recorded meetings.")
+    metrics[2].metric(f"{ground} · matches played",f"{len(venue[a])} – {len(venue[b])}",help="Recorded matches at this venue, not a win prediction.")
+    st.caption(f"All comparisons show {a} first, {b} second.")
+    left,right=st.columns([1.22,1])
     with left:
         with st.container(border=True):
-            st.markdown("**Win rates compared**")
+            st.markdown("**Team win-rate comparison**")
             grouped_form()
-            st.caption("Last 5, last 10 and all recorded decisive matches.")
+            st.caption("Win percentages across three time windows.")
     with right:
         with st.container(border=True):
             st.markdown("**Head-to-head · last 10 meetings**")
             donut(h2h)
-            st.caption("Wins in their most recent recorded meetings.")
+            st.caption("Actual wins in their most recent recorded meetings.")
     with st.container(border=True):
-        st.markdown("**Recent results · last 10 matches**")
-        for col,t in zip(st.columns(2),(a,b)):
-            with col: form_strip(t,recent[t])
-        st.caption("Oldest → latest · W = win · L = loss")
-    st.subheader("Venue record")
-    c1,c2=st.columns(2)
-    for col,t in zip([c1,c2],(a,b)):
-        col.metric(t,f"{wins(venue[t],t)} wins / {len(venue[t])} matches")
-    st.caption(f"Recorded T20Is at {ground}. A small number of matches is not enough to judge venue advantage reliably.")
+        st.markdown("**Recent match results**")
+        result_heatmap()
+        st.caption("Each square is a match. W = win, L = loss. Hover to see opponent, date and venue.")
+    with st.container(border=True):
+        st.markdown("**Latest head-to-head meetings · up to 12**")
+        last_meetings()
+        st.markdown(f'<span style="color:{BLUE}">● {escape(a)}</span> &nbsp;&nbsp; <span style="color:{GOLD}">● {escape(b)}</span>',unsafe_allow_html=True)
+        st.caption("Each dot represents the actual winner of one meeting, oldest to newest.")
+    st.caption(f"Venue data is limited to recorded results at {ground}; it does not measure pitch conditions.")
 
 elif section=="Match stats":
     st.subheader("Team performance")
@@ -209,6 +275,10 @@ elif section=="Match stats":
         st.markdown("**Recent form trend**")
         trend()
         st.caption("Each point shows the win rate across the 10 matches ending on that date; up to 25 recent points per team.")
+    with st.container(border=True):
+        st.markdown("**Performance against common opponents**")
+        opponents_chart()
+        st.caption("Win rate against the same opponents since 2022. Opponents must have at least three matches against each team; up to eight busiest match-ups are shown.")
     if len(pair):
         with st.container(border=True):
             st.markdown("**Head-to-head wins by year**")
