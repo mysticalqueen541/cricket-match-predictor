@@ -1,0 +1,70 @@
+{
+  "team_a": "India",
+  "team_b": "Sri Lanka",
+  "venue": "Pune",
+  "date": "2026-12-27",
+  "probability_a": 0.8165336847305298,
+  "probability_b": 0.18346631526947021,
+  "elo_probability_a": 0.8193009521331104,
+  "features": {
+    "elo_diff": 262.5950381472403,
+    "form5_diff": 0.2857142857142857,
+    "form10_diff": 0.33333333333333337,
+    "h2h_edge": 0.6666666666666667,
+    "venue_form_diff": -0.16666666666666663,
+    "experience_diff": 0.39863914303776404,
+    "venue_experience_diff": 0.4054651081081643,
+    "rest_diff": 0,
+    "h2h_sample": 10,
+    "min_experience": 4.584967478670572,
+    "min_venue_experience": 0.6931471805599453
+  },
+  "team_a_elo": 1780.131465481263,
+  "team_b_elo": 1517.5364273340226,
+  "team_a_matches": 145,
+  "team_b_matches": 97,
+  "venue_a_matches": 2,
+  "venue_b_matches": 1,
+  "explanations": [
+    {
+      "feature": "elo_diff",
+      "value": 262.5950381472403,
+      "probability_change_pp": 12.750458717346191
+    },
+    {
+      "feature": "form5_diff",
+      "value": 0.2857142857142857,
+      "probability_change_pp": 3.0229270458221436
+    },
+    {
+      "feature": "form10_diff",
+      "value": 0.33333333333333337,
+      "probability_change_pp": 0.16887784004211426
+    },
+    {
+      "feature": "h2h_edge",
+      "value": 0.6666666666666667,
+      "probability_change_pp": 8.192908763885498
+    },
+    {
+      "feature": "venue_form_diff",
+      "value": -0.16666666666666663,
+      "probability_change_pp": -4.315418004989624
+    },
+    {
+      "feature": "experience_diff",
+      "value": 0.39863914303776404,
+      "probability_change_pp": 3.1650781631469727
+    },
+    {
+      "feature": "venue_experience_diff",
+      "value": 0.4054651081081643,
+      "probability_change_pp": 1.1248350143432617
+    },
+    {
+      "feature": "rest_diff",
+      "value": 0,
+      "probability_change_pp": 0.0
+    }
+  ]
+}

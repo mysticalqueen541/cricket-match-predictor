@@ -1,0 +1,6 @@
+# Preserve exact data bytes used for the recorded model fingerprint on every OS.
+data/processed/matches.csv -text
+artifacts/*.joblib binary
+*.py text eol=lf
+*.css text eol=lf
+*.toml text eol=lf

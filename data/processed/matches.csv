@@ -1,0 +1,2542 @@
+date,team_a,team_b,winner,venue,source,match_id
+2022-01-22,England,West Indies,West Indies,Bridgetown,Cricsheet,1256720
+2022-01-23,England,West Indies,England,Bridgetown,Cricsheet,1256721
+2022-01-26,England,West Indies,West Indies,Bridgetown,Cricsheet,1256722
+2022-01-29,England,West Indies,England,Bridgetown,Cricsheet,1256723
+2022-01-30,England,West Indies,West Indies,Bridgetown,Cricsheet,1256724
+2022-02-11,Australia,Sri Lanka,Australia,Sydney,Cricsheet,1263471
+2022-02-11,Nepal,Oman,Nepal,Al Amarat,Cricsheet,1299593
+2022-02-12,Ireland,Oman,Ireland,Al Amarat,Cricsheet,1299594
+2022-02-12,Nepal,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1299638
+2022-02-13,Australia,Sri Lanka,Australia,Sydney,Cricsheet,1263472
+2022-02-13,Ireland,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1299592
+2022-02-14,Ireland,Nepal,Ireland,Al Amarat,Cricsheet,1299596
+2022-02-14,Oman,United Arab Emirates,Oman,Al Amarat,Cricsheet,1299595
+2022-02-15,Australia,Sri Lanka,Australia,Canberra,Cricsheet,1263473
+2022-02-16,India,West Indies,India,Kolkata,Cricsheet,1278679
+2022-02-18,Australia,Sri Lanka,Australia,Melbourne,Cricsheet,1263474
+2022-02-18,Bahrain,Germany,Bahrain,Al Amarat,Cricsheet,1299569
+2022-02-18,Canada,Philippines,Canada,Al Amarat,Cricsheet,1299567
+2022-02-18,India,West Indies,India,Kolkata,Cricsheet,1278680
+2022-02-18,Ireland,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1299568
+2022-02-18,Nepal,Oman,Nepal,Al Amarat,Cricsheet,1299566
+2022-02-19,Bahrain,Ireland,Ireland,Al Amarat,Cricsheet,1299573
+2022-02-19,Canada,Oman,Oman,Al Amarat,Cricsheet,1299570
+2022-02-19,Germany,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1299572
+2022-02-19,Nepal,Philippines,Nepal,Al Amarat,Cricsheet,1299571
+2022-02-20,Australia,Sri Lanka,Sri Lanka,Melbourne,Cricsheet,1263475
+2022-02-20,India,West Indies,India,Kolkata,Cricsheet,1278681
+2022-02-21,Bahrain,United Arab Emirates,Bahrain,Al Amarat,Cricsheet,1299575
+2022-02-21,Canada,Nepal,Nepal,Al Amarat,Cricsheet,1299576
+2022-02-21,Germany,Ireland,Ireland,Al Amarat,Cricsheet,1299574
+2022-02-21,Oman,Philippines,Oman,Al Amarat,Cricsheet,1299577
+2022-02-22,Bahrain,Philippines,Bahrain,Al Amarat,Cricsheet,1299579
+2022-02-22,Canada,Germany,Canada,Al Amarat,Cricsheet,1299578
+2022-02-22,Ireland,Oman,Ireland,Al Amarat,Cricsheet,1299581
+2022-02-22,Nepal,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1299580
+2022-02-24,Bahrain,Canada,Canada,Al Amarat,Cricsheet,1299582
+2022-02-24,Germany,Philippines,Germany,Al Amarat,Cricsheet,1299583
+2022-02-24,India,Sri Lanka,India,Lucknow,Cricsheet,1278684
+2022-02-24,Ireland,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1299585
+2022-02-24,Nepal,Oman,Nepal,Al Amarat,Cricsheet,1299584
+2022-02-26,India,Sri Lanka,India,Dharamsala,Cricsheet,1278685
+2022-02-27,India,Sri Lanka,India,Dharamsala,Cricsheet,1278686
+2022-03-03,Afghanistan,Bangladesh,Bangladesh,Dhaka,https://www.cricbuzz.com/cricket-series/3996/afghanistan-tour-of-bangladesh-2022/matches,Cricbuzz-local-3996-2022-03-03
+2022-03-05,Afghanistan,Bangladesh,Afghanistan,Dhaka,https://www.cricbuzz.com/cricket-series/3996/afghanistan-tour-of-bangladesh-2022/matches,Cricbuzz-local-3996-2022-03-05
+2022-03-28,Nepal,Papua New Guinea,Nepal,Kirtipur,Cricsheet,1305498
+2022-03-29,Malaysia,Papua New Guinea,Malaysia,Kirtipur,Cricsheet,1305499
+2022-03-30,Malaysia,Nepal,Nepal,Kirtipur,Cricsheet,1305500
+2022-03-31,Nepal,Papua New Guinea,Nepal,Kirtipur,Cricsheet,1305501
+2022-04-01,Malaysia,Papua New Guinea,Papua New Guinea,Kirtipur,Cricsheet,1305502
+2022-04-02,Malaysia,Nepal,Nepal,Kirtipur,Cricsheet,1305503
+2022-04-04,Nepal,Papua New Guinea,Nepal,Kirtipur,Cricsheet,1305504
+2022-04-05,Australia,Pakistan,Australia,Lahore,Cricsheet,1288316
+2022-04-08,Namibia,Uganda,Namibia,Windhoek,Cricsheet,1309701
+2022-04-09,Namibia,Uganda,Uganda,Windhoek,Cricsheet,1309702
+2022-04-10,Namibia,Uganda,Namibia,Windhoek,Cricsheet,1309703
+2022-04-29,Guernsey,Norway,Norway,Almeria,Cricsheet,1310161
+2022-04-30,Guernsey,Norway,Guernsey,Almeria,Cricsheet,1310163
+2022-04-30,Guernsey,Spain,Spain,Almeria,Cricsheet,1310164
+2022-04-30,Norway,Spain,Spain,Almeria,Cricsheet,1310162
+2022-05-01,Guernsey,Spain,Guernsey,Almeria,Cricsheet,1310165
+2022-05-01,Norway,Spain,Spain,Almeria,Cricsheet,1310166
+2022-05-07,Denmark,Finland,Finland,Brondby,Cricsheet,1310167
+2022-05-07,Denmark,Finland,Denmark,Brondby,Cricsheet,1310168
+2022-05-08,Denmark,Finland,Denmark,Brondby,Cricsheet,1310169
+2022-05-10,Gibraltar,Hungary,Hungary,Marsa,Cricsheet,1310172
+2022-05-10,Gibraltar,Malta,Malta,Marsa,Cricsheet,1310170
+2022-05-10,Hungary,Malta,Malta,Marsa,Cricsheet,1310171
+2022-05-11,Bulgaria,Hungary,Hungary,Marsa,Cricsheet,1310175
+2022-05-11,Czech Republic,Gibraltar,Czech Republic,Marsa,Cricsheet,1310174
+2022-05-11,Malta,Romania,Malta,Marsa,Cricsheet,1310173
+2022-05-12,Bulgaria,Czech Republic,Czech Republic,Marsa,Cricsheet,1310177
+2022-05-12,Czech Republic,Malta,Malta,Marsa,Cricsheet,1310176
+2022-05-12,Hungary,Romania,Hungary,Marsa,Cricsheet,1310178
+2022-05-13,Bulgaria,Gibraltar,Gibraltar,Marsa,Cricsheet,1310179
+2022-05-13,Bulgaria,Romania,Romania,Marsa,Cricsheet,1310181
+2022-05-13,Czech Republic,Romania,Romania,Marsa,Cricsheet,1310180
+2022-05-14,Bulgaria,Malta,Malta,Marsa,Cricsheet,1310184
+2022-05-14,Czech Republic,Hungary,Czech Republic,Marsa,Cricsheet,1310182
+2022-05-14,Gibraltar,Romania,Romania,Marsa,Cricsheet,1310183
+2022-05-15,Bulgaria,Gibraltar,Bulgaria,Marsa,Cricsheet,1310185
+2022-05-15,Czech Republic,Hungary,Czech Republic,Marsa,Cricsheet,1310186
+2022-05-15,Malta,Romania,Romania,Marsa,Cricsheet,1310187
+2022-05-17,Namibia,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1310938
+2022-05-19,Namibia,Zimbabwe,Namibia,Bulawayo,Cricsheet,1310939
+2022-05-20,Guernsey,Jersey,Jersey,St Peter Port,Cricsheet,1310188
+2022-05-21,Namibia,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1310940
+2022-05-22,Namibia,Zimbabwe,Namibia,Bulawayo,Cricsheet,1310941
+2022-05-24,Namibia,Zimbabwe,Namibia,Bulawayo,Cricsheet,1310942
+2022-06-07,Australia,Sri Lanka,Australia,Colombo,Cricsheet,1307293
+2022-06-08,Australia,Sri Lanka,Australia,Colombo,Cricsheet,1307294
+2022-06-09,Austria,Germany,Germany,Krefeld,Cricsheet,1318357
+2022-06-09,Germany,Sweden,Germany,Krefeld,Cricsheet,1318358
+2022-06-09,India,South Africa,South Africa,Delhi,Cricsheet,1278687
+2022-06-10,Austria,Germany,Austria,Krefeld,Cricsheet,1318359
+2022-06-10,Austria,Sweden,Austria,Krefeld,Cricsheet,1318360
+2022-06-11,Afghanistan,Zimbabwe,Afghanistan,Harare,https://www.cricbuzz.com/cricket-series/4156/afghanistan-tour-of-zimbabwe-2022,Cricbuzz-local-4156-2022-06-11
+2022-06-11,Australia,Sri Lanka,Sri Lanka,Kandy,Cricsheet,1307295
+2022-06-11,Austria,Sweden,Austria,Krefeld,Cricsheet,1318361
+2022-06-11,Germany,Sweden,Germany,Krefeld,Cricsheet,1318362
+2022-06-12,Afghanistan,Zimbabwe,Afghanistan,Harare,https://www.cricbuzz.com/cricket-series/4156/afghanistan-tour-of-zimbabwe-2022,Cricbuzz-local-4156-2022-06-12
+2022-06-12,India,South Africa,South Africa,Cuttack,Cricsheet,1278688
+2022-06-14,Afghanistan,Zimbabwe,Afghanistan,Harare,https://www.cricbuzz.com/cricket-series/4156/afghanistan-tour-of-zimbabwe-2022,Cricbuzz-local-4156-2022-06-14
+2022-06-14,India,South Africa,India,Visakhapatnam,Cricsheet,1278689
+2022-06-17,India,South Africa,India,Rajkot,Cricsheet,1278690
+2022-06-24,Bulgaria,Serbia,Bulgaria,Sofia,Cricsheet,1317136
+2022-06-25,Bulgaria,Serbia,Bulgaria,Sofia,Cricsheet,1317137
+2022-06-25,Bulgaria,Serbia,Bulgaria,Sofia,Cricsheet,1317138
+2022-06-26,Bulgaria,Serbia,Bulgaria,Sofia,Cricsheet,1317139
+2022-06-26,India,Ireland,India,Dublin,Cricsheet,1303307
+2022-06-28,Belgium,Gibraltar,Belgium,Ghent,Cricsheet,1320969
+2022-06-28,India,Ireland,India,Dublin,Cricsheet,1303308
+2022-06-28,Malaysia,Singapore,Singapore,Singapore,Cricsheet,1321311
+2022-06-29,Belgium,Hungary,Belgium,Waterloo,Cricsheet,1320976
+2022-06-29,Denmark,Gibraltar,Denmark,Waterloo,Cricsheet,1320974
+2022-06-29,Israel,Spain,Spain,Ghent,Cricsheet,1320975
+2022-06-29,Malaysia,Singapore,Malaysia,Singapore,Cricsheet,1321312
+2022-06-29,Malta,Portugal,Portugal,Ghent,Cricsheet,1320973
+2022-06-30,Malaysia,Singapore,Malaysia,Singapore,Cricsheet,1321313
+2022-07-01,Belgium,Denmark,Belgium,Waterloo,Cricsheet,1320980
+2022-07-01,Gibraltar,Hungary,Gibraltar,Waterloo,Cricsheet,1320978
+2022-07-01,Israel,Malta,Malta,Ghent,Cricsheet,1320979
+2022-07-01,Portugal,Spain,Spain,Ghent,Cricsheet,1320977
+2022-07-02,Belgium,Portugal,Portugal,Waterloo,Cricsheet,1320982
+2022-07-02,Bhutan,Malaysia,Malaysia,Bangi,Cricsheet,1321998
+2022-07-02,Denmark,Spain,Denmark,Waterloo,Cricsheet,1320984
+2022-07-02,Papua New Guinea,Singapore,Singapore,Singapore,Cricsheet,1322011
+2022-07-03,Bangladesh,West Indies,West Indies,Roseau,Cricsheet,1317150
+2022-07-03,Gibraltar,Malta,Malta,Waterloo,Cricsheet,1320987
+2022-07-03,Hungary,Israel,Israel,Waterloo,Cricsheet,1320985
+2022-07-03,Papua New Guinea,Singapore,Papua New Guinea,Singapore,Cricsheet,1322012
+2022-07-04,Belgium,Spain,Belgium,Waterloo,Cricsheet,1320986
+2022-07-04,Bhutan,Maldives,Bhutan,Bangi,Cricsheet,1322002
+2022-07-04,Denmark,Portugal,Denmark,Waterloo,Cricsheet,1320988
+2022-07-04,Malaysia,Thailand,Malaysia,Bangi,Cricsheet,1322001
+2022-07-06,Bhutan,Thailand,Bhutan,Bangi,Cricsheet,1322003
+2022-07-06,Malaysia,Maldives,Malaysia,Bangi,Cricsheet,1322004
+2022-07-07,Bangladesh,West Indies,West Indies,Providence,Cricsheet,1317151
+2022-07-07,Bhutan,Maldives,Bhutan,Bangi,Cricsheet,1322005
+2022-07-07,England,India,India,Southampton,Cricsheet,1276904
+2022-07-07,Malaysia,Thailand,Malaysia,Bangi,Cricsheet,1322006
+2022-07-08,Austria,Luxembourg,Austria,Prague,Cricsheet,1321305
+2022-07-08,Bulgaria,Serbia,Serbia,Belgrade,Cricsheet,1323550
+2022-07-08,Czech Republic,Luxembourg,Czech Republic,Prague,Cricsheet,1321306
+2022-07-08,Maldives,Thailand,Maldives,Bangi,Cricsheet,1322007
+2022-07-09,Austria,Czech Republic,Austria,Prague,Cricsheet,1321307
+2022-07-09,Austria,Luxembourg,Austria,Prague,Cricsheet,1321308
+2022-07-09,Bhutan,Thailand,Bhutan,Bangi,Cricsheet,1322009
+2022-07-09,Bulgaria,Serbia,Serbia,Belgrade,Cricsheet,1323551
+2022-07-09,Bulgaria,Serbia,Bulgaria,Belgrade,Cricsheet,1323552
+2022-07-09,England,India,India,Birmingham,Cricsheet,1276905
+2022-07-10,Austria,Czech Republic,Czech Republic,Prague,Cricsheet,1321310
+2022-07-10,Czech Republic,Luxembourg,Czech Republic,Prague,Cricsheet,1321309
+2022-07-10,England,India,England,Nottingham,Cricsheet,1276906
+2022-07-11,Bhutan,Malaysia,Malaysia,Bangi,Cricsheet,1322010
+2022-07-11,Hong Kong,Uganda,Uganda,Bulawayo,Cricsheet,1321468
+2022-07-11,Jersey,United States of America,United States of America,Bulawayo,Cricsheet,1321466
+2022-07-11,Netherlands,Papua New Guinea,Netherlands,Bulawayo,Cricsheet,1321467
+2022-07-11,Singapore,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1321465
+2022-07-12,Cyprus,Isle of Man,Isle of Man,Kerava,Cricsheet,1321258
+2022-07-12,Finland,Sweden,Finland,Vantaa,Cricsheet,1321259
+2022-07-12,Hong Kong,Netherlands,Netherlands,Bulawayo,Cricsheet,1321471
+2022-07-12,Jersey,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1321469
+2022-07-12,Papua New Guinea,Uganda,Papua New Guinea,Bulawayo,Cricsheet,1321472
+2022-07-12,Romania,Turkey,Romania,Kerava,Cricsheet,1321260
+2022-07-12,Singapore,United States of America,United States of America,Bulawayo,Cricsheet,1321470
+2022-07-13,Croatia,Sweden,Sweden,Kerava,Cricsheet,1321262
+2022-07-13,Cyprus,Romania,Cyprus,Vantaa,Cricsheet,1321261
+2022-07-13,Finland,Italy,Italy,Kerava,Cricsheet,1321264
+2022-07-13,Isle of Man,Serbia,Isle of Man,Vantaa,Cricsheet,1321263
+2022-07-14,Hong Kong,Papua New Guinea,Hong Kong,Bulawayo,Cricsheet,1321474
+2022-07-14,Netherlands,Uganda,Netherlands,Bulawayo,Cricsheet,1321473
+2022-07-14,United States of America,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1321475
+2022-07-15,Croatia,Greece,Croatia,Vantaa,Cricsheet,1321267
+2022-07-15,Hong Kong,Singapore,Hong Kong,Bulawayo,Cricsheet,1321478
+2022-07-15,Isle of Man,Romania,Isle of Man,Kerava,Cricsheet,1321268
+2022-07-15,Italy,Sweden,Italy,Vantaa,Cricsheet,1321265
+2022-07-15,Jersey,Uganda,Uganda,Bulawayo,Cricsheet,1321477
+2022-07-15,Netherlands,United States of America,Netherlands,Bulawayo,Cricsheet,1321480
+2022-07-15,Papua New Guinea,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1321479
+2022-07-15,Serbia,Turkey,Serbia,Kerava,Cricsheet,1321266
+2022-07-16,Croatia,Italy,Italy,Kerava,Cricsheet,1321272
+2022-07-16,Cyprus,Turkey,Cyprus,Vantaa,Cricsheet,1321271
+2022-07-16,Finland,Greece,Finland,Kerava,Cricsheet,1321270
+2022-07-16,Romania,Serbia,Romania,Vantaa,Cricsheet,1321269
+2022-07-17,Hong Kong,Uganda,Uganda,Bulawayo,Cricsheet,1321481
+2022-07-17,Jersey,Singapore,Jersey,Bulawayo,Cricsheet,1321482
+2022-07-17,Netherlands,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1321484
+2022-07-17,Papua New Guinea,United States of America,Papua New Guinea,Bulawayo,Cricsheet,1321483
+2022-07-18,Croatia,Finland,Finland,Vantaa,Cricsheet,1321275
+2022-07-18,Cyprus,Serbia,Serbia,Kerava,Cricsheet,1321274
+2022-07-18,Greece,Sweden,Sweden,Vantaa,Cricsheet,1321273
+2022-07-18,Ireland,New Zealand,New Zealand,Belfast,Cricsheet,1303312
+2022-07-18,Isle of Man,Turkey,Isle of Man,Kerava,Cricsheet,1321276
+2022-07-19,Croatia,Serbia,Croatia,Vantaa,Cricsheet,1321277
+2022-07-19,Cyprus,Finland,Finland,Kerava,Cricsheet,1321278
+2022-07-19,Isle of Man,Italy,Italy,Kerava,Cricsheet,1321280
+2022-07-19,Romania,Sweden,Sweden,Vantaa,Cricsheet,1321279
+2022-07-20,Ireland,New Zealand,New Zealand,Belfast,Cricsheet,1303313
+2022-07-22,Ireland,New Zealand,New Zealand,Belfast,Cricsheet,1303314
+2022-07-24,Austria,Luxembourg,Austria,Vantaa,Cricsheet,1321281
+2022-07-24,Bulgaria,Guernsey,Guernsey,Vantaa,Cricsheet,1321283
+2022-07-24,Czech Republic,France,France,Kerava,Cricsheet,1321284
+2022-07-24,Estonia,Norway,Norway,Kerava,Cricsheet,1321282
+2022-07-25,Austria,Slovenia,Austria,Kerava,Cricsheet,1321286
+2022-07-25,France,Switzerland,Switzerland,Vantaa,Cricsheet,1321287
+2022-07-25,Guernsey,Luxembourg,Guernsey,Kerava,Cricsheet,1321288
+2022-07-27,Austria,Guernsey,Austria,Vantaa,Cricsheet,1321289
+2022-07-27,Bulgaria,Slovenia,Bulgaria,Vantaa,Cricsheet,1321291
+2022-07-27,England,South Africa,England,Bristol,Cricsheet,1276913
+2022-07-27,Estonia,Switzerland,Switzerland,Kerava,Cricsheet,1321290
+2022-07-27,France,Norway,France,Kerava,Cricsheet,1321292
+2022-07-27,New Zealand,Scotland,New Zealand,Edinburgh,Cricsheet,1307477
+2022-07-28,Bulgaria,Luxembourg,Luxembourg,Kerava,Cricsheet,1321294
+2022-07-28,Czech Republic,Estonia,Czech Republic,Vantaa,Cricsheet,1321295
+2022-07-28,England,South Africa,South Africa,Cardiff,Cricsheet,1276914
+2022-07-28,Guernsey,Slovenia,Guernsey,Kerava,Cricsheet,1321296
+2022-07-28,Norway,Switzerland,Norway,Vantaa,Cricsheet,1321293
+2022-07-29,India,West Indies,India,Tarouba,Cricsheet,1317903
+2022-07-29,New Zealand,Scotland,New Zealand,Edinburgh,Cricsheet,1307478
+2022-07-30,Bangladesh,Zimbabwe,Zimbabwe,Harare,Cricsheet,1323295
+2022-07-30,Czech Republic,Switzerland,Czech Republic,Kerava,Cricsheet,1321298
+2022-07-30,Luxembourg,Slovenia,Luxembourg,Vantaa,Cricsheet,1321299
+2022-07-31,Austria,Norway,Austria,Kerava,Cricsheet,1321304
+2022-07-31,Bangladesh,Zimbabwe,Bangladesh,Harare,Cricsheet,1323296
+2022-07-31,Bulgaria,Czech Republic,Czech Republic,Vantaa,Cricsheet,1321301
+2022-07-31,England,South Africa,South Africa,Southampton,Cricsheet,1276915
+2022-07-31,France,Guernsey,Guernsey,Kerava,Cricsheet,1321302
+2022-07-31,Luxembourg,Switzerland,Luxembourg,Vantaa,Cricsheet,1321303
+2022-08-01,India,West Indies,West Indies,Basseterre,Cricsheet,1317904
+2022-08-02,Bangladesh,Zimbabwe,Zimbabwe,Harare,Cricsheet,1323297
+2022-08-02,India,West Indies,India,Basseterre,Cricsheet,1317905
+2022-08-03,Ireland,South Africa,South Africa,Bristol,Cricsheet,1303315
+2022-08-04,Netherlands,New Zealand,New Zealand,The Hague,Cricsheet,1310901
+2022-08-05,Ireland,South Africa,South Africa,Bristol,Cricsheet,1303316
+2022-08-05,Netherlands,New Zealand,New Zealand,The Hague,Cricsheet,1310902
+2022-08-06,India,West Indies,India,Lauderhill,Cricsheet,1317906
+2022-08-07,India,West Indies,India,Lauderhill,Cricsheet,1317907
+2022-08-09,Afghanistan,Ireland,Ireland,Belfast,https://www.cricbuzz.com/cricket-series/4079/afghanistan-tour-of-ireland-2022,Cricbuzz-local-4079-2022-08-09
+2022-08-10,New Zealand,West Indies,New Zealand,Kingston,Cricsheet,1317908
+2022-08-11,Afghanistan,Ireland,Ireland,Belfast,https://www.cricbuzz.com/cricket-series/4079/afghanistan-tour-of-ireland-2022,Cricbuzz-local-4079-2022-08-11
+2022-08-12,Afghanistan,Ireland,Afghanistan,Belfast,https://www.cricbuzz.com/cricket-series/4079/afghanistan-tour-of-ireland-2022,Cricbuzz-local-4079-2022-08-12
+2022-08-12,New Zealand,West Indies,New Zealand,Kingston,Cricsheet,1317909
+2022-08-13,Bahrain,Kuwait,Kuwait,Al Amarat,Cricsheet,1328470
+2022-08-14,Bahrain,Kuwait,Kuwait,Al Amarat,Cricsheet,1328471
+2022-08-14,New Zealand,West Indies,West Indies,Kingston,Cricsheet,1317910
+2022-08-15,Afghanistan,Ireland,Afghanistan,Belfast,https://www.cricbuzz.com/cricket-series/4079/afghanistan-tour-of-ireland-2022,Cricbuzz-local-4079-2022-08-15
+2022-08-17,Afghanistan,Ireland,Ireland,Belfast,https://www.cricbuzz.com/cricket-series/4079/afghanistan-tour-of-ireland-2022,Cricbuzz-local-4079-2022-08-17
+2022-08-17,Bahrain,Kuwait,Kuwait,Al Amarat,Cricsheet,1328473
+2022-08-20,Hong Kong,Singapore,Hong Kong,Al Amarat,Cricsheet,1328849
+2022-08-21,Kuwait,United Arab Emirates,Kuwait,Al Amarat,Cricsheet,1328850
+2022-08-22,Singapore,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1328851
+2022-08-23,Hong Kong,Kuwait,Hong Kong,Al Amarat,Cricsheet,1328852
+2022-08-24,Hong Kong,United Arab Emirates,Hong Kong,Al Amarat,Cricsheet,1328854
+2022-08-24,Kuwait,Singapore,Kuwait,Al Amarat,Cricsheet,1328853
+2022-08-25,Kenya,Nepal,Nepal,Nairobi,Cricsheet,1328474
+2022-08-27,Afghanistan,Sri Lanka,Afghanistan,Dubai,https://www.cricbuzz.com/live-cricket-scorecard/51203/sl-vs-afg-1st-match-group-b-asia-cup-2022,Cricbuzz-51203
+2022-08-28,India,Pakistan,India,Dubai,Cricsheet,1327270
+2022-08-28,Kenya,Nepal,Nepal,Nairobi,Cricsheet,1328476
+2022-08-29,Kenya,Nepal,Kenya,Nairobi,Cricsheet,1328477
+2022-08-30,Afghanistan,Bangladesh,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/4499/asia-cup-2022-,Cricbuzz-local-4499-2022-08-30
+2022-08-30,Kenya,Nepal,Nepal,Nairobi,Cricsheet,1328478
+2022-08-31,Hong Kong,India,India,Dubai,Cricsheet,1327272
+2022-09-01,Bangladesh,Sri Lanka,Sri Lanka,Dubai,Cricsheet,1327273
+2022-09-02,Hong Kong,Pakistan,Pakistan,Sharjah,Cricsheet,1327274
+2022-09-03,Afghanistan,Sri Lanka,Sri Lanka,Sharjah,https://www.cricbuzz.com/cricket-series/4499/asia-cup-2022-,Cricbuzz-local-4499-2022-09-03
+2022-09-04,India,Pakistan,Pakistan,Dubai,Cricsheet,1327276
+2022-09-06,India,Sri Lanka,Sri Lanka,Dubai,Cricsheet,1327277
+2022-09-07,Afghanistan,Pakistan,Pakistan,Sharjah,https://www.cricbuzz.com/cricket-series/4499/asia-cup-2022-,Cricbuzz-local-4499-2022-09-07
+2022-09-08,Afghanistan,India,India,Dubai,https://www.cricbuzz.com/cricket-series/4499/asia-cup-2022-,Cricbuzz-local-4499-2022-09-08
+2022-09-09,Pakistan,Sri Lanka,Sri Lanka,Dubai,Cricsheet,1327280
+2022-09-10,Cook Islands,Fiji,Fiji,Port Vila,Cricsheet,1333920
+2022-09-10,Samoa,Vanuatu,Vanuatu,Port Vila,Cricsheet,1333921
+2022-09-11,Cook Islands,Vanuatu,Cook Islands,Port Vila,Cricsheet,1333922
+2022-09-11,Fiji,Samoa,Fiji,Port Vila,Cricsheet,1333923
+2022-09-11,Pakistan,Sri Lanka,Sri Lanka,Dubai,Cricsheet,1327281
+2022-09-13,Cook Islands,Samoa,Cook Islands,Port Vila,Cricsheet,1333924
+2022-09-13,Fiji,Vanuatu,Vanuatu,Port Vila,Cricsheet,1333925
+2022-09-14,Cook Islands,Fiji,Cook Islands,Port Vila,Cricsheet,1333927
+2022-09-14,Samoa,Vanuatu,Vanuatu,Port Vila,Cricsheet,1333926
+2022-09-15,Botswana,Uganda,Uganda,Benoni,Cricsheet,1332496
+2022-09-15,Cook Islands,Vanuatu,Vanuatu,Port Vila,Cricsheet,1333929
+2022-09-15,Fiji,Samoa,Fiji,Port Vila,Cricsheet,1333928
+2022-09-16,Ghana,Mozambique,Ghana,Benoni,Cricsheet,1332498
+2022-09-17,Kenya,Tanzania,Tanzania,Benoni,Cricsheet,1332497
+2022-09-18,Botswana,Ghana,Botswana,Benoni,Cricsheet,1332507
+2022-09-18,Mozambique,Uganda,Uganda,Benoni,Cricsheet,1332503
+2022-09-19,Botswana,Mozambique,Botswana,Benoni,Cricsheet,1332504
+2022-09-19,Cameroon,Kenya,Kenya,Benoni,Cricsheet,1332506
+2022-09-20,Australia,India,Australia,Chandigarh,Cricsheet,1327503
+2022-09-20,England,Pakistan,England,Karachi,Cricsheet,1327228
+2022-09-20,Ghana,Uganda,Uganda,Benoni,Cricsheet,1332501
+2022-09-20,Malawi,Tanzania,Tanzania,Benoni,Cricsheet,1332505
+2022-09-21,Botswana,Tanzania,Tanzania,Benoni,Cricsheet,1332509
+2022-09-21,Kenya,Uganda,Uganda,Benoni,Cricsheet,1332508
+2022-09-22,England,Pakistan,Pakistan,Karachi,Cricsheet,1327229
+2022-09-22,Tanzania,Uganda,Uganda,Benoni,Cricsheet,1332510
+2022-09-23,Australia,India,India,Nagpur,Cricsheet,1327504
+2022-09-23,England,Pakistan,England,Karachi,Cricsheet,1327230
+2022-09-25,Australia,India,India,Hyderabad,Cricsheet,1327505
+2022-09-25,Bangladesh,United Arab Emirates,Bangladesh,Dubai,Cricsheet,1336031
+2022-09-25,England,Pakistan,Pakistan,Karachi,Cricsheet,1327231
+2022-09-27,Bangladesh,United Arab Emirates,Bangladesh,Dubai,Cricsheet,1336032
+2022-09-28,England,Pakistan,Pakistan,Lahore,Cricsheet,1327232
+2022-09-28,India,South Africa,India,Thiruvananthapuram,Cricsheet,1327506
+2022-09-30,England,Pakistan,England,Lahore,Cricsheet,1327233
+2022-10-02,England,Pakistan,England,Lahore,Cricsheet,1327234
+2022-10-02,India,South Africa,India,Guwahati,Cricsheet,1327507
+2022-10-04,India,South Africa,South Africa,Indore,Cricsheet,1327508
+2022-10-05,Australia,West Indies,Australia,Carrara,Cricsheet,1317482
+2022-10-07,Australia,West Indies,Australia,Brisbane,Cricsheet,1317483
+2022-10-07,Bangladesh,Pakistan,Pakistan,Christchurch,Cricsheet,1322334
+2022-10-08,New Zealand,Pakistan,Pakistan,Christchurch,Cricsheet,1322335
+2022-10-09,Australia,England,England,Perth,Cricsheet,1317486
+2022-10-09,Bangladesh,New Zealand,New Zealand,Christchurch,Cricsheet,1322336
+2022-10-10,Indonesia,Japan,Japan,Sano,Cricsheet,1333931
+2022-10-11,Indonesia,Japan,Indonesia,Sano,Cricsheet,1333932
+2022-10-11,New Zealand,Pakistan,New Zealand,Christchurch,Cricsheet,1322337
+2022-10-12,Australia,England,England,Canberra,Cricsheet,1317487
+2022-10-12,Bangladesh,New Zealand,New Zealand,Christchurch,Cricsheet,1322338
+2022-10-13,Bangladesh,Pakistan,Pakistan,Christchurch,Cricsheet,1322339
+2022-10-14,New Zealand,Pakistan,Pakistan,Christchurch,Cricsheet,1322340
+2022-10-15,Indonesia,South Korea,Indonesia,Sano,Cricsheet,1336951
+2022-10-15,Japan,South Korea,Japan,Sano,Cricsheet,1336952
+2022-10-16,Indonesia,Japan,Japan,Sano,Cricsheet,1336953
+2022-10-16,Namibia,Sri Lanka,Namibia,Geelong,Cricsheet,1298135
+2022-10-16,Netherlands,United Arab Emirates,Netherlands,Geelong,Cricsheet,1298136
+2022-10-17,Ireland,Zimbabwe,Zimbabwe,Hobart,Cricsheet,1298138
+2022-10-17,Scotland,West Indies,Scotland,Hobart,Cricsheet,1298137
+2022-10-18,Indonesia,Japan,Indonesia,Sano,Cricsheet,1336955
+2022-10-18,Indonesia,South Korea,Indonesia,Sano,Cricsheet,1336956
+2022-10-18,Namibia,Netherlands,Netherlands,Geelong,Cricsheet,1298139
+2022-10-18,Sri Lanka,United Arab Emirates,Sri Lanka,Geelong,Cricsheet,1298140
+2022-10-19,Ireland,Scotland,Ireland,Hobart,Cricsheet,1298141
+2022-10-19,West Indies,Zimbabwe,West Indies,Hobart,Cricsheet,1298142
+2022-10-20,Namibia,United Arab Emirates,United Arab Emirates,Geelong,Cricsheet,1298144
+2022-10-20,Netherlands,Sri Lanka,Sri Lanka,Geelong,Cricsheet,1298143
+2022-10-21,Ireland,West Indies,Ireland,Hobart,Cricsheet,1298145
+2022-10-21,Scotland,Zimbabwe,Zimbabwe,Hobart,Cricsheet,1298146
+2022-10-22,Afghanistan,England,England,Perth,https://www.cricbuzz.com/live-cricket-scorecard/43051/eng-vs-afg-14th-match-super-12-group-1-icc-mens-t20-world-cup-2022,Cricbuzz-43051
+2022-10-22,Australia,New Zealand,New Zealand,Sydney,Cricsheet,1298147
+2022-10-23,India,Pakistan,India,Melbourne,Cricsheet,1298150
+2022-10-23,Ireland,Sri Lanka,Sri Lanka,Hobart,Cricsheet,1298149
+2022-10-24,Bangladesh,Netherlands,Bangladesh,Hobart,Cricsheet,1298151
+2022-10-25,Australia,Sri Lanka,Australia,Perth,Cricsheet,1298153
+2022-10-26,England,Ireland,Ireland,Melbourne,Cricsheet,1298154
+2022-10-27,Bangladesh,South Africa,South Africa,Sydney,Cricsheet,1298156
+2022-10-27,India,Netherlands,India,Sydney,Cricsheet,1298157
+2022-10-27,Pakistan,Zimbabwe,Zimbabwe,Perth,Cricsheet,1298158
+2022-10-29,New Zealand,Sri Lanka,New Zealand,Sydney,Cricsheet,1298161
+2022-10-30,Bangladesh,Zimbabwe,Bangladesh,Brisbane,Cricsheet,1298162
+2022-10-30,India,South Africa,South Africa,Perth,Cricsheet,1298164
+2022-10-30,Netherlands,Pakistan,Pakistan,Perth,Cricsheet,1298163
+2022-10-31,Australia,Ireland,Australia,Brisbane,Cricsheet,1298165
+2022-11-01,Afghanistan,Sri Lanka,Sri Lanka,Brisbane,https://www.cricbuzz.com/live-cricket-scorecard/43141/afg-vs-sl-32nd-match-super-12-group-1-icc-mens-t20-world-cup-2022,Cricbuzz-43141
+2022-11-01,England,New Zealand,England,Brisbane,Cricsheet,1298167
+2022-11-02,Bangladesh,India,India,Adelaide,Cricsheet,1298169
+2022-11-02,Netherlands,Zimbabwe,Netherlands,Adelaide,Cricsheet,1298168
+2022-11-03,Pakistan,South Africa,Pakistan,Sydney,Cricsheet,1298170
+2022-11-04,Afghanistan,Australia,Australia,Adelaide,https://www.cricbuzz.com/live-cricket-scorecard/43171/aus-vs-afg-38th-match-super-12-group-1-icc-mens-t20-world-cup-2022,Cricbuzz-43171
+2022-11-04,Germany,Italy,Germany,Almeria,Cricsheet,1339205
+2022-11-04,Germany,Italy,Germany,Almeria,Cricsheet,1339206
+2022-11-04,Ireland,New Zealand,New Zealand,Adelaide,Cricsheet,1298171
+2022-11-05,England,Sri Lanka,England,Sydney,Cricsheet,1298173
+2022-11-05,Germany,Spain,Germany,Almeria,Cricsheet,1339208
+2022-11-05,Italy,Spain,Spain,Almeria,Cricsheet,1339207
+2022-11-06,Bangladesh,Pakistan,Pakistan,Adelaide,Cricsheet,1298175
+2022-11-06,Germany,Spain,Spain,Almeria,Cricsheet,1339209
+2022-11-06,India,Zimbabwe,India,Melbourne,Cricsheet,1298176
+2022-11-06,Italy,Spain,Italy,Almeria,Cricsheet,1339210
+2022-11-06,Netherlands,South Africa,Netherlands,Adelaide,Cricsheet,1298174
+2022-11-09,New Zealand,Pakistan,Pakistan,Sydney,Cricsheet,1298177
+2022-11-10,England,India,England,Adelaide,Cricsheet,1298178
+2022-11-13,England,Pakistan,England,Melbourne,Cricsheet,1298179
+2022-11-14,Bahrain,Canada,Canada,Al Amarat,Cricsheet,1344783
+2022-11-14,Oman,Saudi Arabia,Oman,Al Amarat,Cricsheet,1344782
+2022-11-15,Bahrain,Oman,Bahrain,Al Amarat,Cricsheet,1344785
+2022-11-15,Canada,Saudi Arabia,Canada,Al Amarat,Cricsheet,1344784
+2022-11-16,Bahrain,Saudi Arabia,Bahrain,Al Amarat,Cricsheet,1344786
+2022-11-16,Canada,Oman,Canada,Al Amarat,Cricsheet,1344787
+2022-11-17,Bahrain,Canada,Bahrain,Al Amarat,Cricsheet,1344789
+2022-11-17,Botswana,Rwanda,Rwanda,Kigali City,Cricsheet,1343740
+2022-11-17,Lesotho,Mali,Lesotho,Kigali City,Cricsheet,1343741
+2022-11-17,Oman,Saudi Arabia,Oman,Al Amarat,Cricsheet,1344788
+2022-11-18,Botswana,Lesotho,Botswana,Kigali City,Cricsheet,1343745
+2022-11-18,Rwanda,St Helena,Rwanda,Kigali City,Cricsheet,1343744
+2022-11-19,Bahrain,Oman,Oman,Al Amarat,Cricsheet,1344791
+2022-11-19,Canada,Saudi Arabia,Canada,Al Amarat,Cricsheet,1344790
+2022-11-20,Bahrain,Saudi Arabia,Saudi Arabia,Al Amarat,Cricsheet,1344793
+2022-11-20,Canada,Oman,Canada,Al Amarat,Cricsheet,1344792
+2022-11-20,India,New Zealand,India,Mount Maunganui,Cricsheet,1322276
+2022-11-20,Kenya,Mali,Kenya,Kigali City,Cricsheet,1343749
+2022-11-20,Kenya,Rwanda,Kenya,Kigali City,Cricsheet,1343750
+2022-11-21,Bahrain,Saudi Arabia,Saudi Arabia,Al Amarat,Cricsheet,1344794
+2022-11-21,Canada,Oman,Canada,Al Amarat,Cricsheet,1344795
+2022-11-21,Kenya,Lesotho,Kenya,Kigali City,Cricsheet,1343753
+2022-11-22,Botswana,Mali,Botswana,Kigali City,Cricsheet,1343756
+2022-11-22,Lesotho,St Helena,St Helena,Kigali City,Cricsheet,1343757
+2022-11-24,Botswana,Kenya,Kenya,Kigali City,Cricsheet,1343762
+2022-11-24,Malawi,St Helena,Malawi,Kigali City,Cricsheet,1343760
+2022-11-24,Mali,Rwanda,Rwanda,Kigali City,Cricsheet,1343763
+2022-11-24,Rwanda,Seychelles,Rwanda,Kigali City,Cricsheet,1343761
+2022-11-25,Kenya,Seychelles,Kenya,Kigali City,Cricsheet,1343764
+2022-12-01,Eswatini,Gambia,Eswatini,Kigali City,Cricsheet,1343771
+2022-12-01,Mozambique,Nigeria,Nigeria,Kigali City,Cricsheet,1343770
+2022-12-01,Sierra Leone,Tanzania,Tanzania,Kigali City,Cricsheet,1343768
+2022-12-02,Cameroon,Sierra Leone,Sierra Leone,Kigali City,Cricsheet,1343774
+2022-12-02,Eswatini,Mozambique,Mozambique,Kigali City,Cricsheet,1343775
+2022-12-02,Ghana,Mozambique,Mozambique,Kigali City,Cricsheet,1343773
+2022-12-02,Nigeria,Sierra Leone,Nigeria,Kigali City,Cricsheet,1343772
+2022-12-04,Cameroon,Mozambique,Mozambique,Kigali City,Cricsheet,1343776
+2022-12-04,Eswatini,Nigeria,Nigeria,Kigali City,Cricsheet,1343777
+2022-12-04,Ghana,Tanzania,Tanzania,Kigali City,Cricsheet,1343778
+2022-12-05,Cameroon,Nigeria,Nigeria,Kigali City,Cricsheet,1343782
+2022-12-05,Eswatini,Sierra Leone,Sierra Leone,Kigali City,Cricsheet,1343781
+2022-12-05,Ghana,Sierra Leone,Sierra Leone,Kigali City,Cricsheet,1343783
+2022-12-05,Mozambique,Tanzania,Tanzania,Kigali City,Cricsheet,1343780
+2022-12-06,Eswatini,Tanzania,Tanzania,Kigali City,Cricsheet,1343784
+2022-12-06,Gambia,Sierra Leone,Sierra Leone,Kigali City,Cricsheet,1343785
+2022-12-06,Gambia,Tanzania,Tanzania,Kigali City,Cricsheet,1343786
+2022-12-08,Gambia,Ghana,Ghana,Kigali City,Cricsheet,1343788
+2022-12-08,Gambia,Mozambique,Mozambique,Kigali City,Cricsheet,1343791
+2022-12-09,Cameroon,Gambia,Gambia,Kigali City,Cricsheet,1343793
+2022-12-09,Cameroon,Tanzania,Tanzania,Kigali City,Cricsheet,1343795
+2022-12-09,Ghana,Nigeria,Nigeria,Kigali City,Cricsheet,1343794
+2022-12-13,Rwanda,Tanzania,Tanzania,Kigali City,Cricsheet,1349124
+2022-12-14,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1349126
+2022-12-15,Qatar,Singapore,Qatar,Bangi,Cricsheet,1349379
+2022-12-15,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1349128
+2022-12-15,Tanzania,Uganda,Uganda,Kigali City,Cricsheet,1349129
+2022-12-16,Malaysia,Qatar,Malaysia,Bangi,Cricsheet,1349380
+2022-12-16,Rwanda,Tanzania,Rwanda,Kigali City,Cricsheet,1349131
+2022-12-18,Bahrain,Qatar,Bahrain,Bangi,Cricsheet,1349382
+2022-12-18,Malaysia,Singapore,Malaysia,Bangi,Cricsheet,1349383
+2022-12-18,Rwanda,Tanzania,Tanzania,Kigali City,Cricsheet,1349133
+2022-12-18,Tanzania,Uganda,Uganda,Kigali City,Cricsheet,1349132
+2022-12-19,Bahrain,Malaysia,Malaysia,Bangi,Cricsheet,1349385
+2022-12-19,Qatar,Singapore,Qatar,Bangi,Cricsheet,1349384
+2022-12-19,Tanzania,Uganda,Tanzania,Kigali City,Cricsheet,1349134
+2022-12-20,Rwanda,Tanzania,Tanzania,Kigali City,Cricsheet,1349136
+2022-12-20,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1349137
+2022-12-21,Bahrain,Singapore,Bahrain,Bangi,Cricsheet,1349386
+2022-12-22,Malaysia,Singapore,Malaysia,Bangi,Cricsheet,1349388
+2022-12-22,Rwanda,Tanzania,Tanzania,Kigali City,Cricsheet,1349138
+2022-12-22,Tanzania,Uganda,Uganda,Kigali City,Cricsheet,1349139
+2022-12-23,Bahrain,Malaysia,Bahrain,Bangi,Cricsheet,1349391
+2022-12-23,Qatar,Singapore,Qatar,Bangi,Cricsheet,1349390
+2022-12-23,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1349140
+2023-01-03,India,Sri Lanka,India,Mumbai,Cricsheet,1348640
+2023-01-05,India,Sri Lanka,Sri Lanka,Pune,Cricsheet,1348641
+2023-01-07,India,Sri Lanka,India,Rajkot,Cricsheet,1348642
+2023-01-12,Ireland,Zimbabwe,Zimbabwe,Harare,Cricsheet,1348323
+2023-01-14,Ireland,Zimbabwe,Ireland,Harare,Cricsheet,1348324
+2023-01-15,Ireland,Zimbabwe,Zimbabwe,Harare,Cricsheet,1348325
+2023-01-27,India,New Zealand,New Zealand,Ranchi,Cricsheet,1348649
+2023-01-29,India,New Zealand,India,Lucknow,Cricsheet,1348650
+2023-02-01,India,New Zealand,India,Ahmedabad,Cricsheet,1348651
+2023-02-16,Afghanistan,United Arab Emirates,Afghanistan,Abu Dhabi,https://www.cricbuzz.com/cricket-series/5896/afghanistan-tour-of-united-arab-emirates-2023,Cricbuzz-local-5896-2023-02-16
+2023-02-18,Afghanistan,United Arab Emirates,United Arab Emirates,Abu Dhabi,https://www.cricbuzz.com/cricket-series/5896/afghanistan-tour-of-united-arab-emirates-2023,Cricbuzz-local-5896-2023-02-18
+2023-02-19,Afghanistan,United Arab Emirates,Afghanistan,Abu Dhabi,https://www.cricbuzz.com/cricket-series/5896/afghanistan-tour-of-united-arab-emirates-2023,Cricbuzz-local-5896-2023-02-19
+2023-02-21,Argentina,Bermuda,Bermuda,Buenos Aires,Cricsheet,1359786
+2023-02-22,Argentina,Bermuda,Bermuda,Buenos Aires,Cricsheet,1359787
+2023-02-25,Argentina,Panama,Panama,Buenos Aires,Cricsheet,1359794
+2023-02-25,Bermuda,Cayman Islands,Bermuda,Buenos Aires,Cricsheet,1359795
+2023-02-25,Isle of Man,Spain,Spain,Murcia,Cricsheet,1354800
+2023-02-25,Isle of Man,Spain,Spain,Murcia,Cricsheet,1354801
+2023-02-26,Argentina,Bermuda,Bermuda,Buenos Aires,Cricsheet,1359793
+2023-02-26,Bahamas,Panama,Bahamas,Buenos Aires,Cricsheet,1359792
+2023-02-26,Isle of Man,Spain,Spain,Murcia,Cricsheet,1354802
+2023-02-26,Isle of Man,Spain,Spain,Murcia,Cricsheet,1354803
+2023-02-28,Bahamas,Cayman Islands,Cayman Islands,Buenos Aires,Cricsheet,1359788
+2023-02-28,Bermuda,Panama,Bermuda,Buenos Aires,Cricsheet,1359789
+2023-03-02,Argentina,Bahamas,Argentina,Buenos Aires,Cricsheet,1359798
+2023-03-02,Cayman Islands,Panama,Cayman Islands,Buenos Aires,Cricsheet,1359799
+2023-03-04,Argentina,Cayman Islands,Cayman Islands,Buenos Aires,Cricsheet,1359802
+2023-03-04,Bahamas,Bermuda,Bermuda,Buenos Aires,Cricsheet,1359800
+2023-03-08,Bahrain,Hong Kong,Hong Kong,Mong Kok,Cricsheet,1361771
+2023-03-08,Kuwait,Malaysia,Malaysia,Mong Kok,Cricsheet,1361770
+2023-03-09,Bahrain,Malaysia,Malaysia,Mong Kok,Cricsheet,1361772
+2023-03-09,Bangladesh,England,Bangladesh,Chattogram,Cricsheet,1351400
+2023-03-09,Hong Kong,Kuwait,Hong Kong,Mong Kok,Cricsheet,1361773
+2023-03-11,Bahrain,Kuwait,Bahrain,Mong Kok,Cricsheet,1361774
+2023-03-11,Hong Kong,Malaysia,Hong Kong,Mong Kok,Cricsheet,1361775
+2023-03-12,Bahrain,Kuwait,Kuwait,Mong Kok,Cricsheet,1361776
+2023-03-12,Bangladesh,England,Bangladesh,Dhaka,Cricsheet,1351401
+2023-03-12,Hong Kong,Malaysia,Hong Kong,Mong Kok,Cricsheet,1362242
+2023-03-14,Bangladesh,England,Bangladesh,Dhaka,Cricsheet,1351402
+2023-03-24,Afghanistan,Pakistan,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/5987/afghanistan-v-pakistan-in-uae-2023/faq,Cricbuzz-local-5987-2023-03-24
+2023-03-25,South Africa,West Indies,West Indies,Centurion,Cricsheet,1339604
+2023-03-26,Afghanistan,Pakistan,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/5987/afghanistan-v-pakistan-in-uae-2023/faq,Cricbuzz-local-5987-2023-03-26
+2023-03-26,South Africa,West Indies,South Africa,Centurion,Cricsheet,1339605
+2023-03-27,Afghanistan,Pakistan,Pakistan,Sharjah,https://www.cricbuzz.com/cricket-series/5987/afghanistan-v-pakistan-in-uae-2023/faq,Cricbuzz-local-5987-2023-03-27
+2023-03-27,Bangladesh,Ireland,Bangladesh,Chattogram,Cricsheet,1355720
+2023-03-28,South Africa,West Indies,West Indies,Johannesburg,Cricsheet,1339606
+2023-03-29,Bangladesh,Ireland,Bangladesh,Chattogram,Cricsheet,1355721
+2023-03-31,Bangladesh,Ireland,Ireland,Chattogram,Cricsheet,1355722
+2023-04-02,New Zealand,Sri Lanka,Sri Lanka,Auckland,Cricsheet,1322362
+2023-04-05,New Zealand,Sri Lanka,New Zealand,Dunedin,Cricsheet,1322363
+2023-04-08,New Zealand,Sri Lanka,New Zealand,Queenstown,Cricsheet,1322364
+2023-04-10,Gibraltar,Portugal,Portugal,Albergaria,Cricsheet,1367722
+2023-04-11,Gibraltar,Portugal,Portugal,Albergaria,Cricsheet,1367723
+2023-04-11,Gibraltar,Portugal,Portugal,Albergaria,Cricsheet,1367724
+2023-04-14,New Zealand,Pakistan,Pakistan,Lahore,Cricsheet,1339614
+2023-04-15,New Zealand,Pakistan,Pakistan,Lahore,Cricsheet,1339615
+2023-04-17,New Zealand,Pakistan,New Zealand,Lahore,Cricsheet,1339616
+2023-04-24,New Zealand,Pakistan,New Zealand,Rawalpindi,Cricsheet,1339618
+2023-05-04,Gibraltar,Portugal,Portugal,Gibraltar,Cricsheet,1367725
+2023-05-04,Malta,Portugal,Portugal,Gibraltar,Cricsheet,1367726
+2023-05-05,Gibraltar,Malta,Gibraltar,Gibraltar,Cricsheet,1367727
+2023-05-05,Malta,Portugal,Portugal,Gibraltar,Cricsheet,1367729
+2023-05-06,Gibraltar,Malta,Gibraltar,Gibraltar,Cricsheet,1367730
+2023-05-06,Gibraltar,Portugal,Portugal,Gibraltar,Cricsheet,1367728
+2023-05-06,Malta,Portugal,Portugal,Gibraltar,Cricsheet,1367733
+2023-05-07,Gibraltar,Malta,Malta,Gibraltar,Cricsheet,1367731
+2023-05-07,Gibraltar,Portugal,Portugal,Gibraltar,Cricsheet,1367732
+2023-05-18,Denmark,Finland,Denmark,Brondby,Cricsheet,1370783
+2023-05-18,Denmark,Norway,Denmark,Brondby,Cricsheet,1370782
+2023-05-19,Denmark,Finland,Denmark,Brondby,Cricsheet,1370787
+2023-05-19,Denmark,Sweden,Sweden,Brondby,Cricsheet,1370785
+2023-05-20,Finland,Norway,Norway,Copenhagen,Cricsheet,1370790
+2023-05-21,Finland,Sweden,Finland,Copenhagen,Cricsheet,1370791
+2023-06-10,Belgium,Germany,Germany,Krefeld,Cricsheet,1380583
+2023-06-10,Kenya,Uganda,Kenya,Nairobi,Cricsheet,1379577
+2023-06-11,Belgium,Germany,Germany,Krefeld,Cricsheet,1380584
+2023-06-11,Botswana,Kenya,Kenya,Nairobi,Cricsheet,1379580
+2023-06-11,Czech Republic,Hungary,Czech Republic,Prague,Cricsheet,1380586
+2023-06-11,Czech Republic,Hungary,Czech Republic,Prague,Cricsheet,1380587
+2023-06-11,Rwanda,Uganda,Uganda,Nairobi,Cricsheet,1379578
+2023-06-13,Botswana,Rwanda,Rwanda,Nairobi,Cricsheet,1379586
+2023-06-13,Kenya,Uganda,Uganda,Nairobi,Cricsheet,1379589
+2023-06-14,Botswana,Uganda,Uganda,Nairobi,Cricsheet,1379583
+2023-06-14,Kenya,Rwanda,Kenya,Nairobi,Cricsheet,1379582
+2023-06-15,Botswana,Kenya,Botswana,Nairobi,Cricsheet,1379590
+2023-06-15,Rwanda,Uganda,Uganda,Nairobi,Cricsheet,1379584
+2023-06-17,Botswana,Uganda,Uganda,Nairobi,Cricsheet,1379575
+2023-06-17,Kenya,Rwanda,Kenya,Nairobi,Cricsheet,1379576
+2023-06-18,Botswana,Rwanda,Rwanda,Nairobi,Cricsheet,1379579
+2023-06-18,Kenya,Uganda,Uganda,Nairobi,Cricsheet,1379581
+2023-06-19,Botswana,Kenya,Kenya,Nairobi,Cricsheet,1379585
+2023-06-19,Rwanda,Uganda,Uganda,Nairobi,Cricsheet,1379587
+2023-06-21,Kenya,Uganda,Uganda,Nairobi,Cricsheet,1379592
+2023-06-23,Bulgaria,Croatia,Bulgaria,Sofia,Cricsheet,1381454
+2023-06-23,Bulgaria,Serbia,Serbia,Sofia,Cricsheet,1381455
+2023-06-23,Serbia,Turkey,Serbia,Sofia,Cricsheet,1381453
+2023-06-24,Bulgaria,Turkey,Bulgaria,Sofia,Cricsheet,1381458
+2023-06-24,Croatia,Serbia,Serbia,Sofia,Cricsheet,1381457
+2023-06-24,Croatia,Turkey,Turkey,Sofia,Cricsheet,1381456
+2023-06-29,Austria,Germany,Germany,Deventer,Cricsheet,1381451
+2023-06-30,Austria,Germany,Germany,Deventer,Cricsheet,1381452
+2023-07-10,France,Malta,France,Marsa,Cricsheet,1384582
+2023-07-10,France,Malta,Malta,Marsa,Cricsheet,1384583
+2023-07-11,France,Luxembourg,France,Marsa,Cricsheet,1384585
+2023-07-11,Luxembourg,Malta,Malta,Marsa,Cricsheet,1384584
+2023-07-12,France,Luxembourg,France,Marsa,Cricsheet,1384587
+2023-07-12,France,Malta,France,Marsa,Cricsheet,1384588
+2023-07-12,Luxembourg,Malta,Luxembourg,Marsa,Cricsheet,1384586
+2023-07-13,France,Romania,France,Marsa,Cricsheet,1384591
+2023-07-13,Luxembourg,Malta,Malta,Marsa,Cricsheet,1384589
+2023-07-13,Romania,Switzerland,Switzerland,Marsa,Cricsheet,1384590
+2023-07-14,Afghanistan,Bangladesh,Bangladesh,Sylhet,https://www.cricbuzz.com/cricket-series/6351/matches,Cricbuzz-local-6351-2023-07-14
+2023-07-14,France,Switzerland,Switzerland,Marsa,Cricsheet,1384594
+2023-07-14,Luxembourg,Switzerland,Switzerland,Marsa,Cricsheet,1384592
+2023-07-14,Malta,Romania,Malta,Marsa,Cricsheet,1384593
+2023-07-15,France,Luxembourg,Luxembourg,Marsa,Cricsheet,1384597
+2023-07-15,Luxembourg,Romania,Luxembourg,Marsa,Cricsheet,1384595
+2023-07-15,Malta,Switzerland,Switzerland,Marsa,Cricsheet,1384596
+2023-07-16,Afghanistan,Bangladesh,Bangladesh,Sylhet,https://www.cricbuzz.com/cricket-series/6351/matches,Cricbuzz-local-6351-2023-07-16
+2023-07-16,France,Malta,Malta,Marsa,Cricsheet,1384598
+2023-07-16,Luxembourg,Romania,Romania,Marsa,Cricsheet,1384599
+2023-07-16,Malta,Switzerland,Switzerland,Marsa,Cricsheet,1384600
+2023-07-20,Austria,Jersey,Jersey,Edinburgh,Cricsheet,1383068
+2023-07-20,Germany,Scotland,Scotland,Edinburgh,Cricsheet,1383070
+2023-07-20,Ireland,Italy,Ireland,Edinburgh,Cricsheet,1383069
+2023-07-21,Austria,Germany,Germany,Edinburgh,Cricsheet,1383072
+2023-07-21,Denmark,Ireland,Ireland,Edinburgh,Cricsheet,1383071
+2023-07-21,Jersey,Scotland,Scotland,Edinburgh,Cricsheet,1383073
+2023-07-22,Japan,Philippines,Japan,Port Moresby,Cricsheet,1383089
+2023-07-22,Papua New Guinea,Vanuatu,Papua New Guinea,Port Moresby,Cricsheet,1383090
+2023-07-23,Austria,Ireland,Ireland,Edinburgh,Cricsheet,1383074
+2023-07-23,Denmark,Germany,Germany,Edinburgh,Cricsheet,1383076
+2023-07-23,Italy,Jersey,Italy,Edinburgh,Cricsheet,1383075
+2023-07-23,Japan,Vanuatu,Japan,Port Moresby,Cricsheet,1383091
+2023-07-24,Austria,Denmark,Denmark,Edinburgh,Cricsheet,1383078
+2023-07-24,Ireland,Jersey,Ireland,Edinburgh,Cricsheet,1383079
+2023-07-24,Italy,Scotland,Scotland,Edinburgh,Cricsheet,1383077
+2023-07-25,Austria,Scotland,Scotland,Edinburgh,Cricsheet,1383081
+2023-07-25,Denmark,Italy,Italy,Edinburgh,Cricsheet,1383080
+2023-07-25,Germany,Jersey,Jersey,Edinburgh,Cricsheet,1383082
+2023-07-25,Japan,Papua New Guinea,Papua New Guinea,Port Moresby,Cricsheet,1383094
+2023-07-25,Philippines,Vanuatu,Philippines,Port Moresby,Cricsheet,1383093
+2023-07-26,Bhutan,Myanmar,Bhutan,Kuala Lumpur,Cricsheet,1383102
+2023-07-26,China,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1383101
+2023-07-26,Japan,Philippines,Japan,Port Moresby,Cricsheet,1383096
+2023-07-26,Papua New Guinea,Vanuatu,Papua New Guinea,Port Moresby,Cricsheet,1383095
+2023-07-27,Bhutan,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1383104
+2023-07-27,China,Thailand,Thailand,Kuala Lumpur,Cricsheet,1383103
+2023-07-27,Denmark,Scotland,Scotland,Edinburgh,Cricsheet,1383083
+2023-07-28,Denmark,Jersey,Jersey,Edinburgh,Cricsheet,1383087
+2023-07-28,Germany,Italy,Italy,Edinburgh,Cricsheet,1383086
+2023-07-28,Ireland,Scotland,Scotland,Edinburgh,Cricsheet,1383088
+2023-07-28,Japan,Vanuatu,Vanuatu,Port Moresby,Cricsheet,1383097
+2023-07-28,Myanmar,Thailand,Thailand,Kuala Lumpur,Cricsheet,1383105
+2023-07-28,Papua New Guinea,Philippines,Papua New Guinea,Port Moresby,Cricsheet,1383098
+2023-07-29,Japan,Papua New Guinea,Papua New Guinea,Port Moresby,Cricsheet,1383100
+2023-07-29,Philippines,Vanuatu,Vanuatu,Port Moresby,Cricsheet,1383099
+2023-07-30,Bhutan,China,Bhutan,Kuala Lumpur,Cricsheet,1383106
+2023-07-30,Malaysia,Myanmar,Malaysia,Kuala Lumpur,Cricsheet,1383107
+2023-07-31,Bhutan,Thailand,Thailand,Kuala Lumpur,Cricsheet,1383108
+2023-07-31,China,Myanmar,China,Kuala Lumpur,Cricsheet,1383109
+2023-08-01,Malaysia,Thailand,Malaysia,Kuala Lumpur,Cricsheet,1383110
+2023-08-03,India,West Indies,West Indies,Tarouba,Cricsheet,1381217
+2023-08-05,Croatia,Hungary,Hungary,Szodliget,Cricsheet,1390167
+2023-08-06,Croatia,Hungary,Hungary,Szodliget,Cricsheet,1390169
+2023-08-06,India,West Indies,West Indies,Providence,Cricsheet,1381218
+2023-08-08,India,West Indies,India,Providence,Cricsheet,1381219
+2023-08-12,India,West Indies,India,Lauderhill,Cricsheet,1381220
+2023-08-13,India,West Indies,West Indies,Lauderhill,Cricsheet,1381221
+2023-08-14,Germany,Guernsey,Germany,Deventer,Cricsheet,1387243
+2023-08-14,Germany,Guernsey,Guernsey,Deventer,Cricsheet,1387244
+2023-08-15,Germany,Guernsey,Guernsey,Deventer,Cricsheet,1387245
+2023-08-17,New Zealand,United Arab Emirates,New Zealand,Dubai,Cricsheet,1377727
+2023-08-18,India,Ireland,India,Dublin,Cricsheet,1384634
+2023-08-18,Malta,Romania,Malta,Ilfov County,Cricsheet,1391332
+2023-08-19,Malta,Romania,Malta,Ilfov County,Cricsheet,1391333
+2023-08-19,Malta,Romania,Romania,Ilfov County,Cricsheet,1391335
+2023-08-19,New Zealand,United Arab Emirates,United Arab Emirates,Dubai,Cricsheet,1377728
+2023-08-20,India,Ireland,India,Dublin,Cricsheet,1384637
+2023-08-20,Malta,Romania,Romania,Ilfov County,Cricsheet,1391336
+2023-08-20,Malta,Romania,Romania,Ilfov County,Cricsheet,1391337
+2023-08-20,New Zealand,United Arab Emirates,New Zealand,Dubai,Cricsheet,1377729
+2023-08-20,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1393309
+2023-08-20,Tanzania,Uganda,Uganda,Kigali City,Cricsheet,1393310
+2023-08-21,Tanzania,Uganda,Tanzania,Kigali City,Cricsheet,1393311
+2023-08-22,Rwanda,Tanzania,Tanzania,Kigali City,Cricsheet,1393328
+2023-08-22,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1393312
+2023-08-24,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1393313
+2023-08-24,Tanzania,Uganda,Uganda,Kigali City,Cricsheet,1393314
+2023-08-25,Rwanda,Tanzania,Tanzania,Kigali City,Cricsheet,1393315
+2023-08-25,Tanzania,Uganda,Uganda,Kigali City,Cricsheet,1393329
+2023-08-27,Rwanda,Tanzania,Tanzania,Kigali City,Cricsheet,1393330
+2023-08-27,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1393316
+2023-08-28,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1393318
+2023-08-28,Tanzania,Uganda,Uganda,Kigali City,Cricsheet,1393317
+2023-08-30,Australia,South Africa,Australia,Durban,Cricsheet,1373568
+2023-08-30,England,New Zealand,England,Chester-le-Street,Cricsheet,1336048
+2023-08-30,Rwanda,Tanzania,Tanzania,Kigali City,Cricsheet,1393331
+2023-08-30,Tanzania,Uganda,Uganda,Kigali City,Cricsheet,1393319
+2023-08-31,Rwanda,Tanzania,Tanzania,Kigali City,Cricsheet,1393332
+2023-08-31,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1393320
+2023-09-01,Australia,South Africa,Australia,Durban,Cricsheet,1373569
+2023-09-01,England,New Zealand,England,Manchester,Cricsheet,1336049
+2023-09-03,Australia,South Africa,Australia,Durban,Cricsheet,1373570
+2023-09-03,England,New Zealand,New Zealand,Birmingham,Cricsheet,1336050
+2023-09-05,England,New Zealand,New Zealand,Nottingham,Cricsheet,1336051
+2023-09-15,Bahrain,Qatar,Qatar,Doha,Cricsheet,1392803
+2023-09-15,Kuwait,Saudi Arabia,Kuwait,Doha,Cricsheet,1392802
+2023-09-16,Bahrain,Kuwait,Kuwait,Doha,Cricsheet,1392805
+2023-09-18,Bahrain,Saudi Arabia,Bahrain,Doha,Cricsheet,1392809
+2023-09-18,Kuwait,Qatar,Qatar,Doha,Cricsheet,1392808
+2023-09-19,Bahrain,Oman,Bahrain,Doha,Cricsheet,1392811
+2023-09-19,Hong Kong,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1398295
+2023-09-20,Malaysia,Papua New Guinea,Papua New Guinea,Kuala Lumpur,Cricsheet,1398296
+2023-09-20,Qatar,United Arab Emirates,United Arab Emirates,Doha,Cricsheet,1392812
+2023-09-22,Bahrain,United Arab Emirates,Bahrain,Doha,Cricsheet,1397437
+2023-09-22,Hong Kong,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1398298
+2023-09-22,Kuwait,Oman,Oman,Doha,Cricsheet,1397438
+2023-09-23,Malaysia,Papua New Guinea,Papua New Guinea,Kuala Lumpur,Cricsheet,1398299
+2023-09-23,Oman,United Arab Emirates,Oman,Doha,Cricsheet,1397439
+2023-09-24,Hong Kong,Papua New Guinea,Papua New Guinea,Kuala Lumpur,Cricsheet,1398300
+2023-09-27,Mongolia,Nepal,Nepal,Hangzhou,Cricsheet,1399104
+2023-09-28,Kuwait,Qatar,Kuwait,Doha,Cricsheet,1399138
+2023-09-29,Kuwait,Maldives,Kuwait,Doha,Cricsheet,1399140
+2023-09-30,Bermuda,Canada,Bermuda,Hamilton,Cricsheet,1399150
+2023-09-30,Cayman Islands,Panama,Cayman Islands,Hamilton,Cricsheet,1399151
+2023-09-30,Estonia,Gibraltar,Gibraltar,Gibraltar,Cricsheet,1391338
+2023-09-30,Estonia,Gibraltar,Estonia,Gibraltar,Cricsheet,1391339
+2023-10-01,Bermuda,Panama,Bermuda,Hamilton,Cricsheet,1399152
+2023-10-01,Canada,Cayman Islands,Canada,Hamilton,Cricsheet,1399153
+2023-10-01,Kuwait,Saudi Arabia,Saudi Arabia,Doha,Cricsheet,1399143
+2023-10-01,Maldives,Qatar,Qatar,Doha,Cricsheet,1399142
+2023-10-02,Kuwait,Qatar,Kuwait,Doha,Cricsheet,1399144
+2023-10-02,Maldives,Saudi Arabia,Saudi Arabia,Doha,Cricsheet,1399145
+2023-10-03,Bermuda,Cayman Islands,Bermuda,Hamilton,Cricsheet,1399155
+2023-10-03,Canada,Panama,Canada,Hamilton,Cricsheet,1399154
+2023-10-03,Hong Kong,Pakistan,Pakistan,Hangzhou,Cricsheet,1399114
+2023-10-03,India,Nepal,India,Hangzhou,Cricsheet,1399113
+2023-10-04,Afghanistan,Sri Lanka,Afghanistan,Hangzhou,https://www.cricbuzz.com/cricket-series/7163/undefined/matches,Cricbuzz-local-7163-2023-10-04
+2023-10-04,Bangladesh,Malaysia,Bangladesh,Hangzhou,Cricsheet,1399116
+2023-10-04,Bermuda,Panama,Bermuda,Hamilton,Cricsheet,1399157
+2023-10-04,Canada,Cayman Islands,Canada,Hamilton,Cricsheet,1399156
+2023-10-04,Ghana,Sierra Leone,Ghana,Lagos,Cricsheet,1400973
+2023-10-04,Kuwait,Maldives,Kuwait,Doha,Cricsheet,1399146
+2023-10-04,Nigeria,Rwanda,Nigeria,Lagos,Cricsheet,1400972
+2023-10-05,Ghana,Rwanda,Ghana,Lagos,Cricsheet,1400975
+2023-10-05,Gibraltar,Serbia,Gibraltar,Gibraltar,Cricsheet,1400053
+2023-10-05,Gibraltar,Serbia,Gibraltar,Gibraltar,Cricsheet,1400054
+2023-10-05,Kuwait,Saudi Arabia,Kuwait,Doha,Cricsheet,1399149
+2023-10-05,Maldives,Qatar,Qatar,Doha,Cricsheet,1399148
+2023-10-05,Nigeria,Sierra Leone,Nigeria,Lagos,Cricsheet,1400974
+2023-10-06,Afghanistan,Pakistan,Afghanistan,Hangzhou,https://www.cricbuzz.com/cricket-series/7163/undefined/matches,Cricbuzz-local-7163-2023-10-06
+2023-10-06,Bangladesh,India,India,Hangzhou,Cricsheet,1399117
+2023-10-06,Ghana,Nigeria,Nigeria,Lagos,Cricsheet,1400976
+2023-10-06,Rwanda,Sierra Leone,Rwanda,Lagos,Cricsheet,1400977
+2023-10-07,Bangladesh,Pakistan,Bangladesh,Hangzhou,Cricsheet,1399119
+2023-10-07,Bermuda,Canada,Canada,Hamilton,Cricsheet,1399161
+2023-10-07,Nigeria,Rwanda,Nigeria,Lagos,Cricsheet,1400978
+2023-10-08,Ghana,Rwanda,Rwanda,Lagos,Cricsheet,1400981
+2023-10-08,Nigeria,Sierra Leone,Nigeria,Lagos,Cricsheet,1400980
+2023-10-10,Ghana,Nigeria,Nigeria,Lagos,Cricsheet,1400982
+2023-10-10,Rwanda,Sierra Leone,Sierra Leone,Lagos,Cricsheet,1400983
+2023-10-11,Ghana,Nigeria,Nigeria,Lagos,Cricsheet,1400984
+2023-10-11,Rwanda,Sierra Leone,Rwanda,Lagos,Cricsheet,1400985
+2023-10-12,Ghana,Rwanda,Rwanda,Lagos,Cricsheet,1400986
+2023-10-12,Nigeria,Sierra Leone,Nigeria,Lagos,Cricsheet,1400987
+2023-10-14,Ghana,Sierra Leone,Ghana,Lagos,Cricsheet,1400989
+2023-10-14,Nigeria,Rwanda,Nigeria,Lagos,Cricsheet,1400988
+2023-10-15,Ghana,Sierra Leone,Sierra Leone,Lagos,Cricsheet,1400990
+2023-10-15,Gibraltar,Luxembourg,Gibraltar,Gibraltar,Cricsheet,1400055
+2023-10-15,Gibraltar,Luxembourg,Luxembourg,Gibraltar,Cricsheet,1400056
+2023-10-15,Nigeria,Rwanda,Nigeria,Lagos,Cricsheet,1400991
+2023-10-18,Chile,Mexico,Mexico,"St George's College Ground, Buenos Aires",Cricsheet,1403297
+2023-10-18,Nepal,United Arab Emirates,Nepal,Kathmandu,Cricsheet,1403288
+2023-10-19,Argentina,Mexico,Argentina,"St George's College Ground, Buenos Aires",Cricsheet,1403301
+2023-10-19,Hong Kong,Nepal,Nepal,Kathmandu,Cricsheet,1403289
+2023-10-20,Argentina,Chile,Argentina,"St George's College Ground, Buenos Aires",Cricsheet,1403305
+2023-10-21,Hong Kong,Nepal,Nepal,Kathmandu,Cricsheet,1403290
+2023-10-22,Hong Kong,United Arab Emirates,United Arab Emirates,Kathmandu,Cricsheet,1403291
+2023-10-23,Nepal,United Arab Emirates,Nepal,Kathmandu,Cricsheet,1403292
+2023-10-24,Namibia,Zimbabwe,Namibia,Windhoek,Cricsheet,1404390
+2023-10-25,Hong Kong,United Arab Emirates,Hong Kong,Kathmandu,Cricsheet,1403293
+2023-10-25,Namibia,Zimbabwe,Zimbabwe,Windhoek,Cricsheet,1404391
+2023-10-27,Namibia,Zimbabwe,Zimbabwe,Windhoek,Cricsheet,1404392
+2023-10-27,Nepal,United Arab Emirates,United Arab Emirates,Kirtipur,Cricsheet,1403294
+2023-10-29,Namibia,Zimbabwe,Namibia,Windhoek,Cricsheet,1404393
+2023-10-30,Bahrain,United Arab Emirates,United Arab Emirates,Kathmandu,Cricsheet,1405313
+2023-10-30,Hong Kong,Kuwait,Hong Kong,Kathmandu,Cricsheet,1405316
+2023-10-30,Malaysia,Oman,Oman,Kirtipur,Cricsheet,1405315
+2023-10-30,Namibia,Zimbabwe,Namibia,Windhoek,Cricsheet,1404394
+2023-10-30,Nepal,Singapore,Nepal,Kirtipur,Cricsheet,1405314
+2023-10-31,Bahrain,Hong Kong,Bahrain,Kathmandu,Cricsheet,1405318
+2023-10-31,Kuwait,United Arab Emirates,United Arab Emirates,Kathmandu,Cricsheet,1405320
+2023-10-31,Malaysia,Nepal,Nepal,Kirtipur,Cricsheet,1405319
+2023-10-31,Oman,Singapore,Oman,Kirtipur,Cricsheet,1405317
+2023-11-02,Bahrain,Kuwait,Kuwait,Kathmandu,Cricsheet,1405324
+2023-11-02,Hong Kong,United Arab Emirates,United Arab Emirates,Kathmandu,Cricsheet,1405322
+2023-11-02,Malaysia,Singapore,Malaysia,Kirtipur,Cricsheet,1405323
+2023-11-02,Nepal,Oman,Oman,Kirtipur,Cricsheet,1405321
+2023-11-03,Bahrain,Oman,Oman,Kirtipur,Cricsheet,1405325
+2023-11-03,Nepal,United Arab Emirates,Nepal,Kathmandu,Cricsheet,1405326
+2023-11-05,Nepal,Oman,Oman,Kirtipur,Cricsheet,1405327
+2023-11-20,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1407714
+2023-11-20,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1407715
+2023-11-21,Cambodia,Indonesia,Cambodia,Bali,Cricsheet,1407716
+2023-11-21,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1407717
+2023-11-22,Cambodia,Indonesia,Cambodia,Bali,Cricsheet,1407718
+2023-11-22,Kenya,Rwanda,Kenya,Windhoek,Cricsheet,1407089
+2023-11-22,Namibia,Zimbabwe,Namibia,Windhoek,Cricsheet,1407091
+2023-11-22,Tanzania,Uganda,Uganda,Windhoek,Cricsheet,1407090
+2023-11-23,Australia,India,India,Visakhapatnam,Cricsheet,1389391
+2023-11-23,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1407719
+2023-11-23,Kenya,Nigeria,Kenya,Windhoek,Cricsheet,1407092
+2023-11-23,Tanzania,Zimbabwe,Zimbabwe,Windhoek,Cricsheet,1407093
+2023-11-24,Namibia,Uganda,Namibia,Windhoek,Cricsheet,1407095
+2023-11-25,Kenya,Tanzania,Kenya,Windhoek,Cricsheet,1407096
+2023-11-25,Namibia,Rwanda,Namibia,Windhoek,Cricsheet,1407097
+2023-11-26,Australia,India,India,Thiruvananthapuram,Cricsheet,1389392
+2023-11-26,Nigeria,Tanzania,Nigeria,Windhoek,Cricsheet,1407098
+2023-11-26,Uganda,Zimbabwe,Uganda,Windhoek,Cricsheet,1407099
+2023-11-27,Kenya,Namibia,Namibia,Windhoek,Cricsheet,1407102
+2023-11-27,Nigeria,Uganda,Uganda,Windhoek,Cricsheet,1407100
+2023-11-27,Rwanda,Zimbabwe,Zimbabwe,Windhoek,Cricsheet,1407101
+2023-11-28,Australia,India,Australia,Guwahati,Cricsheet,1389393
+2023-11-28,Namibia,Tanzania,Namibia,Windhoek,Cricsheet,1407103
+2023-11-29,Kenya,Uganda,Uganda,Windhoek,Cricsheet,1407106
+2023-11-29,Nigeria,Zimbabwe,Zimbabwe,Windhoek,Cricsheet,1407104
+2023-11-29,Rwanda,Tanzania,Tanzania,Windhoek,Cricsheet,1407105
+2023-11-30,Kenya,Zimbabwe,Zimbabwe,Windhoek,Cricsheet,1407107
+2023-11-30,Namibia,Nigeria,Namibia,Windhoek,Cricsheet,1407109
+2023-11-30,Rwanda,Uganda,Uganda,Windhoek,Cricsheet,1407108
+2023-12-01,Australia,India,India,Raipur,Cricsheet,1389394
+2023-12-03,Australia,India,India,Bengaluru,Cricsheet,1389395
+2023-12-07,Ireland,Zimbabwe,Zimbabwe,Harare,Cricsheet,1408103
+2023-12-09,Ireland,Zimbabwe,Ireland,Harare,Cricsheet,1408104
+2023-12-10,Ireland,Zimbabwe,Ireland,Harare,Cricsheet,1408105
+2023-12-12,England,West Indies,West Indies,Bridgetown,Cricsheet,1373579
+2023-12-12,India,South Africa,South Africa,Gqeberha,Cricsheet,1387598
+2023-12-14,England,West Indies,West Indies,St George's,Cricsheet,1373580
+2023-12-14,India,South Africa,India,Johannesburg,Cricsheet,1387599
+2023-12-16,England,West Indies,England,St George's,Cricsheet,1373581
+2023-12-19,England,West Indies,England,Tarouba,Cricsheet,1373582
+2023-12-21,England,West Indies,West Indies,Tarouba,Cricsheet,1373583
+2023-12-22,Indonesia,Philippines,Philippines,Bali,Cricsheet,1412530
+2023-12-23,Indonesia,Philippines,Indonesia,Bali,Cricsheet,1412531
+2023-12-23,Indonesia,Philippines,Indonesia,Bali,Cricsheet,1412532
+2023-12-24,Indonesia,Philippines,Philippines,Bali,Cricsheet,1412533
+2023-12-24,Indonesia,Philippines,Philippines,Bali,Cricsheet,1412534
+2023-12-26,Indonesia,Philippines,Philippines,Bali,Cricsheet,1412535
+2023-12-27,Bangladesh,New Zealand,Bangladesh,Napier,Cricsheet,1388213
+2023-12-29,Afghanistan,United Arab Emirates,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/7404/afghanistan-tour-of-united-arab-emirates-2023-24,Cricbuzz-local-7404-2023-12-29
+2023-12-31,Afghanistan,United Arab Emirates,United Arab Emirates,Sharjah,https://www.cricbuzz.com/cricket-series/7404/afghanistan-tour-of-united-arab-emirates-2023-24,Cricbuzz-local-7404-2023-12-31
+2023-12-31,Bangladesh,New Zealand,New Zealand,Mount Maunganui,Cricsheet,1388215
+2024-01-02,Afghanistan,United Arab Emirates,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/7404/afghanistan-tour-of-united-arab-emirates-2023-24,Cricbuzz-local-7404-2024-01-02
+2024-01-11,Afghanistan,India,India,Mohali,https://www.cricbuzz.com/cricket-series/6920/afghanistan-tour-of-india-2024,Cricbuzz-local-6920-2024-01-11
+2024-01-12,New Zealand,Pakistan,New Zealand,Auckland,Cricsheet,1388216
+2024-01-14,Afghanistan,India,India,Indore,https://www.cricbuzz.com/cricket-series/6920/afghanistan-tour-of-india-2024,Cricbuzz-local-6920-2024-01-14
+2024-01-14,New Zealand,Pakistan,New Zealand,Hamilton,Cricsheet,1388217
+2024-01-14,Sri Lanka,Zimbabwe,Sri Lanka,Colombo,Cricsheet,1412542
+2024-01-16,Sri Lanka,Zimbabwe,Zimbabwe,Colombo,Cricsheet,1412543
+2024-01-17,Afghanistan,India,India,Bengaluru,https://www.cricbuzz.com/cricket-series/6920/afghanistan-tour-of-india-2024,Cricbuzz-local-6920-2024-01-17
+2024-01-17,New Zealand,Pakistan,New Zealand,Dunedin,Cricsheet,1388218
+2024-01-18,Sri Lanka,Zimbabwe,Sri Lanka,Colombo,Cricsheet,1412544
+2024-01-19,New Zealand,Pakistan,New Zealand,Christchurch,Cricsheet,1388219
+2024-01-21,New Zealand,Pakistan,Pakistan,Christchurch,Cricsheet,1388220
+2024-01-27,Cambodia,Myanmar,Cambodia,Bangkok,Cricsheet,1418176
+2024-01-28,Cambodia,China,Cambodia,Bangkok,Cricsheet,1418177
+2024-02-01,Bhutan,Indonesia,Indonesia,Bangkok,Cricsheet,1418181
+2024-02-02,Japan,Thailand,Japan,Bangkok,Cricsheet,1418183
+2024-02-02,Maldives,Singapore,Singapore,Bangkok,Cricsheet,1418182
+2024-02-03,Bhutan,Saudi Arabia,Saudi Arabia,Bangkok,Cricsheet,1418184
+2024-02-03,Cambodia,Indonesia,Cambodia,Bangkok,Cricsheet,1418185
+2024-02-04,Japan,Maldives,Japan,Bangkok,Cricsheet,1418187
+2024-02-04,Singapore,Thailand,Thailand,Bangkok,Cricsheet,1418186
+2024-02-05,Indonesia,Saudi Arabia,Saudi Arabia,Bangkok,Cricsheet,1418188
+2024-02-06,Japan,Singapore,Singapore,Bangkok,Cricsheet,1418190
+2024-02-06,Maldives,Thailand,Thailand,Bangkok,Cricsheet,1418191
+2024-02-07,Bhutan,Maldives,Maldives,Bangkok,Cricsheet,1418193
+2024-02-07,Indonesia,Thailand,Thailand,Bangkok,Cricsheet,1418192
+2024-02-09,Australia,West Indies,Australia,Hobart,Cricsheet,1375850
+2024-02-09,Cambodia,Singapore,Cambodia,Bangkok,Cricsheet,1418195
+2024-02-09,Japan,Saudi Arabia,Saudi Arabia,Bangkok,Cricsheet,1418194
+2024-02-11,Australia,West Indies,Australia,Adelaide,Cricsheet,1375851
+2024-02-11,Cambodia,Saudi Arabia,Saudi Arabia,Bangkok,Cricsheet,1418197
+2024-02-11,Japan,Singapore,Singapore,Bangkok,Cricsheet,1418196
+2024-02-12,Bhutan,Thailand,Thailand,Bangkok,Cricsheet,1420801
+2024-02-12,Maldives,Saudi Arabia,Saudi Arabia,Bangkok,Cricsheet,1420802
+2024-02-13,Australia,West Indies,West Indies,Perth,Cricsheet,1375852
+2024-02-13,Bhutan,Maldives,Maldives,Bangkok,Cricsheet,1420804
+2024-02-13,Saudi Arabia,Thailand,Saudi Arabia,Bangkok,Cricsheet,1420803
+2024-02-14,China,Hong Kong,Hong Kong,Mong Kok,Cricsheet,1418539
+2024-02-14,Hong Kong,Japan,Hong Kong,Mong Kok,Cricsheet,1418540
+2024-02-15,Bhutan,Saudi Arabia,Saudi Arabia,Bangkok,Cricsheet,1420806
+2024-02-15,China,Japan,Japan,Mong Kok,Cricsheet,1418541
+2024-02-15,Hong Kong,Japan,Hong Kong,Mong Kok,Cricsheet,1418542
+2024-02-15,Maldives,Thailand,Thailand,Bangkok,Cricsheet,1420805
+2024-02-16,Bhutan,Maldives,Bhutan,Bangkok,Cricsheet,1420808
+2024-02-16,China,Hong Kong,Hong Kong,Mong Kok,Cricsheet,1418543
+2024-02-16,China,Japan,Japan,Mong Kok,Cricsheet,1418544
+2024-02-16,Saudi Arabia,Thailand,Saudi Arabia,Bangkok,Cricsheet,1420807
+2024-02-17,Afghanistan,Sri Lanka,Sri Lanka,Dambulla,https://www.cricbuzz.com/cricket-series/7481/afghanistan-tour-of-sri-lanka-2024/matches,Cricbuzz-local-7481-2024-02-17
+2024-02-17,Hong Kong,Japan,Hong Kong,Mong Kok,Cricsheet,1418545
+2024-02-19,Afghanistan,Sri Lanka,Sri Lanka,Dambulla,https://www.cricbuzz.com/cricket-series/7481/afghanistan-tour-of-sri-lanka-2024/matches,Cricbuzz-local-7481-2024-02-19
+2024-02-21,Afghanistan,Sri Lanka,Afghanistan,Dambulla,https://www.cricbuzz.com/cricket-series/7481/afghanistan-tour-of-sri-lanka-2024/matches,Cricbuzz-local-7481-2024-02-21
+2024-02-21,Australia,New Zealand,Australia,Wellington,Cricsheet,1388223
+2024-02-23,Australia,New Zealand,Australia,Auckland,Cricsheet,1388224
+2024-02-25,Australia,New Zealand,Australia,Auckland,Cricsheet,1388225
+2024-02-27,Hong Kong,Qatar,Hong Kong,Doha,Cricsheet,1422802
+2024-02-27,Namibia,Nepal,Namibia,Kirtipur,Cricsheet,1422037
+2024-02-28,Nepal,Netherlands,Netherlands,Kirtipur,Cricsheet,1422038
+2024-02-29,Hong Kong,Qatar,Qatar,Doha,Cricsheet,1422803
+2024-02-29,Namibia,Netherlands,Netherlands,Kirtipur,Cricsheet,1422039
+2024-03-01,Hong Kong,Qatar,Hong Kong,Doha,Cricsheet,1422804
+2024-03-01,Namibia,Nepal,Nepal,Kirtipur,Cricsheet,1422040
+2024-03-02,Nepal,Netherlands,Nepal,Kirtipur,Cricsheet,1422041
+2024-03-04,Bangladesh,Sri Lanka,Sri Lanka,Sylhet,Cricsheet,1419824
+2024-03-05,Bahrain,Kuwait,Bahrain,Kuala Lumpur,Cricsheet,1422808
+2024-03-05,Nepal,Netherlands,Netherlands,Kirtipur,Cricsheet,1422043
+2024-03-05,Tanzania,Vanuatu,Vanuatu,Kuala Lumpur,Cricsheet,1422807
+2024-03-06,Bangladesh,Sri Lanka,Bangladesh,Sylhet,Cricsheet,1419825
+2024-03-06,Kuwait,Tanzania,Kuwait,Kuala Lumpur,Cricsheet,1422809
+2024-03-06,Malaysia,Vanuatu,Malaysia,Kuala Lumpur,Cricsheet,1422810
+2024-03-06,Oman,Papua New Guinea,Oman,Al Amarat,Cricsheet,1423372
+2024-03-07,Bahrain,Malaysia,Bahrain,Kuala Lumpur,Cricsheet,1422811
+2024-03-07,Kuwait,Vanuatu,Kuwait,Kuala Lumpur,Cricsheet,1422812
+2024-03-07,Oman,Papua New Guinea,Papua New Guinea,Al Amarat,Cricsheet,1423373
+2024-03-08,Oman,Papua New Guinea,Oman,Al Amarat,Cricsheet,1423374
+2024-03-09,Bahrain,Tanzania,Bahrain,Kuala Lumpur,Cricsheet,1422814
+2024-03-09,Bangladesh,Sri Lanka,Sri Lanka,Sylhet,Cricsheet,1419826
+2024-03-09,Hong Kong,Nepal,Hong Kong,Mong Kok,Cricsheet,1423439
+2024-03-09,Kuwait,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1422813
+2024-03-10,Bahrain,Vanuatu,Bahrain,Kuala Lumpur,Cricsheet,1422815
+2024-03-10,Malaysia,Tanzania,Malaysia,Kuala Lumpur,Cricsheet,1422816
+2024-03-11,Bahrain,Malaysia,Bahrain,Kuala Lumpur,Cricsheet,1422818
+2024-03-11,Kuwait,Vanuatu,Kuwait,Kuala Lumpur,Cricsheet,1422817
+2024-03-11,Scotland,United Arab Emirates,United Arab Emirates,Dubai,Cricsheet,1421078
+2024-03-12,Hong Kong,Papua New Guinea,Papua New Guinea,Mong Kok,Cricsheet,1423442
+2024-03-12,Nepal,Papua New Guinea,Nepal,Mong Kok,Cricsheet,1423441
+2024-03-13,Nepal,Papua New Guinea,Papua New Guinea,Mong Kok,Cricsheet,1423444
+2024-03-13,Scotland,United Arab Emirates,Scotland,Dubai,Cricsheet,1421079
+2024-03-14,Scotland,United Arab Emirates,Scotland,Dubai,Cricsheet,1421080
+2024-03-15,Afghanistan,Ireland,Ireland,Sharjah,https://www.cricbuzz.com/cricket-series/7485/afghanistan-tour-of-ireland-2024,Cricbuzz-local-7485-2024-03-15
+2024-03-16,Malaysia,Papua New Guinea,Papua New Guinea,Kuala Lumpur,Cricsheet,1425110
+2024-03-17,Afghanistan,Ireland,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/7485/afghanistan-tour-of-ireland-2024,Cricbuzz-local-7485-2024-03-17
+2024-03-17,Ghana,South Africa,South Africa,Accra,Cricsheet,1424754
+2024-03-17,Kenya,Uganda,Uganda,Accra,Cricsheet,1424755
+2024-03-17,Malaysia,Papua New Guinea,Malaysia,Kuala Lumpur,Cricsheet,1425111
+2024-03-17,Namibia,Zimbabwe,Zimbabwe,Accra,Cricsheet,1424752
+2024-03-17,Nigeria,Tanzania,Tanzania,Accra,Cricsheet,1424753
+2024-03-18,Afghanistan,Ireland,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/7485/afghanistan-tour-of-ireland-2024,Cricbuzz-local-7485-2024-03-18
+2024-03-18,Ghana,Uganda,Uganda,Accra,Cricsheet,1424759
+2024-03-18,Namibia,Nigeria,Nigeria,Accra,Cricsheet,1424757
+2024-03-18,Tanzania,Zimbabwe,Zimbabwe,Accra,Cricsheet,1424756
+2024-03-20,Ghana,Kenya,Kenya,Accra,Cricsheet,1424761
+2024-03-20,Namibia,Tanzania,Namibia,Accra,Cricsheet,1424763
+2024-03-20,Nigeria,Zimbabwe,Zimbabwe,Accra,Cricsheet,1424762
+2024-03-21,Kenya,Zimbabwe,Zimbabwe,Accra,Cricsheet,1424765
+2024-03-21,Namibia,Uganda,Namibia,Accra,Cricsheet,1424764
+2024-03-23,Kenya,Uganda,Uganda,Accra,Cricsheet,1424766
+2024-03-23,Namibia,Zimbabwe,Zimbabwe,Accra,Cricsheet,1424767
+2024-04-01,Namibia,Oman,Namibia,Al Amarat,Cricsheet,1426450
+2024-04-02,Namibia,Oman,Oman,Al Amarat,Cricsheet,1426451
+2024-04-04,Namibia,Oman,Oman,Al Amarat,Cricsheet,1426452
+2024-04-05,Namibia,Oman,Namibia,Al Amarat,Cricsheet,1426453
+2024-04-07,Canada,United States of America,United States of America,Houston,Cricsheet,1425121
+2024-04-07,Namibia,Oman,Namibia,Al Amarat,Cricsheet,1426454
+2024-04-09,Canada,United States of America,United States of America,Houston,Cricsheet,1425122
+2024-04-12,Bahrain,Oman,Oman,Al Amarat,Cricsheet,1426455
+2024-04-12,Canada,United States of America,United States of America,Houston,Cricsheet,1425124
+2024-04-12,Costa Rica,Mexico,Mexico,Guacima,Cricsheet,1428743
+2024-04-12,Costa Rica,Mexico,Mexico,Guacima,Cricsheet,1428744
+2024-04-12,Hong Kong,Qatar,Hong Kong,Al Amarat,Cricsheet,1426458
+2024-04-12,Kuwait,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1426456
+2024-04-12,Malaysia,Nepal,Nepal,Al Amarat,Cricsheet,1426457
+2024-04-13,Bahrain,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1426460
+2024-04-13,Cambodia,Kuwait,Kuwait,Al Amarat,Cricsheet,1426459
+2024-04-13,Canada,United States of America,United States of America,Houston,Cricsheet,1425125
+2024-04-13,Costa Rica,Mexico,Costa Rica,Guacima,Cricsheet,1428745
+2024-04-13,Malaysia,Saudi Arabia,Malaysia,Al Amarat,Cricsheet,1426462
+2024-04-13,Nepal,Qatar,Nepal,Al Amarat,Cricsheet,1426461
+2024-04-14,Cambodia,Oman,Oman,Al Amarat,Cricsheet,1426463
+2024-04-14,Costa Rica,Mexico,Mexico,Guacima,Cricsheet,1428746
+2024-04-14,Hong Kong,Saudi Arabia,Saudi Arabia,Al Amarat,Cricsheet,1426464
+2024-04-14,Jersey,Spain,Spain,Murcia,Cricsheet,1426479
+2024-04-14,Jersey,Spain,Spain,Murcia,Cricsheet,1426480
+2024-04-15,Bahrain,Kuwait,Kuwait,Al Amarat,Cricsheet,1426468
+2024-04-15,Hong Kong,Nepal,Nepal,Al Amarat,Cricsheet,1426465
+2024-04-15,Malaysia,Qatar,Qatar,Al Amarat,Cricsheet,1426466
+2024-04-15,Oman,United Arab Emirates,Oman,Al Amarat,Cricsheet,1426467
+2024-04-16,Bahrain,Cambodia,Bahrain,Al Amarat,Cricsheet,1426470
+2024-04-16,Qatar,Saudi Arabia,Qatar,Al Amarat,Cricsheet,1426469
+2024-04-17,Cambodia,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1426473
+2024-04-17,Hong Kong,Malaysia,Hong Kong,Al Amarat,Cricsheet,1426471
+2024-04-17,Kuwait,Oman,Oman,Al Amarat,Cricsheet,1426474
+2024-04-17,Nepal,Saudi Arabia,Nepal,Al Amarat,Cricsheet,1426472
+2024-04-19,Hong Kong,Oman,Oman,Al Amarat,Cricsheet,1426476
+2024-04-19,Nepal,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1426475
+2024-04-20,Hong Kong,Nepal,Hong Kong,Al Amarat,Cricsheet,1426477
+2024-04-20,New Zealand,Pakistan,Pakistan,Rawalpindi,Cricsheet,1424830
+2024-04-21,New Zealand,Pakistan,New Zealand,Rawalpindi,Cricsheet,1424831
+2024-04-21,Oman,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1426478
+2024-04-25,New Zealand,Pakistan,New Zealand,Lahore,Cricsheet,1424832
+2024-04-27,New Zealand,Pakistan,Pakistan,Lahore,Cricsheet,1424833
+2024-05-01,Indonesia,Thailand,Thailand,Bali,Cricsheet,1431607
+2024-05-02,Indonesia,Thailand,Indonesia,Bali,Cricsheet,1431608
+2024-05-03,Bangladesh,Zimbabwe,Bangladesh,Chattogram,Cricsheet,1425126
+2024-05-04,Indonesia,Thailand,Indonesia,Bali,Cricsheet,1431609
+2024-05-05,Bangladesh,Zimbabwe,Bangladesh,Chattogram,Cricsheet,1425127
+2024-05-05,Indonesia,Thailand,Thailand,Bali,Cricsheet,1431610
+2024-05-06,Indonesia,Thailand,Thailand,Bali,Cricsheet,1431611
+2024-05-07,Bangladesh,Zimbabwe,Bangladesh,Chattogram,Cricsheet,1425128
+2024-05-07,Japan,Mongolia,Japan,Sano,Cricsheet,1431120
+2024-05-08,Japan,Mongolia,Japan,Sano,Cricsheet,1431121
+2024-05-09,France,Malta,France,Dreux,Cricsheet,1432194
+2024-05-09,France,Malta,France,Dreux,Cricsheet,1432195
+2024-05-10,Bangladesh,Zimbabwe,Bangladesh,Dhaka,Cricsheet,1425129
+2024-05-10,Belgium,France,France,Dreux,Cricsheet,1432196
+2024-05-10,Belgium,Malta,Belgium,Dreux,Cricsheet,1432197
+2024-05-10,Ireland,Pakistan,Ireland,Dublin,Cricsheet,1426830
+2024-05-10,Japan,Mongolia,Japan,Sano,Cricsheet,1431123
+2024-05-11,Belgium,France,France,Dreux,Cricsheet,1432199
+2024-05-11,Belgium,Malta,Belgium,Dreux,Cricsheet,1432198
+2024-05-11,Japan,Mongolia,Japan,Sano,Cricsheet,1431124
+2024-05-11,Japan,Mongolia,Japan,Sano,Cricsheet,1431125
+2024-05-12,Bangladesh,Zimbabwe,Zimbabwe,Dhaka,Cricsheet,1425130
+2024-05-12,Belgium,France,Belgium,Dreux,Cricsheet,1432200
+2024-05-12,Ireland,Pakistan,Pakistan,Dublin,Cricsheet,1426831
+2024-05-12,Japan,Mongolia,Japan,Sano,Cricsheet,1431126
+2024-05-14,Ireland,Pakistan,Pakistan,Dublin,Cricsheet,1426832
+2024-05-18,Netherlands,Scotland,Netherlands,The Hague,Cricsheet,1428151
+2024-05-19,Ireland,Netherlands,Ireland,The Hague,Cricsheet,1428152
+2024-05-21,Bangladesh,United States of America,United States of America,Houston,Cricsheet,1425131
+2024-05-22,Netherlands,Scotland,Scotland,The Hague,Cricsheet,1428154
+2024-05-23,Bangladesh,United States of America,United States of America,Houston,Cricsheet,1425132
+2024-05-23,Ireland,Scotland,Ireland,The Hague,Cricsheet,1428155
+2024-05-23,South Africa,West Indies,West Indies,Kingston,Cricsheet,1433362
+2024-05-24,Bulgaria,Gibraltar,Gibraltar,Ilfov County,Cricsheet,1434155
+2024-05-24,Bulgaria,Romania,Romania,Ilfov County,Cricsheet,1434157
+2024-05-24,Ireland,Netherlands,Ireland,The Hague,Cricsheet,1428156
+2024-05-25,Bangladesh,United States of America,Bangladesh,Houston,Cricsheet,1425133
+2024-05-25,England,Pakistan,England,Birmingham,Cricsheet,1385688
+2024-05-25,Gibraltar,Romania,Gibraltar,Ilfov County,Cricsheet,1434160
+2024-05-25,South Africa,West Indies,West Indies,Kingston,Cricsheet,1433363
+2024-05-26,Bulgaria,Romania,Romania,Ilfov County,Cricsheet,1434161
+2024-05-26,South Africa,West Indies,West Indies,Kingston,Cricsheet,1433364
+2024-05-30,England,Pakistan,England,London,Cricsheet,1385690
+2024-06-01,Canada,United States of America,United States of America,Dallas,Cricsheet,1415701
+2024-06-02,Namibia,Oman,Namibia,Bridgetown,Cricsheet,1415703
+2024-06-02,Papua New Guinea,West Indies,West Indies,Providence,Cricsheet,1415702
+2024-06-03,Afghanistan,Uganda,Afghanistan,Providence,https://www.cricbuzz.com/live-cricket-scorecard/87528/afg-vs-uga-5th-match-group-c-icc-mens-t20-world-cup-2024,Cricbuzz-87528
+2024-06-03,South Africa,Sri Lanka,South Africa,New York,Cricsheet,1415704
+2024-06-04,Nepal,Netherlands,Netherlands,Dallas,Cricsheet,1415707
+2024-06-05,Australia,Oman,Australia,Bridgetown,Cricsheet,1415710
+2024-06-05,India,Ireland,India,New York,Cricsheet,1415708
+2024-06-05,Papua New Guinea,Uganda,Uganda,Providence,Cricsheet,1415709
+2024-06-06,Namibia,Scotland,Scotland,Bridgetown,Cricsheet,1415712
+2024-06-06,Pakistan,United States of America,United States of America,Dallas,Cricsheet,1415711
+2024-06-07,Afghanistan,New Zealand,Afghanistan,Providence,https://www.cricbuzz.com/live-cricket-scorecard/87591/nz-vs-afg-14th-match-group-c-icc-mens-t20-world-cup-2024,Cricbuzz-87591
+2024-06-07,Bangladesh,Sri Lanka,Bangladesh,Dallas,Cricsheet,1415715
+2024-06-07,Canada,Ireland,Canada,New York,Cricsheet,1415713
+2024-06-08,Australia,England,Australia,Bridgetown,Cricsheet,1415717
+2024-06-08,Netherlands,South Africa,South Africa,New York,Cricsheet,1415716
+2024-06-08,Uganda,West Indies,West Indies,Providence,Cricsheet,1415718
+2024-06-09,Austria,Romania,Romania,Rome,Cricsheet,1436474
+2024-06-09,France,Isle of Man,France,Spinaceto,Cricsheet,1436473
+2024-06-09,Hungary,Portugal,Portugal,Rome,Cricsheet,1436472
+2024-06-09,India,Pakistan,India,New York,Cricsheet,1415719
+2024-06-09,Italy,Luxembourg,Italy,Spinaceto,Cricsheet,1436471
+2024-06-09,Oman,Scotland,Scotland,North Sound,Cricsheet,1415720
+2024-06-10,Austria,Israel,Austria,Spinaceto,Cricsheet,1436475
+2024-06-10,Bangladesh,South Africa,South Africa,New York,Cricsheet,1415721
+2024-06-10,France,Italy,Italy,Rome,Cricsheet,1436478
+2024-06-10,Isle of Man,Turkey,Isle of Man,Rome,Cricsheet,1436476
+2024-06-10,Portugal,Romania,Romania,Spinaceto,Cricsheet,1436477
+2024-06-11,Australia,Namibia,Australia,North Sound,Cricsheet,1415724
+2024-06-11,Canada,Pakistan,Pakistan,New York,Cricsheet,1415722
+2024-06-12,Austria,Portugal,Austria,Rome,Cricsheet,1436480
+2024-06-12,Hungary,Israel,Hungary,Rome,Cricsheet,1436482
+2024-06-12,India,United States of America,India,New York,Cricsheet,1415725
+2024-06-12,Isle of Man,Italy,Italy,Spinaceto,Cricsheet,1436479
+2024-06-12,Luxembourg,Turkey,Luxembourg,Spinaceto,Cricsheet,1436481
+2024-06-12,New Zealand,West Indies,West Indies,Tarouba,Cricsheet,1415726
+2024-06-13,Afghanistan,Papua New Guinea,Afghanistan,Tarouba,https://www.cricbuzz.com/live-cricket-scorecard/87696/afg-vs-png-29th-match-group-c-icc-mens-t20-world-cup-2024,Cricbuzz-87696
+2024-06-13,Bangladesh,Netherlands,Bangladesh,Kingstown,Cricsheet,1415727
+2024-06-13,England,Oman,England,North Sound,Cricsheet,1415728
+2024-06-13,France,Luxembourg,France,Rome,Cricsheet,1436484
+2024-06-13,Hungary,Romania,Romania,Spinaceto,Cricsheet,1436483
+2024-06-13,Israel,Portugal,Israel,Spinaceto,Cricsheet,1436485
+2024-06-13,Italy,Turkey,Italy,Rome,Cricsheet,1436486
+2024-06-14,Finland,Norway,Norway,Kerava,Cricsheet,1438257
+2024-06-14,Nepal,South Africa,South Africa,Kingstown,Cricsheet,1415731
+2024-06-14,New Zealand,Uganda,New Zealand,Tarouba,Cricsheet,1415732
+2024-06-15,Australia,Scotland,Australia,Gros Islet,Cricsheet,1415735
+2024-06-15,Austria,Hungary,Austria,Rome,Cricsheet,1436488
+2024-06-15,England,Namibia,England,North Sound,Cricsheet,1415734
+2024-06-15,Finland,Norway,Norway,Kerava,Cricsheet,1438259
+2024-06-15,France,Turkey,France,Spinaceto,Cricsheet,1436489
+2024-06-15,Isle of Man,Luxembourg,Isle of Man,Spinaceto,Cricsheet,1436487
+2024-06-15,Israel,Romania,Romania,Rome,Cricsheet,1436490
+2024-06-16,Austria,France,Austria,Rome,Cricsheet,1436492
+2024-06-16,Bangladesh,Nepal,Bangladesh,Kingstown,Cricsheet,1415737
+2024-06-16,Denmark,Jersey,Jersey,Brondby,Cricsheet,1438073
+2024-06-16,Denmark,Jersey,Jersey,Brondby,Cricsheet,1438074
+2024-06-16,Finland,Norway,Norway,Kerava,Cricsheet,1438262
+2024-06-16,Ireland,Pakistan,Pakistan,Lauderhill,Cricsheet,1415736
+2024-06-16,Isle of Man,Portugal,Portugal,Spinaceto,Cricsheet,1436493
+2024-06-16,Israel,Luxembourg,Israel,Spinaceto,Cricsheet,1436491
+2024-06-16,Italy,Romania,Italy,Rome,Cricsheet,1436494
+2024-06-16,Netherlands,Sri Lanka,Sri Lanka,Gros Islet,Cricsheet,1415738
+2024-06-17,Afghanistan,West Indies,West Indies,Gros Islet,https://www.cricbuzz.com/live-cricket-scorecard/87773/wi-vs-afg-40th-match-group-c-icc-mens-t20-world-cup-2024,Cricbuzz-87773
+2024-06-17,Cyprus,Estonia,Estonia,Episkopi,Cricsheet,1438075
+2024-06-17,Cyprus,Estonia,Estonia,Episkopi,Cricsheet,1438076
+2024-06-17,New Zealand,Papua New Guinea,New Zealand,Tarouba,Cricsheet,1415739
+2024-06-18,Cyprus,Estonia,Cyprus,Episkopi,Cricsheet,1438077
+2024-06-18,Cyprus,Estonia,Estonia,Episkopi,Cricsheet,1438078
+2024-06-19,Cyprus,Estonia,Cyprus,Episkopi,Cricsheet,1438079
+2024-06-19,Cyprus,Estonia,Estonia,Episkopi,Cricsheet,1438080
+2024-06-19,England,West Indies,England,Gros Islet,Cricsheet,1415742
+2024-06-19,South Africa,United States of America,South Africa,North Sound,Cricsheet,1415741
+2024-06-20,Afghanistan,India,India,Bridgetown,https://www.cricbuzz.com/live-cricket-scorecard/87794/afg-vs-ind-43rd-match-super-8-group-1-icc-mens-t20-world-cup-2024,Cricbuzz-87794
+2024-06-20,Australia,Bangladesh,Australia,North Sound,Cricsheet,1415744
+2024-06-21,England,South Africa,South Africa,Gros Islet,Cricsheet,1415745
+2024-06-21,United States of America,West Indies,West Indies,Bridgetown,Cricsheet,1415746
+2024-06-22,Afghanistan,Australia,Afghanistan,Kingstown,https://www.cricbuzz.com/live-cricket-scorecard/87829/afg-vs-aus-48th-match-super-8-group-1-icc-mens-t20-world-cup-2024,Cricbuzz-87829
+2024-06-22,Bangladesh,India,India,North Sound,Cricsheet,1415747
+2024-06-22,Guernsey,Jersey,Jersey,Castel,Cricsheet,1440129
+2024-06-22,Guernsey,Jersey,Jersey,Castel,Cricsheet,1440130
+2024-06-23,England,United States of America,England,Bridgetown,Cricsheet,1415749
+2024-06-23,Guernsey,Jersey,Guernsey,Port Soif,Cricsheet,1440131
+2024-06-23,South Africa,West Indies,South Africa,North Sound,Cricsheet,1415750
+2024-06-24,Afghanistan,Bangladesh,Afghanistan,Kingstown,https://www.cricbuzz.com/live-cricket-scorecard/87857/afg-vs-ban-52nd-match-super-8-group-1-icc-mens-t20-world-cup-2024,Cricbuzz-87857
+2024-06-24,Australia,India,India,Gros Islet,Cricsheet,1415751
+2024-06-26,Afghanistan,South Africa,South Africa,Tarouba,https://www.cricbuzz.com/live-cricket-scorecard/87864/Match,Cricbuzz-87864
+2024-06-27,England,India,India,Providence,Cricsheet,1415754
+2024-06-28,Malawi,Rwanda,Malawi,Nairobi,Cricsheet,1441133
+2024-06-29,India,South Africa,India,Bridgetown,Cricsheet,1415755
+2024-06-29,Kenya,Rwanda,Kenya,Nairobi,Cricsheet,1441135
+2024-07-01,Kenya,Malawi,Kenya,Nairobi,Cricsheet,1441136
+2024-07-03,Kenya,Rwanda,Kenya,Nairobi,Cricsheet,1441140
+2024-07-05,Kenya,Rwanda,Kenya,Nairobi,Cricsheet,1441145
+2024-07-06,India,Zimbabwe,Zimbabwe,Harare,Cricsheet,1420223
+2024-07-07,Belgium,Switzerland,Belgium,Krefeld,Cricsheet,1439815
+2024-07-07,India,Zimbabwe,India,Harare,Cricsheet,1420224
+2024-07-07,Jersey,Serbia,Jersey,Krefeld,Cricsheet,1439813
+2024-07-08,Belgium,Croatia,Croatia,Krefeld,Cricsheet,1439818
+2024-07-08,Germany,Gibraltar,Germany,Krefeld,Cricsheet,1439814
+2024-07-08,Norway,Sweden,Norway,Krefeld,Cricsheet,1439816
+2024-07-09,Germany,Sweden,Germany,Krefeld,Cricsheet,1439819
+2024-07-09,Jersey,Switzerland,Jersey,Krefeld,Cricsheet,1439820
+2024-07-09,Norway,Slovenia,Norway,Krefeld,Cricsheet,1439817
+2024-07-10,Belgium,Jersey,Jersey,Krefeld,Cricsheet,1439821
+2024-07-10,Croatia,Serbia,Croatia,Krefeld,Cricsheet,1439823
+2024-07-10,Gibraltar,Slovenia,Slovenia,Krefeld,Cricsheet,1439824
+2024-07-10,India,Zimbabwe,India,Harare,Cricsheet,1420225
+2024-07-11,Germany,Norway,Norway,Krefeld,Cricsheet,1439822
+2024-07-11,Gibraltar,Sweden,Sweden,Krefeld,Cricsheet,1439825
+2024-07-11,Serbia,Switzerland,Switzerland,Krefeld,Cricsheet,1439826
+2024-07-12,Belgium,Serbia,Belgium,Krefeld,Cricsheet,1439829
+2024-07-12,Kenya,Nigeria,Kenya,Nairobi,Cricsheet,1442735
+2024-07-13,Croatia,Switzerland,Switzerland,Krefeld,Cricsheet,1439831
+2024-07-13,Gibraltar,Norway,Norway,Krefeld,Cricsheet,1439830
+2024-07-13,India,Zimbabwe,India,Harare,Cricsheet,1420226
+2024-07-13,Kenya,Nigeria,Kenya,Nairobi,Cricsheet,1442736
+2024-07-13,Slovenia,Sweden,Sweden,Krefeld,Cricsheet,1439832
+2024-07-14,Croatia,Germany,Germany,Krefeld,Cricsheet,1439833
+2024-07-14,India,Zimbabwe,India,Harare,Cricsheet,1420227
+2024-07-14,Jersey,Norway,Jersey,Krefeld,Cricsheet,1439836
+2024-07-15,Kenya,Nigeria,Nigeria,Nairobi,Cricsheet,1442737
+2024-07-16,Kenya,Nigeria,Nigeria,Nairobi,Cricsheet,1442738
+2024-07-17,Kenya,Nigeria,Kenya,Nairobi,Cricsheet,1442739
+2024-07-27,India,Sri Lanka,India,Kandy,Cricsheet,1442987
+2024-07-28,India,Sri Lanka,India,Kandy,Cricsheet,1442988
+2024-07-30,India,Sri Lanka,India,Kandy,Cricsheet,1442989
+2024-08-02,Croatia,Spain,Spain,Zagreb,Cricsheet,1444947
+2024-08-03,Croatia,Spain,Spain,Zagreb,Cricsheet,1444948
+2024-08-03,Croatia,Spain,Spain,Zagreb,Cricsheet,1444949
+2024-08-04,Croatia,Spain,Spain,Zagreb,Cricsheet,1444950
+2024-08-04,Croatia,Spain,Spain,Zagreb,Cricsheet,1444951
+2024-08-17,Cook Islands,Vanuatu,Cook Islands,Apia,Cricsheet,1444952
+2024-08-17,Fiji,Samoa,Samoa,Apia,Cricsheet,1444953
+2024-08-19,Cook Islands,Samoa,Cook Islands,Apia,Cricsheet,1444954
+2024-08-19,Fiji,Vanuatu,Vanuatu,Apia,Cricsheet,1444955
+2024-08-20,Cook Islands,Fiji,Fiji,Apia,Cricsheet,1444957
+2024-08-20,Samoa,Vanuatu,Samoa,Apia,Cricsheet,1444956
+2024-08-21,Bulgaria,Guernsey,Guernsey,Port Soif,Cricsheet,1443767
+2024-08-21,Cook Islands,Vanuatu,Cook Islands,Apia,Cricsheet,1444959
+2024-08-21,Cyprus,Spain,Spain,Castel,Cricsheet,1443766
+2024-08-21,Czech Republic,Denmark,Denmark,Castel,Cricsheet,1443768
+2024-08-21,Fiji,Samoa,Samoa,Apia,Cricsheet,1444958
+2024-08-21,Finland,Malta,Finland,Port Soif,Cricsheet,1443769
+2024-08-21,Hong Kong,Kuwait,Kuwait,Kuala Lumpur,Cricsheet,1446771
+2024-08-22,Czech Republic,Spain,Spain,Port Soif,Cricsheet,1443773
+2024-08-22,Denmark,Greece,Denmark,Port Soif,Cricsheet,1443771
+2024-08-22,Estonia,Finland,Estonia,Castel,Cricsheet,1443770
+2024-08-22,Guernsey,Malta,Guernsey,Castel,Cricsheet,1443772
+2024-08-22,Kuwait,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1446772
+2024-08-23,Canada,Netherlands,Netherlands,Utrecht,Cricsheet,1446761
+2024-08-23,Cook Islands,Samoa,Cook Islands,Apia,Cricsheet,1444961
+2024-08-23,Fiji,Vanuatu,Fiji,Apia,Cricsheet,1444960
+2024-08-23,Hong Kong,Malaysia,Hong Kong,Kuala Lumpur,Cricsheet,1446773
+2024-08-23,South Africa,West Indies,West Indies,Tarouba,Cricsheet,1433367
+2024-08-24,Bulgaria,Estonia,Estonia,Port Soif,Cricsheet,1443777
+2024-08-24,Cook Islands,Fiji,Fiji,Apia,Cricsheet,1444962
+2024-08-24,Cyprus,Greece,Cyprus,Castel,Cricsheet,1443776
+2024-08-24,Finland,Guernsey,Finland,Port Soif,Cricsheet,1443775
+2024-08-24,Hong Kong,Kuwait,Kuwait,Kuala Lumpur,Cricsheet,1446774
+2024-08-24,Samoa,Vanuatu,Samoa,Apia,Cricsheet,1444963
+2024-08-25,Bulgaria,Malta,Malta,Castel,Cricsheet,1443778
+2024-08-25,Cyprus,Czech Republic,Czech Republic,Port Soif,Cricsheet,1443779
+2024-08-25,Estonia,Guernsey,Guernsey,Castel,Cricsheet,1443780
+2024-08-25,Greece,Spain,Spain,Port Soif,Cricsheet,1443781
+2024-08-25,Kuwait,Malaysia,Kuwait,Kuala Lumpur,Cricsheet,1446775
+2024-08-25,Netherlands,United States of America,Netherlands,Utrecht,Cricsheet,1446763
+2024-08-25,South Africa,West Indies,West Indies,Tarouba,Cricsheet,1433368
+2024-08-26,Canada,Netherlands,Canada,Utrecht,Cricsheet,1446764
+2024-08-26,Hong Kong,Malaysia,Hong Kong,Kuala Lumpur,Cricsheet,1446776
+2024-08-27,Bulgaria,Finland,Finland,Port Soif,Cricsheet,1443783
+2024-08-27,Canada,United States of America,United States of America,The Hague,Cricsheet,1446765
+2024-08-27,Cyprus,Denmark,Denmark,Castel,Cricsheet,1443782
+2024-08-27,Czech Republic,Greece,Czech Republic,Castel,Cricsheet,1443784
+2024-08-27,Estonia,Malta,Estonia,Port Soif,Cricsheet,1443785
+2024-08-27,Hong Kong,Kuwait,Kuwait,Kuala Lumpur,Cricsheet,1446777
+2024-08-27,South Africa,West Indies,West Indies,Tarouba,Cricsheet,1433369
+2024-08-28,Cyprus,Malta,Cyprus,Port Soif,Cricsheet,1443787
+2024-08-28,Czech Republic,Estonia,Estonia,Port Soif,Cricsheet,1443788
+2024-08-28,Denmark,Guernsey,Guernsey,Castel,Cricsheet,1443789
+2024-08-28,Finland,Spain,Spain,Castel,Cricsheet,1443786
+2024-08-28,Netherlands,United States of America,Netherlands,The Hague,Cricsheet,1446766
+2024-08-30,Hong Kong,Myanmar,Hong Kong,Bangi,Cricsheet,1447478
+2024-08-30,Kuwait,Mongolia,Kuwait,Kuala Lumpur,Cricsheet,1447479
+2024-08-30,Malaysia,Maldives,Malaysia,Kuala Lumpur,Cricsheet,1447477
+2024-08-31,Hong Kong,Mongolia,Hong Kong,Kuala Lumpur,Cricsheet,1447482
+2024-08-31,Malaysia,Myanmar,Malaysia,Bangi,Cricsheet,1447481
+2024-08-31,Maldives,Singapore,Singapore,Kuala Lumpur,Cricsheet,1447480
+2024-09-02,Hong Kong,Singapore,Hong Kong,Kuala Lumpur,Cricsheet,1447483
+2024-09-02,Kuwait,Maldives,Kuwait,Bangi,Cricsheet,1447484
+2024-09-02,Mongolia,Myanmar,Myanmar,Bangi,Cricsheet,1447485
+2024-09-03,Hong Kong,Maldives,Hong Kong,Bangi,Cricsheet,1447486
+2024-09-03,Kuwait,Myanmar,Kuwait,Kuala Lumpur,Cricsheet,1447487
+2024-09-03,Malaysia,Singapore,Malaysia,Bangi,Cricsheet,1447488
+2024-09-04,Australia,Scotland,Australia,Edinburgh,Cricsheet,1440463
+2024-09-05,Kuwait,Malaysia,Kuwait,Kuala Lumpur,Cricsheet,1447489
+2024-09-05,Maldives,Myanmar,Maldives,Kuala Lumpur,Cricsheet,1447491
+2024-09-05,Mongolia,Singapore,Singapore,Bangi,Cricsheet,1447490
+2024-09-06,Australia,Scotland,Australia,Edinburgh,Cricsheet,1440464
+2024-09-06,Kuwait,Singapore,Singapore,Bangi,Cricsheet,1447493
+2024-09-06,Maldives,Mongolia,Maldives,Kuala Lumpur,Cricsheet,1447492
+2024-09-07,Australia,Scotland,Australia,Edinburgh,Cricsheet,1440465
+2024-09-07,Hong Kong,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1447494
+2024-09-09,Malaysia,Mongolia,Malaysia,Bangi,Cricsheet,1447496
+2024-09-09,Myanmar,Singapore,Singapore,Kuala Lumpur,Cricsheet,1447495
+2024-09-11,Australia,England,Australia,Southampton,Cricsheet,1385697
+2024-09-13,Australia,England,England,Cardiff,Cricsheet,1385698
+2024-09-21,Cameroon,Ghana,Ghana,Dar-es-Salaam,Cricsheet,1450752
+2024-09-21,Lesotho,Malawi,Malawi,Dar-es-Salaam,Cricsheet,1450751
+2024-09-21,Mali,Tanzania,Tanzania,Dar-es-Salaam,Cricsheet,1450753
+2024-09-22,Cameroon,Mali,Cameroon,Dar-es-Salaam,Cricsheet,1450754
+2024-09-22,Ghana,Malawi,Malawi,Dar-es-Salaam,Cricsheet,1450755
+2024-09-24,Cameroon,Tanzania,Tanzania,Dar-es-Salaam,Cricsheet,1450758
+2024-09-24,Ghana,Lesotho,Ghana,Dar-es-Salaam,Cricsheet,1450757
+2024-09-24,Malawi,Mali,Malawi,Dar-es-Salaam,Cricsheet,1450759
+2024-09-25,Cameroon,Malawi,Malawi,Dar-es-Salaam,Cricsheet,1450762
+2024-09-25,Ghana,Tanzania,Tanzania,Dar-es-Salaam,Cricsheet,1450760
+2024-09-25,Indonesia,Japan,Japan,Incheon,Cricsheet,1450766
+2024-09-25,Lesotho,Mali,Lesotho,Dar-es-Salaam,Cricsheet,1450761
+2024-09-26,Cameroon,Lesotho,Cameroon,Dar-es-Salaam,Cricsheet,1450764
+2024-09-26,Ghana,Mali,Ghana,Dar-es-Salaam,Cricsheet,1450763
+2024-09-26,Japan,Philippines,Japan,Incheon,Cricsheet,1450767
+2024-09-26,Malawi,Tanzania,Tanzania,Dar-es-Salaam,Cricsheet,1450765
+2024-09-27,Ireland,South Africa,South Africa,Abu Dhabi,Cricsheet,1431086
+2024-09-28,Canada,Nepal,Canada,King City,Cricsheet,1450823
+2024-09-28,Indonesia,South Korea,Indonesia,Incheon,Cricsheet,1450769
+2024-09-28,Japan,Philippines,Japan,Incheon,Cricsheet,1450768
+2024-09-29,Indonesia,Philippines,Philippines,Incheon,Cricsheet,1450770
+2024-09-29,Ireland,South Africa,Ireland,Abu Dhabi,Cricsheet,1431087
+2024-09-29,Japan,South Korea,Japan,Incheon,Cricsheet,1450771
+2024-09-29,Namibia,United Arab Emirates,United Arab Emirates,Windhoek,Cricsheet,1450817
+2024-09-29,Nepal,Oman,Nepal,King City,Cricsheet,1450824
+2024-09-30,Canada,Oman,Oman,King City,Cricsheet,1450825
+2024-09-30,Gibraltar,Serbia,Gibraltar,Gibraltar,Cricsheet,1452624
+2024-09-30,Gibraltar,Serbia,Gibraltar,Gibraltar,Cricsheet,1452625
+2024-09-30,United Arab Emirates,United States of America,United States of America,Windhoek,Cricsheet,1450818
+2024-10-01,Canada,Nepal,Canada,King City,Cricsheet,1450826
+2024-10-01,Indonesia,Japan,Japan,Incheon,Cricsheet,1450772
+2024-10-01,Namibia,United States of America,United States of America,Windhoek,Cricsheet,1450819
+2024-10-01,Philippines,South Korea,Philippines,Incheon,Cricsheet,1450773
+2024-10-02,Indonesia,South Korea,Indonesia,Incheon,Cricsheet,1450775
+2024-10-02,Japan,Philippines,Japan,Incheon,Cricsheet,1450774
+2024-10-02,Namibia,United Arab Emirates,United Arab Emirates,Windhoek,Cricsheet,1450820
+2024-10-02,Nepal,Oman,Nepal,King City,Cricsheet,1450827
+2024-10-03,Canada,Oman,Canada,King City,Cricsheet,1450828
+2024-10-04,Indonesia,Philippines,Indonesia,Incheon,Cricsheet,1450776
+2024-10-04,Japan,South Korea,Japan,Incheon,Cricsheet,1450777
+2024-10-04,United Arab Emirates,United States of America,United Arab Emirates,Windhoek,Cricsheet,1450821
+2024-10-05,Indonesia,Japan,Japan,Incheon,Cricsheet,1450779
+2024-10-05,Namibia,United States of America,United States of America,Windhoek,Cricsheet,1450822
+2024-10-05,Philippines,South Korea,Philippines,Incheon,Cricsheet,1450778
+2024-10-06,Bangladesh,India,India,Gwalior,Cricsheet,1439893
+2024-10-09,Bangladesh,India,India,Delhi,Cricsheet,1439894
+2024-10-09,Malawi,Rwanda,Rwanda,Blantyre,Cricsheet,1454384
+2024-10-10,Malawi,Rwanda,Rwanda,Blantyre,Cricsheet,1454385
+2024-10-12,Bangladesh,India,India,Hyderabad,Cricsheet,1439895
+2024-10-12,Brazil,Mexico,Brazil,Seropedica,Cricsheet,1453903
+2024-10-13,Argentina,Mexico,Argentina,Seropedica,Cricsheet,1453909
+2024-10-13,Malawi,Rwanda,Rwanda,Blantyre,Cricsheet,1454388
+2024-10-13,Sri Lanka,West Indies,West Indies,Dambulla,Cricsheet,1451814
+2024-10-15,Sri Lanka,West Indies,Sri Lanka,Dambulla,Cricsheet,1451815
+2024-10-17,Nepal,United States of America,Nepal,Dallas,Cricsheet,1453518
+2024-10-17,Sri Lanka,West Indies,Sri Lanka,Dambulla,Cricsheet,1451816
+2024-10-18,Kenya,Seychelles,Kenya,Nairobi,Cricsheet,1456013
+2024-10-19,Bhutan,Thailand,Thailand,Gelephu,Cricsheet,1453911
+2024-10-19,Indonesia,Maldives,Maldives,Gelephu,Cricsheet,1453912
+2024-10-19,Kenya,Mozambique,Kenya,Nairobi,Cricsheet,1453923
+2024-10-19,Nepal,United States of America,Nepal,Dallas,Cricsheet,1453519
+2024-10-19,Seychelles,Zimbabwe,Zimbabwe,Nairobi,Cricsheet,1453922
+2024-10-20,Bhutan,Maldives,Bhutan,Gelephu,Cricsheet,1453913
+2024-10-20,Indonesia,Thailand,Thailand,Gelephu,Cricsheet,1453914
+2024-10-20,Kenya,Rwanda,Kenya,Nairobi,Cricsheet,1453929
+2024-10-20,Mozambique,Zimbabwe,Zimbabwe,Nairobi,Cricsheet,1453927
+2024-10-20,Nepal,United States of America,Nepal,Dallas,Cricsheet,1453520
+2024-10-22,Bhutan,Indonesia,Bhutan,Gelephu,Cricsheet,1453916
+2024-10-22,Gambia,Kenya,Kenya,Nairobi,Cricsheet,1453934
+2024-10-22,Maldives,Thailand,Thailand,Gelephu,Cricsheet,1453915
+2024-10-22,Mozambique,Seychelles,Mozambique,Nairobi,Cricsheet,1453933
+2024-10-22,Rwanda,Zimbabwe,Zimbabwe,Nairobi,Cricsheet,1453935
+2024-10-23,Bhutan,Maldives,Maldives,Gelephu,Cricsheet,1453918
+2024-10-23,Gambia,Zimbabwe,Zimbabwe,Nairobi,Cricsheet,1453932
+2024-10-23,Indonesia,Thailand,Thailand,Gelephu,Cricsheet,1453917
+2024-10-23,Kenya,Seychelles,Kenya,Nairobi,Cricsheet,1453930
+2024-10-23,Mozambique,Rwanda,Mozambique,Nairobi,Cricsheet,1453931
+2024-10-24,Bhutan,Indonesia,Bhutan,Gelephu,Cricsheet,1453919
+2024-10-24,Gambia,Mozambique,Mozambique,Nairobi,Cricsheet,1453926
+2024-10-24,Kenya,Zimbabwe,Zimbabwe,Nairobi,Cricsheet,1453925
+2024-10-24,Rwanda,Seychelles,Rwanda,Nairobi,Cricsheet,1453924
+2024-10-28,Bahrain,Uganda,Bahrain,Jinja,Cricsheet,1457350
+2024-10-29,Bahrain,Uganda,Uganda,Jinja,Cricsheet,1457351
+2024-11-08,India,South Africa,India,Durban,Cricsheet,1449301
+2024-11-09,England,West Indies,England,Bridgetown,Cricsheet,1433373
+2024-11-09,New Zealand,Sri Lanka,Sri Lanka,Dambulla,Cricsheet,1456441
+2024-11-10,England,West Indies,England,Bridgetown,Cricsheet,1433374
+2024-11-10,India,South Africa,South Africa,Gqeberha,Cricsheet,1449302
+2024-11-10,New Zealand,Sri Lanka,New Zealand,Dambulla,Cricsheet,1456442
+2024-11-12,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1456867
+2024-11-13,India,South Africa,India,Centurion,Cricsheet,1449303
+2024-11-13,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1456868
+2024-11-13,Netherlands,Oman,Oman,Al Amarat,Cricsheet,1454819
+2024-11-14,Australia,Pakistan,Australia,Brisbane,Cricsheet,1426552
+2024-11-14,England,West Indies,England,Gros Islet,Cricsheet,1433375
+2024-11-14,Netherlands,Oman,Netherlands,Al Amarat,Cricsheet,1454820
+2024-11-15,India,South Africa,India,Johannesburg,Cricsheet,1449304
+2024-11-15,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1456869
+2024-11-16,Australia,Pakistan,Australia,Sydney,Cricsheet,1426553
+2024-11-16,England,West Indies,West Indies,Gros Islet,Cricsheet,1433376
+2024-11-16,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1456870
+2024-11-16,Netherlands,Oman,Netherlands,Al Amarat,Cricsheet,1454821
+2024-11-17,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1456871
+2024-11-18,Australia,Pakistan,Australia,Hobart,Cricsheet,1426554
+2024-11-19,Bahrain,Saudi Arabia,Bahrain,Doha,Cricsheet,1457219
+2024-11-19,Bhutan,United Arab Emirates,United Arab Emirates,Doha,Cricsheet,1457218
+2024-11-19,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1456872
+2024-11-19,Qatar,Thailand,Qatar,Doha,Cricsheet,1457217
+2024-11-20,Bhutan,Qatar,Qatar,Doha,Cricsheet,1457221
+2024-11-20,Cambodia,Thailand,Thailand,Doha,Cricsheet,1457220
+2024-11-20,Saudi Arabia,United Arab Emirates,United Arab Emirates,Doha,Cricsheet,1457222
+2024-11-22,Bahrain,Thailand,Thailand,Doha,Cricsheet,1457224
+2024-11-22,Bhutan,Saudi Arabia,Saudi Arabia,Doha,Cricsheet,1457225
+2024-11-22,Cambodia,United Arab Emirates,United Arab Emirates,Doha,Cricsheet,1457223
+2024-11-23,Bahrain,Bhutan,Bahrain,Doha,Cricsheet,1457226
+2024-11-23,Botswana,Eswatini,Botswana,Lagos,Cricsheet,1459374
+2024-11-23,Cambodia,Qatar,Qatar,Doha,Cricsheet,1457228
+2024-11-23,Ivory Coast,Sierra Leone,Sierra Leone,Lagos,Cricsheet,1459375
+2024-11-23,Nigeria,St Helena,Nigeria,Lagos,Cricsheet,1459376
+2024-11-23,Thailand,United Arab Emirates,United Arab Emirates,Doha,Cricsheet,1457227
+2024-11-24,Botswana,Sierra Leone,Botswana,Lagos,Cricsheet,1459386
+2024-11-24,Eswatini,St Helena,Eswatini,Lagos,Cricsheet,1459388
+2024-11-24,Ivory Coast,Nigeria,Nigeria,Lagos,Cricsheet,1459387
+2024-11-25,Bahrain,Qatar,Qatar,Doha,Cricsheet,1457229
+2024-11-25,Bhutan,Thailand,Thailand,Doha,Cricsheet,1457231
+2024-11-25,Cambodia,Saudi Arabia,Saudi Arabia,Doha,Cricsheet,1457230
+2024-11-26,Bahrain,Cambodia,Bahrain,Doha,Cricsheet,1457233
+2024-11-26,Botswana,Ivory Coast,Botswana,Abuja,Cricsheet,1459382
+2024-11-26,Eswatini,Nigeria,Nigeria,Abuja,Cricsheet,1459381
+2024-11-26,Qatar,United Arab Emirates,United Arab Emirates,Doha,Cricsheet,1457234
+2024-11-26,Saudi Arabia,Thailand,Saudi Arabia,Doha,Cricsheet,1457232
+2024-11-26,Sierra Leone,St Helena,Sierra Leone,Abuja,Cricsheet,1459380
+2024-11-27,Botswana,St Helena,Botswana,Abuja,Cricsheet,1459384
+2024-11-27,Eswatini,Ivory Coast,Eswatini,Abuja,Cricsheet,1459385
+2024-11-27,Nigeria,Sierra Leone,Nigeria,Abuja,Cricsheet,1459383
+2024-11-28,Bahrain,United Arab Emirates,United Arab Emirates,Doha,Cricsheet,1459278
+2024-11-28,Bhutan,Cambodia,Cambodia,Doha,Cricsheet,1457235
+2024-11-28,Botswana,Nigeria,Nigeria,Abuja,Cricsheet,1459379
+2024-11-28,Eswatini,Sierra Leone,Sierra Leone,Abuja,Cricsheet,1459378
+2024-11-28,Ivory Coast,St Helena,St Helena,Abuja,Cricsheet,1459377
+2024-11-28,Qatar,Saudi Arabia,Qatar,Doha,Cricsheet,1457236
+2024-12-01,Pakistan,Zimbabwe,Pakistan,Bulawayo,Cricsheet,1444652
+2024-12-02,Argentina,Bermuda,Bermuda,Buenos Aires,Cricsheet,1462926
+2024-12-03,Pakistan,Zimbabwe,Pakistan,Bulawayo,Cricsheet,1444653
+2024-12-04,Botswana,Uganda,Uganda,Kigali City,Cricsheet,1462912
+2024-12-04,Nigeria,Rwanda,Nigeria,Kigali City,Cricsheet,1462916
+2024-12-05,Botswana,Nigeria,Nigeria,Kigali City,Cricsheet,1462919
+2024-12-05,Pakistan,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1444654
+2024-12-05,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1462921
+2024-12-06,Bahamas,Brazil,Bahamas,Buenos Aires,Cricsheet,1462878
+2024-12-06,Botswana,Rwanda,Rwanda,Kigali City,Cricsheet,1462924
+2024-12-06,Nigeria,Uganda,Uganda,Kigali City,Cricsheet,1462915
+2024-12-06,Panama,Suriname,Panama,Buenos Aires,Cricsheet,1462877
+2024-12-07,Argentina,Belize,Argentina,Buenos Aires,Cricsheet,1462881
+2024-12-07,Bermuda,Suriname,Bermuda,Buenos Aires,Cricsheet,1462882
+2024-12-07,Botswana,Nigeria,Botswana,Kigali City,Cricsheet,1462927
+2024-12-07,Brazil,Mexico,Mexico,Buenos Aires,Cricsheet,1462880
+2024-12-07,Cayman Islands,Panama,Cayman Islands,Buenos Aires,Cricsheet,1462883
+2024-12-07,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1462931
+2024-12-08,Argentina,Bahamas,Bahamas,Buenos Aires,Cricsheet,1462885
+2024-12-08,Belize,Cayman Islands,Cayman Islands,Buenos Aires,Cricsheet,1462887
+2024-12-08,Bermuda,Panama,Bermuda,Buenos Aires,Cricsheet,1462884
+2024-12-08,Botswana,Rwanda,Botswana,Kigali City,Cricsheet,1462914
+2024-12-08,Brazil,Suriname,Brazil,Buenos Aires,Cricsheet,1462886
+2024-12-08,Nigeria,Uganda,Uganda,Kigali City,Cricsheet,1462925
+2024-12-09,Botswana,Uganda,Uganda,Kigali City,Cricsheet,1462928
+2024-12-09,Nigeria,Rwanda,Rwanda,Kigali City,Cricsheet,1462922
+2024-12-10,Argentina,Panama,Argentina,Buenos Aires,Cricsheet,1462891
+2024-12-10,Bahamas,Belize,Bahamas,Buenos Aires,Cricsheet,1462889
+2024-12-10,Bermuda,Mexico,Bermuda,Buenos Aires,Cricsheet,1462890
+2024-12-10,Cayman Islands,Suriname,Suriname,Buenos Aires,Cricsheet,1462888
+2024-12-10,Pakistan,South Africa,South Africa,Durban,Cricsheet,1432211
+2024-12-11,Afghanistan,Zimbabwe,Zimbabwe,Harare,https://www.cricbuzz.com/cricket-series/9171/afghanistan-tour-of-zimbabwe-2024-25/matches,Cricbuzz-local-9171-2024-12-11
+2024-12-11,Argentina,Suriname,Argentina,Buenos Aires,Cricsheet,1462895
+2024-12-11,Bahamas,Panama,Bahamas,Buenos Aires,Cricsheet,1462893
+2024-12-11,Bermuda,Brazil,Bermuda,Buenos Aires,Cricsheet,1462894
+2024-12-11,Botswana,Rwanda,Rwanda,Kigali City,Cricsheet,1462918
+2024-12-11,Cayman Islands,Mexico,Cayman Islands,Buenos Aires,Cricsheet,1462892
+2024-12-11,Nigeria,Uganda,Uganda,Kigali City,Cricsheet,1462917
+2024-12-12,Bahamas,Cayman Islands,Cayman Islands,Buenos Aires,Cricsheet,1462898
+2024-12-12,Belize,Bermuda,Bermuda,Buenos Aires,Cricsheet,1462899
+2024-12-12,Botswana,Nigeria,Nigeria,Kigali City,Cricsheet,1462920
+2024-12-12,Brazil,Panama,Brazil,Buenos Aires,Cricsheet,1462896
+2024-12-12,Mexico,Suriname,Mexico,Buenos Aires,Cricsheet,1462897
+2024-12-12,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1462923
+2024-12-13,Afghanistan,Zimbabwe,Afghanistan,Harare,https://www.cricbuzz.com/cricket-series/9171/afghanistan-tour-of-zimbabwe-2024-25/matches,Cricbuzz-local-9171-2024-12-13
+2024-12-13,Bahrain,United Arab Emirates,United Arab Emirates,Dubai,Cricsheet,1463652
+2024-12-13,Botswana,Uganda,Uganda,Kigali City,Cricsheet,1462930
+2024-12-13,Kuwait,Saudi Arabia,Kuwait,Dubai,Cricsheet,1463653
+2024-12-13,Nigeria,Rwanda,Nigeria,Kigali City,Cricsheet,1462913
+2024-12-13,Pakistan,South Africa,South Africa,Centurion,Cricsheet,1432212
+2024-12-14,Afghanistan,Zimbabwe,Afghanistan,Harare,https://www.cricbuzz.com/cricket-series/9171/afghanistan-tour-of-zimbabwe-2024-25/matches,Cricbuzz-local-9171-2024-12-14
+2024-12-14,Argentina,Mexico,Argentina,Buenos Aires,Cricsheet,1462903
+2024-12-14,Bahamas,Suriname,Bahamas,Buenos Aires,Cricsheet,1462901
+2024-12-14,Bahrain,Kuwait,Bahrain,Dubai,Cricsheet,1463654
+2024-12-14,Belize,Panama,Belize,Buenos Aires,Cricsheet,1462902
+2024-12-14,Brazil,Cayman Islands,Cayman Islands,Buenos Aires,Cricsheet,1462900
+2024-12-14,Nigeria,Uganda,Uganda,Kigali City,Cricsheet,1462932
+2024-12-14,Oman,Qatar,Oman,Dubai,Cricsheet,1463655
+2024-12-15,Argentina,Cayman Islands,Cayman Islands,Buenos Aires,Cricsheet,1462905
+2024-12-15,Bahamas,Bermuda,Bermuda,Buenos Aires,Cricsheet,1462906
+2024-12-15,Bangladesh,West Indies,Bangladesh,Kingstown,Cricsheet,1433383
+2024-12-15,Belize,Brazil,Belize,Buenos Aires,Cricsheet,1462904
+2024-12-15,Mexico,Panama,Panama,Buenos Aires,Cricsheet,1462907
+2024-12-15,Oman,United Arab Emirates,United Arab Emirates,Dubai,Cricsheet,1463656
+2024-12-15,Qatar,Saudi Arabia,Saudi Arabia,Dubai,Cricsheet,1463657
+2024-12-16,Argentina,Brazil,Argentina,Buenos Aires,Cricsheet,1462911
+2024-12-16,Bahamas,Mexico,Bahamas,Buenos Aires,Cricsheet,1462909
+2024-12-16,Bahrain,Saudi Arabia,Bahrain,Dubai,Cricsheet,1463658
+2024-12-16,Belize,Suriname,Suriname,Buenos Aires,Cricsheet,1462910
+2024-12-16,Bermuda,Cayman Islands,Bermuda,Buenos Aires,Cricsheet,1462908
+2024-12-16,Kuwait,United Arab Emirates,United Arab Emirates,Dubai,Cricsheet,1463659
+2024-12-17,Bahrain,Oman,Oman,Dubai,Cricsheet,1463661
+2024-12-17,Bangladesh,West Indies,Bangladesh,Kingstown,Cricsheet,1433384
+2024-12-17,Kuwait,Qatar,Kuwait,Dubai,Cricsheet,1463660
+2024-12-18,Oman,Saudi Arabia,Saudi Arabia,Dubai,Cricsheet,1463662
+2024-12-18,Qatar,United Arab Emirates,United Arab Emirates,Dubai,Cricsheet,1463663
+2024-12-19,Bangladesh,West Indies,Bangladesh,Kingstown,Cricsheet,1433385
+2024-12-19,Saudi Arabia,United Arab Emirates,Saudi Arabia,Dubai,Cricsheet,1463664
+2024-12-20,Bahrain,Qatar,Qatar,Dubai,Cricsheet,1463665
+2024-12-20,Kuwait,Oman,Kuwait,Dubai,Cricsheet,1463666
+2024-12-21,Kuwait,United Arab Emirates,United Arab Emirates,Dubai,Cricsheet,1463667
+2024-12-28,New Zealand,Sri Lanka,New Zealand,Mount Maunganui,Cricsheet,1443543
+2024-12-30,New Zealand,Sri Lanka,New Zealand,Mount Maunganui,Cricsheet,1443544
+2025-01-02,New Zealand,Sri Lanka,Sri Lanka,Nelson,Cricsheet,1443545
+2025-01-22,England,India,India,Kolkata,Cricsheet,1439899
+2025-01-25,England,India,India,Chennai,Cricsheet,1439900
+2025-01-28,England,India,England,Rajkot,Cricsheet,1439901
+2025-01-31,England,India,India,Pune,Cricsheet,1439902
+2025-02-02,England,India,India,Mumbai,Cricsheet,1439903
+2025-02-03,Austria,Malta,Austria,Marsa,Cricsheet,1470187
+2025-02-03,Hungary,Malta,Hungary,Marsa,Cricsheet,1470186
+2025-02-04,Austria,Hungary,Austria,Marsa,Cricsheet,1470188
+2025-02-04,Hungary,Malta,Hungary,Marsa,Cricsheet,1470189
+2025-02-05,Austria,Hungary,Hungary,Marsa,Cricsheet,1470191
+2025-02-05,Austria,Malta,Austria,Marsa,Cricsheet,1470190
+2025-02-19,Bahrain,Indonesia,Bahrain,Bali,Cricsheet,1471822
+2025-02-20,Bahrain,Indonesia,Bahrain,Bali,Cricsheet,1471823
+2025-02-20,Oman,United States of America,United States of America,Al Amarat,Cricsheet,1473145
+2025-02-21,Oman,United States of America,United States of America,Al Amarat,Cricsheet,1473146
+2025-02-22,Bahrain,Indonesia,Indonesia,Bali,Cricsheet,1471824
+2025-02-23,Bahrain,Indonesia,Bahrain,Bali,Cricsheet,1471825
+2025-02-23,Ireland,Zimbabwe,Zimbabwe,Harare,Cricsheet,1467705
+2025-02-23,Oman,United States of America,United States of America,Al Amarat,Cricsheet,1473147
+2025-02-24,Bahrain,Indonesia,Bahrain,Bali,Cricsheet,1471826
+2025-02-28,Bahrain,Singapore,Bahrain,Singapore,Cricsheet,1474260
+2025-03-01,Bahrain,Singapore,Bahrain,Singapore,Cricsheet,1474261
+2025-03-02,Bahrain,Singapore,Bahrain,Singapore,Cricsheet,1474262
+2025-03-10,Bahrain,Malaysia,Bahrain,Kuala Lumpur,Cricsheet,1475525
+2025-03-11,Bahrain,Hong Kong,Bahrain,Kuala Lumpur,Cricsheet,1475526
+2025-03-12,Hong Kong,Malaysia,Hong Kong,Kuala Lumpur,Cricsheet,1475527
+2025-03-13,Bahrain,Malaysia,Bahrain,Kuala Lumpur,Cricsheet,1475528
+2025-03-14,Bahrain,Hong Kong,Hong Kong,Kuala Lumpur,Cricsheet,1475529
+2025-03-15,Hong Kong,Malaysia,Hong Kong,Kuala Lumpur,Cricsheet,1475530
+2025-03-16,New Zealand,Pakistan,New Zealand,Christchurch,Cricsheet,1443549
+2025-03-17,Bahrain,Hong Kong,Bahrain,Kuala Lumpur,Cricsheet,1475531
+2025-03-18,New Zealand,Pakistan,New Zealand,Dunedin,Cricsheet,1443550
+2025-03-19,Canada,Namibia,Namibia,Windhoek,Cricsheet,1476795
+2025-03-21,New Zealand,Pakistan,Pakistan,Auckland,Cricsheet,1443551
+2025-03-22,Canada,Namibia,Namibia,Windhoek,Cricsheet,1476797
+2025-03-23,Canada,Namibia,Namibia,Windhoek,Cricsheet,1476798
+2025-03-23,New Zealand,Pakistan,New Zealand,Mount Maunganui,Cricsheet,1443552
+2025-03-26,New Zealand,Pakistan,New Zealand,Wellington,Cricsheet,1443553
+2025-04-07,Norway,Portugal,Norway,Albergaria,Cricsheet,1478228
+2025-04-08,Norway,Portugal,Portugal,Albergaria,Cricsheet,1478229
+2025-04-09,Hong Kong,Kuwait,Kuwait,Mong Kok,Cricsheet,1479321
+2025-04-09,Nepal,Qatar,Nepal,Mong Kok,Cricsheet,1479320
+2025-04-09,Norway,Portugal,Portugal,Albergaria,Cricsheet,1478230
+2025-04-10,Hong Kong,Qatar,Hong Kong,Mong Kok,Cricsheet,1479323
+2025-04-10,Kuwait,Nepal,Nepal,Mong Kok,Cricsheet,1479322
+2025-04-12,Kuwait,Qatar,Kuwait,Mong Kok,Cricsheet,1479324
+2025-04-13,Hong Kong,Qatar,Hong Kong,Mong Kok,Cricsheet,1479326
+2025-04-13,Kuwait,Nepal,Kuwait,Mong Kok,Cricsheet,1479327
+2025-04-17,Costa Rica,Mexico,Mexico,Panama City,Cricsheet,1481295
+2025-04-17,Panama,Turks and Caicos Island,Panama,Panama City,Cricsheet,1481296
+2025-04-18,Costa Rica,Panama,Panama,Panama City,Cricsheet,1481297
+2025-04-18,Mexico,Turks and Caicos Island,Mexico,Panama City,Cricsheet,1481298
+2025-04-19,Bermuda,Canada,Canada,George Town,Cricsheet,1481304
+2025-04-19,Cayman Islands,United States of America,United States of America,George Town,Cricsheet,1481303
+2025-04-19,Costa Rica,Turks and Caicos Island,Turks and Caicos Island,Panama City,Cricsheet,1481299
+2025-04-19,Mexico,Panama,Panama,Panama City,Cricsheet,1481300
+2025-04-20,Bahamas,United States of America,United States of America,George Town,Cricsheet,1481305
+2025-04-20,Bermuda,Cayman Islands,Bermuda,George Town,Cricsheet,1481306
+2025-04-20,Costa Rica,Turks and Caicos Island,Costa Rica,Panama City,Cricsheet,1481301
+2025-04-21,Bahamas,Canada,Canada,George Town,Cricsheet,1481307
+2025-04-21,Bermuda,United States of America,United States of America,George Town,Cricsheet,1481308
+2025-04-23,Bahamas,Bermuda,Bermuda,George Town,Cricsheet,1481310
+2025-04-23,Canada,Cayman Islands,Canada,George Town,Cricsheet,1481309
+2025-04-24,Bahamas,Cayman Islands,Cayman Islands,George Town,Cricsheet,1481311
+2025-04-24,Canada,United States of America,Canada,George Town,Cricsheet,1481312
+2025-04-24,Malaysia,Singapore,Malaysia,Kuala Lumpur,Cricsheet,1482089
+2025-04-24,Saudi Arabia,Thailand,Saudi Arabia,Kuala Lumpur,Cricsheet,1482088
+2025-04-25,Malaysia,Thailand,Malaysia,Kuala Lumpur,Cricsheet,1482090
+2025-04-25,Saudi Arabia,Singapore,Saudi Arabia,Kuala Lumpur,Cricsheet,1482091
+2025-04-26,Bermuda,United States of America,United States of America,George Town,Cricsheet,1481314
+2025-04-26,Canada,Cayman Islands,Canada,George Town,Cricsheet,1481313
+2025-04-26,Malaysia,Saudi Arabia,Malaysia,Kuala Lumpur,Cricsheet,1482092
+2025-04-26,Singapore,Thailand,Singapore,Kuala Lumpur,Cricsheet,1482093
+2025-04-27,Canada,United States of America,United States of America,George Town,Cricsheet,1481315
+2025-04-28,Saudi Arabia,Thailand,Saudi Arabia,Kuala Lumpur,Cricsheet,1482094
+2025-04-29,Malaysia,Thailand,Malaysia,Kuala Lumpur,Cricsheet,1482096
+2025-04-29,Saudi Arabia,Singapore,Saudi Arabia,Kuala Lumpur,Cricsheet,1482097
+2025-04-30,Malaysia,Saudi Arabia,Saudi Arabia,Kuala Lumpur,Cricsheet,1482098
+2025-05-02,Malaysia,Saudi Arabia,Malaysia,Kuala Lumpur,Cricsheet,1482101
+2025-05-02,Singapore,Thailand,Singapore,Kuala Lumpur,Cricsheet,1482100
+2025-05-06,Estonia,Malta,Malta,Marsa,Cricsheet,1482828
+2025-05-06,Estonia,Malta,Estonia,Marsa,Cricsheet,1482829
+2025-05-07,Cook Islands,Thailand,Cook Islands,Sano,Cricsheet,1482819
+2025-05-07,Estonia,Malta,Malta,Marsa,Cricsheet,1482830
+2025-05-08,Japan,Thailand,Japan,Sano,Cricsheet,1482820
+2025-05-09,Cook Islands,Japan,Japan,Sano,Cricsheet,1482822
+2025-05-09,Cook Islands,Thailand,Thailand,Sano,Cricsheet,1482821
+2025-05-11,Japan,Thailand,Thailand,Sano,Cricsheet,1482825
+2025-05-13,Cook Islands,Japan,Japan,Sano,Cricsheet,1482826
+2025-05-14,Cook Islands,Japan,Japan,Sano,Cricsheet,1482827
+2025-05-17,Austria,Slovenia,Austria,Latschach,Cricsheet,1486225
+2025-05-17,Bangladesh,United Arab Emirates,Bangladesh,Sharjah,Cricsheet,1484051
+2025-05-18,Austria,Slovenia,Austria,Graz,Cricsheet,1486227
+2025-05-18,Austria,Slovenia,Austria,Graz,Cricsheet,1486228
+2025-05-19,Bangladesh,United Arab Emirates,United Arab Emirates,Sharjah,Cricsheet,1484052
+2025-05-21,Bangladesh,United Arab Emirates,United Arab Emirates,Sharjah,Cricsheet,1486582
+2025-05-28,Bangladesh,Pakistan,Pakistan,Lahore,Cricsheet,1483785
+2025-05-30,Austria,Switzerland,Austria,Latschach,Cricsheet,1483788
+2025-05-30,Bangladesh,Pakistan,Pakistan,Lahore,Cricsheet,1483786
+2025-05-30,Belgium,Malta,Belgium,Zemst,Cricsheet,1485346
+2025-05-30,Belgium,Portugal,Portugal,Zemst,Cricsheet,1485343
+2025-05-30,Malta,Portugal,Portugal,Zemst,Cricsheet,1485345
+2025-05-31,Austria,Switzerland,Austria,Latschach,Cricsheet,1483789
+2025-05-31,Austria,Switzerland,Switzerland,Latschach,Cricsheet,1486784
+2025-05-31,Belgium,Malta,Belgium,Zemst,Cricsheet,1485348
+2025-05-31,Belgium,Portugal,Portugal,Zemst,Cricsheet,1485344
+2025-05-31,Malta,Portugal,Portugal,Zemst,Cricsheet,1485347
+2025-06-01,Austria,Switzerland,Austria,Latschach,Cricsheet,1486785
+2025-06-01,Bangladesh,Pakistan,Pakistan,Lahore,Cricsheet,1483787
+2025-06-01,Belgium,Portugal,Belgium,Zemst,Cricsheet,1486224
+2025-06-06,England,West Indies,England,Chester-le-Street,Cricsheet,1448346
+2025-06-06,Guernsey,Jersey,Guernsey,St Saviour,Cricsheet,1487813
+2025-06-07,Guernsey,Jersey,Jersey,St Saviour,Cricsheet,1487814
+2025-06-07,Guernsey,Jersey,Jersey,St Saviour,Cricsheet,1487815
+2025-06-07,Serbia,Slovenia,Serbia,Belgrade,Cricsheet,1486790
+2025-06-08,Austria,Czech Republic,Austria,Prague,Cricsheet,1483731
+2025-06-08,Czech Republic,Norway,Norway,Prague,Cricsheet,1483732
+2025-06-08,England,West Indies,England,Bristol,Cricsheet,1448347
+2025-06-08,Serbia,Slovenia,Serbia,Belgrade,Cricsheet,1486791
+2025-06-09,Austria,Czech Republic,Austria,Prague,Cricsheet,1483734
+2025-06-09,Austria,Norway,Norway,Prague,Cricsheet,1483733
+2025-06-10,Austria,Norway,Austria,Prague,Cricsheet,1483736
+2025-06-10,Czech Republic,Norway,Norway,Prague,Cricsheet,1483735
+2025-06-10,England,West Indies,England,Southampton,Cricsheet,1448348
+2025-06-11,Cambodia,Indonesia,Cambodia,Bali,Cricsheet,1488319
+2025-06-12,Bahamas,Canada,Canada,King City,Cricsheet,1489581
+2025-06-12,Bermuda,Cayman Islands,Bermuda,King City,Cricsheet,1489582
+2025-06-12,Cambodia,Indonesia,Cambodia,Bali,Cricsheet,1488320
+2025-06-12,Cambodia,Indonesia,Cambodia,Bali,Cricsheet,1488321
+2025-06-13,Bahamas,Bermuda,Bermuda,King City,Cricsheet,1489584
+2025-06-13,Canada,Cayman Islands,Canada,King City,Cricsheet,1489585
+2025-06-13,Denmark,Finland,Denmark,Ishoj,Cricsheet,1488338
+2025-06-14,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1488322
+2025-06-14,Denmark,Norway,Norway,Koge,Cricsheet,1488341
+2025-06-14,Denmark,Sweden,Denmark,Koge,Cricsheet,1488340
+2025-06-14,Finland,Norway,Finland,Ishoj,Cricsheet,1488339
+2025-06-14,Finland,Sweden,Sweden,Ishoj,Cricsheet,1488342
+2025-06-15,Bahamas,Cayman Islands,Cayman Islands,King City,Cricsheet,1488327
+2025-06-15,Bermuda,Canada,Canada,King City,Cricsheet,1488326
+2025-06-15,Cambodia,Indonesia,Cambodia,Bali,Cricsheet,1488324
+2025-06-15,Cambodia,Indonesia,Cambodia,Bali,Cricsheet,1488325
+2025-06-15,Finland,Norway,Finland,Ishoj,Cricsheet,1488344
+2025-06-15,Ireland,West Indies,West Indies,Bready,Cricsheet,1472516
+2025-06-15,Netherlands,Scotland,Scotland,Glasgow,Cricsheet,1485938
+2025-06-15,Norway,Sweden,Norway,Ishoj,Cricsheet,1488343
+2025-06-16,Bahamas,Bermuda,Bermuda,King City,Cricsheet,1488329
+2025-06-16,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1490239
+2025-06-16,Canada,Cayman Islands,Canada,King City,Cricsheet,1488328
+2025-06-16,Nepal,Netherlands,Netherlands,Glasgow,Cricsheet,1485939
+2025-06-17,Nepal,Scotland,Nepal,Glasgow,Cricsheet,1485940
+2025-06-18,Bahamas,Canada,Canada,King City,Cricsheet,1488331
+2025-06-18,Bermuda,Cayman Islands,Bermuda,King City,Cricsheet,1488330
+2025-06-18,Netherlands,Scotland,Netherlands,Glasgow,Cricsheet,1485942
+2025-06-19,Bahamas,Bermuda,Bermuda,King City,Cricsheet,1488332
+2025-06-19,Canada,Cayman Islands,Canada,King City,Cricsheet,1488333
+2025-06-19,Nepal,Netherlands,Nepal,Glasgow,Cricsheet,1485941
+2025-06-20,Nepal,Scotland,Scotland,Glasgow,Cricsheet,1485943
+2025-06-21,Bahamas,Canada,Canada,King City,Cricsheet,1488334
+2025-06-21,Bermuda,Cayman Islands,Cayman Islands,King City,Cricsheet,1488335
+2025-06-21,Hungary,Slovenia,Hungary,Szodliget,Cricsheet,1486786
+2025-06-21,Hungary,Slovenia,Hungary,Szodliget,Cricsheet,1486787
+2025-06-21,Luxembourg,Switzerland,Switzerland,Walferdange,Cricsheet,1487631
+2025-06-21,Luxembourg,Switzerland,Switzerland,Walferdange,Cricsheet,1487632
+2025-06-22,Bahamas,Cayman Islands,Cayman Islands,King City,Cricsheet,1488336
+2025-06-22,Hungary,Slovenia,Hungary,Szodliget,Cricsheet,1486788
+2025-06-22,Luxembourg,Switzerland,Luxembourg,Walferdange,Cricsheet,1487633
+2025-06-26,Belgium,Malta,Belgium,Ilfov County,Cricsheet,1490884
+2025-06-26,France,Malta,Malta,Ilfov County,Cricsheet,1490882
+2025-06-27,Austria,Hungary,Austria,Ilfov County,Cricsheet,1490885
+2025-06-27,Belgium,France,Belgium,Ilfov County,Cricsheet,1490886
+2025-06-27,Hungary,Romania,Romania,Ilfov County,Cricsheet,1490887
+2025-06-28,Austria,Belgium,Austria,Ilfov County,Cricsheet,1490888
+2025-06-28,Malta,Romania,Malta,Ilfov County,Cricsheet,1490889
+2025-06-29,France,Hungary,Hungary,Ilfov County,Cricsheet,1490890
+2025-07-05,Germany,Malawi,Germany,Blantyre,Cricsheet,1492880
+2025-07-05,Guernsey,Italy,Italy,The Hague,Cricsheet,1490472
+2025-07-05,Jersey,Netherlands,Netherlands,The Hague,Cricsheet,1490471
+2025-07-06,Bahrain,Germany,Bahrain,Blantyre,Cricsheet,1492881
+2025-07-06,Indonesia,Philippines,Philippines,Bali,Cricsheet,1490870
+2025-07-07,Bahrain,Malawi,Bahrain,Blantyre,Cricsheet,1492884
+2025-07-07,Germany,Tanzania,Germany,Blantyre,Cricsheet,1492883
+2025-07-07,Indonesia,Philippines,Indonesia,Bali,Cricsheet,1490872
+2025-07-07,Philippines,South Korea,Philippines,Bali,Cricsheet,1490871
+2025-07-08,Bahrain,Tanzania,Tanzania,Blantyre,Cricsheet,1492879
+2025-07-08,Guernsey,Jersey,Jersey,The Hague,Cricsheet,1490475
+2025-07-08,Indonesia,South Korea,Indonesia,Bali,Cricsheet,1490873
+2025-07-08,Netherlands,Scotland,Scotland,The Hague,Cricsheet,1490476
+2025-07-09,Guernsey,Netherlands,Netherlands,The Hague,Cricsheet,1490478
+2025-07-09,Indonesia,South Korea,Indonesia,Bali,Cricsheet,1490875
+2025-07-09,Italy,Scotland,Italy,The Hague,Cricsheet,1490477
+2025-07-09,Philippines,South Korea,South Korea,Bali,Cricsheet,1490874
+2025-07-10,Bahrain,Tanzania,Bahrain,Blantyre,Cricsheet,1492887
+2025-07-10,Bangladesh,Sri Lanka,Sri Lanka,Kandy,Cricsheet,1485508
+2025-07-10,Bulgaria,Gibraltar,Gibraltar,Sofia,Cricsheet,1491604
+2025-07-10,Bulgaria,Turkey,Bulgaria,Sofia,Cricsheet,1491605
+2025-07-10,Germany,Malawi,Malawi,Blantyre,Cricsheet,1492888
+2025-07-10,Indonesia,Philippines,Philippines,Bali,Cricsheet,1490876
+2025-07-10,Philippines,South Korea,Philippines,Bali,Cricsheet,1490877
+2025-07-11,Bulgaria,Gibraltar,Bulgaria,Sofia,Cricsheet,1491607
+2025-07-11,Gibraltar,Turkey,Gibraltar,Sofia,Cricsheet,1491606
+2025-07-11,Italy,Netherlands,Netherlands,The Hague,Cricsheet,1490480
+2025-07-11,Jersey,Scotland,Jersey,The Hague,Cricsheet,1490479
+2025-07-12,Bahrain,Malawi,Bahrain,Blantyre,Cricsheet,1492889
+2025-07-12,Bulgaria,Turkey,Turkey,Sofia,Cricsheet,1491608
+2025-07-12,Germany,Tanzania,Tanzania,Blantyre,Cricsheet,1492890
+2025-07-12,Gibraltar,Turkey,Gibraltar,Sofia,Cricsheet,1491609
+2025-07-12,Indonesia,South Korea,South Korea,Bali,Cricsheet,1490878
+2025-07-12,Philippines,South Korea,Philippines,Bali,Cricsheet,1490879
+2025-07-13,Bahrain,Tanzania,Tanzania,Blantyre,Cricsheet,1492892
+2025-07-13,Bangladesh,Sri Lanka,Bangladesh,Dambulla,Cricsheet,1485509
+2025-07-13,Bulgaria,Gibraltar,Bulgaria,Sofia,Cricsheet,1491610
+2025-07-13,Germany,Malawi,Germany,Blantyre,Cricsheet,1492891
+2025-07-13,Indonesia,Philippines,Philippines,Bali,Cricsheet,1490880
+2025-07-13,Indonesia,South Korea,Indonesia,Bali,Cricsheet,1490881
+2025-07-14,South Africa,Zimbabwe,South Africa,Harare,Cricsheet,1478865
+2025-07-16,Bangladesh,Sri Lanka,Bangladesh,Colombo,Cricsheet,1485510
+2025-07-16,New Zealand,South Africa,New Zealand,Harare,Cricsheet,1478866
+2025-07-17,Kenya,Nigeria,Kenya,Entebbe,Cricsheet,1494115
+2025-07-18,Bahrain,Rwanda,Bahrain,Kigali City,Cricsheet,1495453
+2025-07-18,Hong Kong,Malaysia,Malaysia,Singapore,Cricsheet,1494090
+2025-07-18,New Zealand,Zimbabwe,New Zealand,Harare,Cricsheet,1478867
+2025-07-18,Nigeria,Uganda,Uganda,Entebbe,Cricsheet,1494116
+2025-07-18,Samoa,Singapore,Singapore,Singapore,Cricsheet,1494091
+2025-07-19,Bahrain,Malawi,Bahrain,Kigali City,Cricsheet,1495454
+2025-07-19,Hong Kong,Samoa,Hong Kong,Singapore,Cricsheet,1494093
+2025-07-19,Malawi,Rwanda,Rwanda,Kigali City,Cricsheet,1495455
+2025-07-19,Malaysia,Singapore,Malaysia,Singapore,Cricsheet,1494092
+2025-07-19,Qatar,Saudi Arabia,Saudi Arabia,Doha,Cricsheet,1494766
+2025-07-19,Uganda,United Arab Emirates,Uganda,Entebbe,Cricsheet,1494108
+2025-07-20,Australia,West Indies,Australia,Kingston,Cricsheet,1472520
+2025-07-20,Bahrain,Malawi,Bahrain,Kigali City,Cricsheet,1495456
+2025-07-20,Bahrain,Rwanda,Bahrain,Kigali City,Cricsheet,1495457
+2025-07-20,Bangladesh,Pakistan,Bangladesh,Dhaka,Cricsheet,1491903
+2025-07-20,Hong Kong,Singapore,Hong Kong,Singapore,Cricsheet,1494094
+2025-07-20,Malaysia,Samoa,Malaysia,Singapore,Cricsheet,1494095
+2025-07-20,South Africa,Zimbabwe,South Africa,Harare,Cricsheet,1478868
+2025-07-21,Kenya,Uganda,Uganda,Entebbe,Cricsheet,1494103
+2025-07-21,Nigeria,United Arab Emirates,United Arab Emirates,Entebbe,Cricsheet,1494118
+2025-07-21,Qatar,Saudi Arabia,Qatar,Doha,Cricsheet,1494767
+2025-07-22,Australia,West Indies,Australia,Kingston,Cricsheet,1472521
+2025-07-22,Bahrain,Rwanda,Bahrain,Kigali City,Cricsheet,1495459
+2025-07-22,Bangladesh,Pakistan,Bangladesh,Dhaka,Cricsheet,1491904
+2025-07-22,Hong Kong,Malaysia,Malaysia,Singapore,Cricsheet,1494096
+2025-07-22,Malawi,Rwanda,Rwanda,Kigali City,Cricsheet,1495458
+2025-07-22,New Zealand,South Africa,New Zealand,Harare,Cricsheet,1478869
+2025-07-22,Nigeria,Uganda,Uganda,Entebbe,Cricsheet,1494583
+2025-07-22,Qatar,Saudi Arabia,Qatar,Doha,Cricsheet,1494768
+2025-07-22,Samoa,Singapore,Singapore,Singapore,Cricsheet,1494097
+2025-07-23,Bahrain,Malawi,Bahrain,Kigali City,Cricsheet,1495461
+2025-07-23,Hong Kong,Samoa,Hong Kong,Singapore,Cricsheet,1494098
+2025-07-23,Kenya,United Arab Emirates,United Arab Emirates,Entebbe,Cricsheet,1494110
+2025-07-23,Malawi,Rwanda,Malawi,Kigali City,Cricsheet,1495460
+2025-07-23,Malaysia,Singapore,Malaysia,Singapore,Cricsheet,1494099
+2025-07-23,Qatar,Saudi Arabia,Saudi Arabia,Doha,Cricsheet,1494769
+2025-07-24,Bangladesh,Pakistan,Pakistan,Dhaka,Cricsheet,1491905
+2025-07-24,Hong Kong,Singapore,Hong Kong,Singapore,Cricsheet,1494101
+2025-07-24,Malaysia,Samoa,Malaysia,Singapore,Cricsheet,1494100
+2025-07-24,New Zealand,Zimbabwe,New Zealand,Harare,Cricsheet,1478870
+2025-07-25,Australia,West Indies,Australia,Basseterre,Cricsheet,1472522
+2025-07-25,Austria,Romania,Austria,Szodliget,Cricsheet,1495654
+2025-07-25,Bahrain,Malawi,Bahrain,Kigali City,Cricsheet,1495463
+2025-07-25,Bahrain,Rwanda,Bahrain,Kigali City,Cricsheet,1495462
+2025-07-25,Hungary,Luxembourg,Hungary,Szodliget,Cricsheet,1495656
+2025-07-25,Hungary,Romania,Romania,Szodliget,Cricsheet,1495655
+2025-07-25,Kenya,Uganda,Uganda,Entebbe,Cricsheet,1494114
+2025-07-26,Australia,West Indies,Australia,Basseterre,Cricsheet,1472523
+2025-07-26,Austria,Hungary,Austria,Szodliget,Cricsheet,1495658
+2025-07-26,Austria,Luxembourg,Austria,Szodliget,Cricsheet,1495659
+2025-07-26,Estonia,Finland,Estonia,Tallinn,Cricsheet,1494771
+2025-07-26,Hong Kong,Malaysia,Malaysia,Singapore,Cricsheet,1494102
+2025-07-26,Luxembourg,Romania,Romania,Szodliget,Cricsheet,1495657
+2025-07-26,Malawi,Rwanda,Malawi,Kigali City,Cricsheet,1495464
+2025-07-26,New Zealand,South Africa,New Zealand,Harare,Cricsheet,1478871
+2025-07-26,Nigeria,United Arab Emirates,United Arab Emirates,Entebbe,Cricsheet,1494113
+2025-07-27,Bahrain,Malawi,Bahrain,Kigali City,Cricsheet,1495465
+2025-07-27,Estonia,Finland,Finland,Tallinn,Cricsheet,1494772
+2025-07-27,Hungary,Luxembourg,Hungary,Szodliget,Cricsheet,1495660
+2025-07-27,Kenya,Nigeria,Kenya,Entebbe,Cricsheet,1494584
+2025-07-27,Uganda,United Arab Emirates,Uganda,Entebbe,Cricsheet,1494111
+2025-07-28,Australia,West Indies,Australia,Basseterre,Cricsheet,1472524
+2025-07-31,Pakistan,West Indies,Pakistan,Lauderhill,Cricsheet,1472525
+2025-08-02,Estonia,Switzerland,Switzerland,Tallinn,Cricsheet,1494773
+2025-08-02,Pakistan,West Indies,West Indies,Lauderhill,Cricsheet,1472526
+2025-08-03,Estonia,Switzerland,Switzerland,Tallinn,Cricsheet,1494774
+2025-08-03,Estonia,Switzerland,Switzerland,Tallinn,Cricsheet,1494775
+2025-08-03,Pakistan,West Indies,Pakistan,Lauderhill,Cricsheet,1472527
+2025-08-07,Croatia,Cyprus,Cyprus,Zagreb,Cricsheet,1496828
+2025-08-07,Croatia,Cyprus,Cyprus,Zagreb,Cricsheet,1496829
+2025-08-08,Austria,Sweden,Austria,Stockholm,Cricsheet,1496821
+2025-08-08,Croatia,Cyprus,Cyprus,Zagreb,Cricsheet,1496830
+2025-08-08,Croatia,Cyprus,Cyprus,Zagreb,Cricsheet,1496831
+2025-08-08,France,Norway,Norway,Stockholm,Cricsheet,1496822
+2025-08-09,Austria,France,Austria,Stockholm,Cricsheet,1496824
+2025-08-09,Norway,Sweden,Norway,Stockholm,Cricsheet,1496823
+2025-08-10,Australia,South Africa,Australia,Darwin,Cricsheet,1478898
+2025-08-10,Austria,Norway,Austria,Stockholm,Cricsheet,1496826
+2025-08-10,France,Sweden,France,Stockholm,Cricsheet,1496825
+2025-08-12,Australia,South Africa,South Africa,Darwin,Cricsheet,1478899
+2025-08-14,Guernsey,Papua New Guinea,Papua New Guinea,Castel,Cricsheet,1498689
+2025-08-16,Australia,South Africa,Australia,Cairns,Cricsheet,1478900
+2025-08-17,Hungary,Norway,Norway,Oslo,Cricsheet,1498192
+2025-08-17,Hungary,Sweden,Sweden,Oslo,Cricsheet,1498191
+2025-08-17,Norway,Sweden,Norway,Oslo,Cricsheet,1496827
+2025-08-21,Czech Republic,Romania,Czech Republic,Ilfov County,Cricsheet,1499011
+2025-08-21,Czech Republic,Romania,Romania,Ilfov County,Cricsheet,1499012
+2025-08-22,Czech Republic,Romania,Romania,Ilfov County,Cricsheet,1499013
+2025-08-22,Czech Republic,Romania,Czech Republic,Ilfov County,Cricsheet,1499014
+2025-08-23,Austria,Belgium,Austria,Latschach,Cricsheet,1498696
+2025-08-23,Austria,Belgium,Austria,Latschach,Cricsheet,1498697
+2025-08-24,Austria,Belgium,Austria,Latschach,Cricsheet,1498698
+2025-08-24,Austria,Belgium,Austria,Latschach,Cricsheet,1498699
+2025-08-29,Afghanistan,Pakistan,Pakistan,Sharjah,https://www.cricbuzz.com/cricket-series/10642/united-arab-emirates-t20i-tri-series-2025/matches,Cricbuzz-local-10642-2025-08-29
+2025-08-30,Bangladesh,Netherlands,Bangladesh,Sylhet,Cricsheet,1498662
+2025-08-30,Pakistan,United Arab Emirates,Pakistan,Sharjah,Cricsheet,1497874
+2025-09-01,Afghanistan,United Arab Emirates,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/10642/united-arab-emirates-t20i-tri-series-2025/matches,Cricbuzz-local-10642-2025-09-01
+2025-09-01,Bangladesh,Netherlands,Bangladesh,Sylhet,Cricsheet,1498663
+2025-09-02,Afghanistan,Pakistan,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/10642/united-arab-emirates-t20i-tri-series-2025/matches,Cricbuzz-local-10642-2025-09-02
+2025-09-03,Sri Lanka,Zimbabwe,Sri Lanka,Harare,Cricsheet,1492823
+2025-09-04,Pakistan,United Arab Emirates,Pakistan,Sharjah,Cricsheet,1497877
+2025-09-05,Afghanistan,United Arab Emirates,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/10642/united-arab-emirates-t20i-tri-series-2025/matches,Cricbuzz-local-10642-2025-09-05
+2025-09-06,Sri Lanka,Zimbabwe,Zimbabwe,Harare,Cricsheet,1492824
+2025-09-07,Afghanistan,Pakistan,Pakistan,Sharjah,https://www.cricbuzz.com/cricket-series/10642/united-arab-emirates-t20i-tri-series-2025/matches,Cricbuzz-local-10642-2025-09-07
+2025-09-07,Sri Lanka,Zimbabwe,Sri Lanka,Harare,Cricsheet,1492825
+2025-09-09,Afghanistan,Hong Kong,Afghanistan,Abu Dhabi,https://www.cricbuzz.com/cricket-series/10587/asia-cup-2025/matches,Cricbuzz-local-10587-2025-09-09
+2025-09-10,England,South Africa,South Africa,Cardiff,Cricsheet,1448357
+2025-09-10,India,United Arab Emirates,India,Dubai,Cricsheet,1496921
+2025-09-11,Bangladesh,Hong Kong,Bangladesh,Abu Dhabi,Cricsheet,1496922
+2025-09-12,England,South Africa,England,Manchester,Cricsheet,1448358
+2025-09-12,Eswatini,Mozambique,Eswatini,Malkerns,Cricsheet,1501502
+2025-09-12,Eswatini,Mozambique,Eswatini,Malkerns,Cricsheet,1501503
+2025-09-12,Oman,Pakistan,Pakistan,Dubai,Cricsheet,1496923
+2025-09-13,Bangladesh,Sri Lanka,Sri Lanka,Abu Dhabi,Cricsheet,1496924
+2025-09-13,Eswatini,Mozambique,Eswatini,Malkerns,Cricsheet,1501504
+2025-09-13,Eswatini,Mozambique,Eswatini,Malkerns,Cricsheet,1501505
+2025-09-14,India,Pakistan,India,Dubai,Cricsheet,1496925
+2025-09-15,Hong Kong,Sri Lanka,Sri Lanka,Dubai,Cricsheet,1496927
+2025-09-15,Namibia,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1502164
+2025-09-15,Oman,United Arab Emirates,United Arab Emirates,Abu Dhabi,Cricsheet,1496926
+2025-09-16,Afghanistan,Bangladesh,Bangladesh,Abu Dhabi,https://www.cricbuzz.com/live-cricket-scorecard/130085/Match,Cricbuzz-130085
+2025-09-16,Namibia,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1502165
+2025-09-17,England,Ireland,England,Dublin,Cricsheet,1448360
+2025-09-17,Pakistan,United Arab Emirates,Pakistan,Dubai,Cricsheet,1496929
+2025-09-18,Afghanistan,Sri Lanka,Sri Lanka,Abu Dhabi,https://www.cricbuzz.com/live-cricket-scorecard/130102/sl-vs-afg-11th-match-group-b-asia-cup-2025,Cricbuzz-130102
+2025-09-18,Namibia,Zimbabwe,Namibia,Bulawayo,Cricsheet,1502166
+2025-09-19,India,Oman,India,Abu Dhabi,Cricsheet,1496931
+2025-09-20,Bangladesh,Sri Lanka,Bangladesh,Dubai,Cricsheet,1496932
+2025-09-21,England,Ireland,England,Dublin,Cricsheet,1448362
+2025-09-21,India,Pakistan,India,Dubai,Cricsheet,1496933
+2025-09-23,Pakistan,Sri Lanka,Pakistan,Abu Dhabi,Cricsheet,1496934
+2025-09-24,Bangladesh,India,India,Dubai,Cricsheet,1496935
+2025-09-25,Bangladesh,Pakistan,Pakistan,Dubai,Cricsheet,1496936
+2025-09-26,Botswana,Tanzania,Tanzania,Harare,Cricsheet,1502746
+2025-09-26,India,Sri Lanka,India,Dubai,Cricsheet,1496937
+2025-09-26,Kenya,Namibia,Namibia,Harare,Cricsheet,1502743
+2025-09-26,Malawi,Nigeria,Nigeria,Harare,Cricsheet,1502744
+2025-09-26,Uganda,Zimbabwe,Zimbabwe,Harare,Cricsheet,1502745
+2025-09-27,Nepal,West Indies,Nepal,Sharjah,Cricsheet,1489968
+2025-09-28,Botswana,Zimbabwe,Zimbabwe,Harare,Cricsheet,1502749
+2025-09-28,India,Pakistan,India,Dubai,Cricsheet,1496938
+2025-09-28,Kenya,Malawi,Malawi,Harare,Cricsheet,1502750
+2025-09-28,Namibia,Nigeria,Namibia,Harare,Cricsheet,1502747
+2025-09-28,Tanzania,Uganda,Tanzania,Harare,Cricsheet,1502748
+2025-09-29,Kuwait,Oman,Oman,Al Amarat,Cricsheet,1504941
+2025-09-29,Nepal,West Indies,Nepal,Sharjah,Cricsheet,1489969
+2025-09-30,Botswana,Uganda,Uganda,Harare,Cricsheet,1502752
+2025-09-30,Kenya,Nigeria,Kenya,Harare,Cricsheet,1502754
+2025-09-30,Malawi,Namibia,Namibia,Harare,Cricsheet,1502753
+2025-09-30,Nepal,West Indies,West Indies,Sharjah,Cricsheet,1489970
+2025-09-30,Tanzania,Zimbabwe,Zimbabwe,Harare,Cricsheet,1502751
+2025-10-01,Australia,New Zealand,Australia,Mount Maunganui,Cricsheet,1491714
+2025-10-02,Afghanistan,Bangladesh,Bangladesh,Sharjah,https://www.cricbuzz.com/cricket-series/10840/afghanistan-vs-bangladesh-in-uae-2025/matches,Cricbuzz-local-10840-2025-10-02
+2025-10-02,Botswana,Nigeria,Nigeria,Harare,Cricsheet,1502756
+2025-10-02,Kenya,Zimbabwe,Zimbabwe,Harare,Cricsheet,1502757
+2025-10-02,Malawi,Uganda,Uganda,Harare,Cricsheet,1502758
+2025-10-02,Namibia,Tanzania,Namibia,Harare,Cricsheet,1502755
+2025-10-03,Afghanistan,Bangladesh,Bangladesh,Sharjah,https://www.cricbuzz.com/cricket-series/10840/afghanistan-vs-bangladesh-in-uae-2025/matches,Cricbuzz-local-10840-2025-10-03
+2025-10-04,Australia,New Zealand,Australia,Mount Maunganui,Cricsheet,1491716
+2025-10-04,Botswana,Malawi,Malawi,Harare,Cricsheet,1502760
+2025-10-04,Kenya,Tanzania,Kenya,Harare,Cricsheet,1502759
+2025-10-04,Namibia,Zimbabwe,Zimbabwe,Harare,Cricsheet,1502762
+2025-10-04,Nigeria,Uganda,Uganda,Harare,Cricsheet,1502761
+2025-10-05,Afghanistan,Bangladesh,Bangladesh,Sharjah,https://www.cricbuzz.com/cricket-series/10840/afghanistan-vs-bangladesh-in-uae-2025/matches,Cricbuzz-local-10840-2025-10-05
+2025-10-08,Kuwait,Nepal,Nepal,Al Amarat,Cricsheet,1503452
+2025-10-08,Oman,Samoa,Oman,Al Amarat,Cricsheet,1503450
+2025-10-08,Qatar,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1503451
+2025-10-09,Japan,Kuwait,Japan,Al Amarat,Cricsheet,1503454
+2025-10-09,Malaysia,Qatar,Qatar,Al Amarat,Cricsheet,1503453
+2025-10-09,Papua New Guinea,Samoa,Samoa,Al Amarat,Cricsheet,1503455
+2025-10-10,Japan,Nepal,Nepal,Al Amarat,Cricsheet,1503457
+2025-10-10,Malaysia,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1503456
+2025-10-10,Oman,Papua New Guinea,Oman,Al Amarat,Cricsheet,1503458
+2025-10-11,Namibia,South Africa,Namibia,Windhoek,Cricsheet,1487824
+2025-10-12,Japan,Samoa,Japan,Al Amarat,Cricsheet,1503461
+2025-10-12,Nepal,United Arab Emirates,Nepal,Al Amarat,Cricsheet,1503460
+2025-10-12,Oman,Qatar,Oman,Al Amarat,Cricsheet,1503459
+2025-10-13,Nepal,Qatar,Nepal,Al Amarat,Cricsheet,1503463
+2025-10-13,Oman,United Arab Emirates,Oman,Al Amarat,Cricsheet,1503462
+2025-10-15,Japan,Qatar,Qatar,Al Amarat,Cricsheet,1503464
+2025-10-15,Nepal,Oman,Nepal,Al Amarat,Cricsheet,1503466
+2025-10-15,Samoa,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1503465
+2025-10-16,Japan,United Arab Emirates,United Arab Emirates,Al Amarat,Cricsheet,1503467
+2025-10-16,Qatar,Samoa,Qatar,Al Amarat,Cricsheet,1503468
+2025-10-17,Japan,Oman,Oman,Al Amarat,Cricsheet,1503469
+2025-10-17,Nepal,Samoa,Nepal,Al Amarat,Cricsheet,1503470
+2025-10-18,Austria,Romania,Austria,Ilfov County,Cricsheet,1506436
+2025-10-18,Austria,Romania,Romania,Ilfov County,Cricsheet,1506437
+2025-10-19,Austria,Romania,Austria,Ilfov County,Cricsheet,1506438
+2025-10-19,Austria,Romania,Austria,Ilfov County,Cricsheet,1506439
+2025-10-20,England,New Zealand,England,Christchurch,Cricsheet,1491718
+2025-10-27,Bangladesh,West Indies,West Indies,Chattogram,Cricsheet,1505125
+2025-10-28,Pakistan,South Africa,South Africa,Rawalpindi,Cricsheet,1501895
+2025-10-29,Afghanistan,Zimbabwe,Afghanistan,Harare,https://www.cricbuzz.com/cricket-series/11052/afghanistan-tour-of-zimbabwe-2025/matches,Cricbuzz-local-11052-2025-10-29
+2025-10-29,Bangladesh,West Indies,West Indies,Chattogram,Cricsheet,1505126
+2025-10-31,Afghanistan,Zimbabwe,Afghanistan,Harare,https://www.cricbuzz.com/cricket-series/11052/afghanistan-tour-of-zimbabwe-2025/matches,Cricbuzz-local-11052-2025-10-31
+2025-10-31,Australia,India,Australia,Melbourne,Cricsheet,1478908
+2025-10-31,Bangladesh,West Indies,West Indies,Chattogram,Cricsheet,1505127
+2025-10-31,Cyprus,Serbia,Cyprus,Episkopi,Cricsheet,1506440
+2025-10-31,Cyprus,Serbia,Cyprus,Episkopi,Cricsheet,1506441
+2025-10-31,Pakistan,South Africa,Pakistan,Lahore,Cricsheet,1501896
+2025-11-01,Bulgaria,Serbia,Bulgaria,Episkopi,Cricsheet,1506442
+2025-11-01,Bulgaria,Serbia,Bulgaria,Episkopi,Cricsheet,1506443
+2025-11-01,Pakistan,South Africa,Pakistan,Lahore,Cricsheet,1501897
+2025-11-02,Afghanistan,Zimbabwe,Afghanistan,Harare,https://www.cricbuzz.com/cricket-series/11052/afghanistan-tour-of-zimbabwe-2025/matches,Cricbuzz-local-11052-2025-11-02
+2025-11-02,Australia,India,India,Hobart,Cricsheet,1478909
+2025-11-02,Bulgaria,Cyprus,Cyprus,Episkopi,Cricsheet,1506444
+2025-11-02,Bulgaria,Cyprus,Cyprus,Episkopi,Cricsheet,1506445
+2025-11-03,Bulgaria,Cyprus,Cyprus,Episkopi,Cricsheet,1506446
+2025-11-03,Bulgaria,Cyprus,Cyprus,Episkopi,Cricsheet,1506447
+2025-11-05,New Zealand,West Indies,West Indies,Auckland,Cricsheet,1491723
+2025-11-06,Australia,India,India,Carrara,Cricsheet,1478910
+2025-11-06,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1508269
+2025-11-06,Indonesia,Timor-Leste,Indonesia,Bali,Cricsheet,1508270
+2025-11-06,New Zealand,West Indies,New Zealand,Auckland,Cricsheet,1491724
+2025-11-07,Myanmar,Timor-Leste,Myanmar,Bali,Cricsheet,1508271
+2025-11-08,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1508273
+2025-11-08,Indonesia,Timor-Leste,Indonesia,Bali,Cricsheet,1508272
+2025-11-09,Myanmar,Timor-Leste,Myanmar,Bali,Cricsheet,1508274
+2025-11-09,New Zealand,West Indies,New Zealand,Nelson,Cricsheet,1491725
+2025-11-11,Afghanistan,Qatar,Afghanistan,Doha,https://www.cricbuzz.com/live-cricket-scorecard/137833/qat-vs-afg-only-t20i-afghanistan-tour-of-qatar-2025,Cricbuzz-137833
+2025-11-11,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1508275
+2025-11-11,Indonesia,Timor-Leste,Indonesia,Bali,Cricsheet,1508276
+2025-11-12,Hong Kong,Qatar,Qatar,Doha,Cricsheet,1510724
+2025-11-12,Myanmar,Timor-Leste,Myanmar,Bali,Cricsheet,1508277
+2025-11-13,Hong Kong,Qatar,Hong Kong,Doha,Cricsheet,1510725
+2025-11-13,Indonesia,Myanmar,Indonesia,Bali,Cricsheet,1508279
+2025-11-13,Indonesia,Timor-Leste,Indonesia,Bali,Cricsheet,1508278
+2025-11-13,New Zealand,West Indies,New Zealand,Dunedin,Cricsheet,1491727
+2025-11-14,Myanmar,Timor-Leste,Myanmar,Bali,Cricsheet,1508280
+2025-11-16,Oman,United Arab Emirates,Oman,Doha,Cricsheet,1509859
+2025-11-18,Bahrain,Indonesia,Bahrain,Bali,Cricsheet,1510178
+2025-11-18,Pakistan,Zimbabwe,Pakistan,Rawalpindi,Cricsheet,1502048
+2025-11-19,Bahrain,Indonesia,Bahrain,Bali,Cricsheet,1510179
+2025-11-20,Sri Lanka,Zimbabwe,Zimbabwe,Rawalpindi,Cricsheet,1502049
+2025-11-21,Bahrain,Indonesia,Bahrain,Bali,Cricsheet,1510180
+2025-11-22,Pakistan,Sri Lanka,Pakistan,Rawalpindi,Cricsheet,1502050
+2025-11-23,Pakistan,Zimbabwe,Pakistan,Rawalpindi,Cricsheet,1502051
+2025-11-25,Bahrain,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1511999
+2025-11-25,Sri Lanka,Zimbabwe,Sri Lanka,Rawalpindi,Cricsheet,1502052
+2025-11-27,Bangladesh,Ireland,Ireland,Chattogram,Cricsheet,1506014
+2025-11-27,Pakistan,Sri Lanka,Sri Lanka,Rawalpindi,Cricsheet,1502053
+2025-11-28,Argentina,Brazil,Argentina,Buenos Aires,Cricsheet,1511993
+2025-11-29,Bangladesh,Ireland,Bangladesh,Chattogram,Cricsheet,1506015
+2025-11-29,Pakistan,Sri Lanka,Pakistan,Rawalpindi,Cricsheet,1502054
+2025-11-30,Argentina,Brazil,Argentina,Buenos Aires,Cricsheet,1511996
+2025-11-30,Bahrain,Thailand,Bahrain,Kuala Lumpur,Cricsheet,1512002
+2025-12-02,Bangladesh,Ireland,Bangladesh,Chattogram,Cricsheet,1506016
+2025-12-04,Nigeria,Zambia,Nigeria,Abuja,Cricsheet,1513086
+2025-12-04,Rwanda,Sierra Leone,Rwanda,Abuja,Cricsheet,1513087
+2025-12-05,Croatia,Spain,Spain,Murcia,Cricsheet,1514473
+2025-12-05,Nigeria,Sierra Leone,Nigeria,Abuja,Cricsheet,1513297
+2025-12-05,Rwanda,Zambia,Rwanda,Abuja,Cricsheet,1513088
+2025-12-06,Croatia,Spain,Spain,Murcia,Cricsheet,1514474
+2025-12-06,Croatia,Spain,Spain,Murcia,Cricsheet,1514475
+2025-12-06,Nigeria,Rwanda,Nigeria,Abuja,Cricsheet,1513089
+2025-12-06,Sierra Leone,Zambia,Zambia,Abuja,Cricsheet,1513090
+2025-12-07,Croatia,Spain,Spain,Murcia,Cricsheet,1514476
+2025-12-07,Croatia,Spain,Spain,Murcia,Cricsheet,1514477
+2025-12-07,Nigeria,Sierra Leone,Nigeria,Abuja,Cricsheet,1513091
+2025-12-07,Rwanda,Zambia,Rwanda,Abuja,Cricsheet,1513092
+2025-12-08,Nigeria,Zambia,Nigeria,Abuja,Cricsheet,1513094
+2025-12-08,Rwanda,Sierra Leone,Rwanda,Abuja,Cricsheet,1513093
+2025-12-09,Bahrain,Bhutan,Bahrain,Gelephu,Cricsheet,1513099
+2025-12-09,India,South Africa,India,Cuttack,Cricsheet,1479576
+2025-12-09,Indonesia,Thailand,Indonesia,Bangkok,Cricsheet,1513824
+2025-12-09,Malaysia,Philippines,Malaysia,Bangkok,Cricsheet,1513825
+2025-12-09,Nigeria,Rwanda,Rwanda,Abuja,Cricsheet,1513095
+2025-12-09,Sierra Leone,Zambia,Zambia,Abuja,Cricsheet,1513096
+2025-12-10,Indonesia,Malaysia,Malaysia,Bangkok,Cricsheet,1513826
+2025-12-10,Philippines,Singapore,Philippines,Bangkok,Cricsheet,1513827
+2025-12-11,Bahrain,Bhutan,Bahrain,Gelephu,Cricsheet,1513100
+2025-12-11,India,South Africa,South Africa,New Chandigarh,Cricsheet,1479577
+2025-12-11,Indonesia,Philippines,Philippines,Bangkok,Cricsheet,1513829
+2025-12-11,Nigeria,Sierra Leone,Nigeria,Abuja,Cricsheet,1513298
+2025-12-11,Rwanda,Zambia,Zambia,Abuja,Cricsheet,1513097
+2025-12-11,Singapore,Thailand,Singapore,Bangkok,Cricsheet,1513828
+2025-12-12,Bahrain,Bhutan,Bahrain,Gelephu,Cricsheet,1513101
+2025-12-12,Indonesia,Singapore,Singapore,Bangkok,Cricsheet,1513830
+2025-12-12,Malaysia,Thailand,Malaysia,Bangkok,Cricsheet,1513831
+2025-12-12,Nigeria,Zambia,Nigeria,Abuja,Cricsheet,1513299
+2025-12-12,Rwanda,Sierra Leone,Rwanda,Abuja,Cricsheet,1513300
+2025-12-13,Bahrain,Bhutan,Bahrain,Gelephu,Cricsheet,1513102
+2025-12-13,Malaysia,Singapore,Malaysia,Bangkok,Cricsheet,1513833
+2025-12-13,Nigeria,Rwanda,Nigeria,Abuja,Cricsheet,1513301
+2025-12-13,Philippines,Thailand,Philippines,Bangkok,Cricsheet,1513832
+2025-12-13,Sierra Leone,Zambia,Sierra Leone,Abuja,Cricsheet,1513302
+2025-12-14,India,South Africa,India,Dharamsala,Cricsheet,1479578
+2025-12-14,Nigeria,Rwanda,Nigeria,Abuja,Cricsheet,1513304
+2025-12-14,Sierra Leone,Zambia,Zambia,Abuja,Cricsheet,1513303
+2025-12-19,India,South Africa,India,Ahmedabad,Cricsheet,1479580
+2025-12-23,Bhutan,Myanmar,Bhutan,Gelephu,Cricsheet,1515010
+2025-12-23,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1515542
+2025-12-23,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1515543
+2025-12-24,Bhutan,Myanmar,Bhutan,Gelephu,Cricsheet,1515011
+2025-12-24,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1515544
+2025-12-25,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1515545
+2025-12-26,Bhutan,Myanmar,Bhutan,Gelephu,Cricsheet,1515012
+2025-12-26,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1517208
+2025-12-27,Bhutan,Myanmar,Bhutan,Gelephu,Cricsheet,1515013
+2025-12-28,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1515547
+2025-12-28,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1515548
+2025-12-29,Bhutan,Myanmar,Bhutan,Gelephu,Cricsheet,1515014
+2025-12-29,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1515549
+2026-01-07,Pakistan,Sri Lanka,Pakistan,Dambulla,Cricsheet,1514480
+2026-01-11,Pakistan,Sri Lanka,Sri Lanka,Dambulla,Cricsheet,1514482
+2026-01-19,Afghanistan,West Indies,Afghanistan,Dubai,https://www.cricbuzz.com/cricket-series/11176/afghanistan-v-west-indies-in-uae-2026/matches,Cricbuzz-local-11176-2026-01-19
+2026-01-21,Afghanistan,West Indies,Afghanistan,Dubai,https://www.cricbuzz.com/cricket-series/11176/afghanistan-v-west-indies-in-uae-2026/matches,Cricbuzz-local-11176-2026-01-21
+2026-01-21,India,New Zealand,India,Nagpur,Cricsheet,1490234
+2026-01-22,Afghanistan,West Indies,West Indies,Dubai,https://www.cricbuzz.com/cricket-series/11176/afghanistan-v-west-indies-in-uae-2026/matches,Cricbuzz-local-11176-2026-01-22
+2026-01-23,India,New Zealand,India,Raipur,Cricsheet,1490235
+2026-01-23,Ireland,Italy,Ireland,Dubai,Cricsheet,1519136
+2026-01-25,India,New Zealand,India,Guwahati,Cricsheet,1490236
+2026-01-25,Ireland,Italy,Ireland,Dubai,Cricsheet,1519137
+2026-01-26,Ireland,Italy,Italy,Dubai,Cricsheet,1519138
+2026-01-27,South Africa,West Indies,South Africa,Paarl,Cricsheet,1477609
+2026-01-28,India,New Zealand,New Zealand,Visakhapatnam,Cricsheet,1490237
+2026-01-29,Australia,Pakistan,Pakistan,Lahore,Cricsheet,1519636
+2026-01-29,Ireland,United Arab Emirates,Ireland,Dubai,Cricsheet,1519139
+2026-01-29,South Africa,West Indies,South Africa,Centurion,Cricsheet,1477610
+2026-01-30,England,Sri Lanka,England,Kandy,Cricsheet,1507719
+2026-01-31,Australia,Pakistan,Pakistan,Lahore,Cricsheet,1519637
+2026-01-31,India,New Zealand,India,Thiruvananthapuram,Cricsheet,1490238
+2026-01-31,Ireland,United Arab Emirates,Ireland,Dubai,Cricsheet,1519140
+2026-01-31,South Africa,West Indies,West Indies,Johannesburg,Cricsheet,1477611
+2026-02-01,Australia,Pakistan,Pakistan,Lahore,Cricsheet,1519638
+2026-02-01,England,Sri Lanka,England,Kandy,Cricsheet,1507720
+2026-02-03,England,Sri Lanka,England,Kandy,Cricsheet,1507721
+2026-02-07,India,United States of America,India,Mumbai,Cricsheet,1512721
+2026-02-07,Netherlands,Pakistan,Pakistan,Colombo,Cricsheet,1512719
+2026-02-07,Scotland,West Indies,West Indies,Kolkata,Cricsheet,1512720
+2026-02-08,Afghanistan,New Zealand,New Zealand,Chennai,https://www.cricbuzz.com/live-cricket-scorecard/138985/afg-vs-nz-4th-match-group-d-icc-mens-t20-world-cup-2026,Cricbuzz-138985
+2026-02-08,England,Nepal,England,Mumbai,Cricsheet,1512723
+2026-02-08,Ireland,Sri Lanka,Sri Lanka,Colombo,Cricsheet,1512724
+2026-02-09,Canada,South Africa,South Africa,Ahmedabad,Cricsheet,1512727
+2026-02-09,Italy,Scotland,Scotland,Kolkata,Cricsheet,1512725
+2026-02-09,Oman,Zimbabwe,Zimbabwe,Colombo,Cricsheet,1512726
+2026-02-10,Namibia,Netherlands,Netherlands,Delhi,Cricsheet,1512728
+2026-02-10,New Zealand,United Arab Emirates,New Zealand,Chennai,Cricsheet,1512729
+2026-02-10,Pakistan,United States of America,Pakistan,Colombo,Cricsheet,1512730
+2026-02-11,Afghanistan,South Africa,South Africa,Ahmedabad,https://www.cricbuzz.com/live-cricket-scorecard/139084/rsa-vs-afg,Cricbuzz-139084
+2026-02-11,Australia,Ireland,Australia,Colombo,Cricsheet,1512732
+2026-02-11,Bahrain,Qatar,Qatar,Doha,Cricsheet,1522994
+2026-02-11,England,West Indies,West Indies,Mumbai,Cricsheet,1512733
+2026-02-12,India,Namibia,India,Delhi,Cricsheet,1512736
+2026-02-12,Italy,Nepal,Italy,Mumbai,Cricsheet,1512735
+2026-02-12,Oman,Sri Lanka,Sri Lanka,Kandy,Cricsheet,1512734
+2026-02-13,Australia,Zimbabwe,Zimbabwe,Colombo,Cricsheet,1512737
+2026-02-13,Bahrain,Qatar,Qatar,Doha,Cricsheet,1522995
+2026-02-13,Canada,United Arab Emirates,United Arab Emirates,Delhi,Cricsheet,1512738
+2026-02-13,Netherlands,United States of America,United States of America,Chennai,Cricsheet,1512739
+2026-02-14,Bahrain,Qatar,Bahrain,Doha,Cricsheet,1522996
+2026-02-14,England,Scotland,England,Kolkata,Cricsheet,1512741
+2026-02-14,Ireland,Oman,Ireland,Colombo,Cricsheet,1512740
+2026-02-14,New Zealand,South Africa,South Africa,Ahmedabad,Cricsheet,1512742
+2026-02-15,Bahrain,Qatar,Qatar,Doha,Cricsheet,1522997
+2026-02-15,India,Pakistan,India,Colombo,Cricsheet,1512745
+2026-02-15,Namibia,United States of America,United States of America,Chennai,Cricsheet,1512744
+2026-02-15,Nepal,West Indies,West Indies,Mumbai,Cricsheet,1512743
+2026-02-16,Afghanistan,United Arab Emirates,Afghanistan,Delhi,https://www.cricbuzz.com/live-cricket-scorecard/139227/uae-vs-afg-28th-match-group-d-icc-mens-t20-world-cup-2026,Cricbuzz-139227
+2026-02-16,Australia,Sri Lanka,Sri Lanka,Kandy,Cricsheet,1512748
+2026-02-16,England,Italy,England,Kolkata,Cricsheet,1512747
+2026-02-17,Canada,New Zealand,New Zealand,Chennai,Cricsheet,1512749
+2026-02-17,Nepal,Scotland,Nepal,Mumbai,Cricsheet,1512751
+2026-02-18,India,Netherlands,India,Ahmedabad,Cricsheet,1512754
+2026-02-18,Namibia,Pakistan,Pakistan,Colombo,Cricsheet,1512753
+2026-02-18,South Africa,United Arab Emirates,South Africa,Delhi,Cricsheet,1512752
+2026-02-19,Afghanistan,Canada,Afghanistan,Chennai,https://www.cricbuzz.com/live-cricket-scorecard/139340/afg-vs-can-39th-match-group-d-icc-mens-t20-world-cup-2026,Cricbuzz-139340
+2026-02-19,Italy,West Indies,West Indies,Kolkata,Cricsheet,1512755
+2026-02-19,Sri Lanka,Zimbabwe,Zimbabwe,Colombo,Cricsheet,1512756
+2026-02-20,Australia,Oman,Australia,Kandy,Cricsheet,1512758
+2026-02-22,England,Sri Lanka,England,Kandy,Cricsheet,1512760
+2026-02-22,India,South Africa,South Africa,Ahmedabad,Cricsheet,1512761
+2026-02-23,West Indies,Zimbabwe,West Indies,Mumbai,Cricsheet,1512762
+2026-02-24,England,Pakistan,England,Kandy,Cricsheet,1512763
+2026-02-25,Bahrain,Bhutan,Bahrain,Bangkok,Cricsheet,1522999
+2026-02-25,Hong Kong,Kuwait,Hong Kong,Mong Kok,Cricsheet,1525159
+2026-02-25,Japan,Thailand,Japan,Bangkok,Cricsheet,1522998
+2026-02-25,New Zealand,Sri Lanka,New Zealand,Colombo,Cricsheet,1512764
+2026-02-26,Bahrain,Japan,Japan,Bangkok,Cricsheet,1523001
+2026-02-26,Bhutan,Thailand,Thailand,Bangkok,Cricsheet,1523000
+2026-02-26,Hong Kong,Kuwait,Hong Kong,Mong Kok,Cricsheet,1525160
+2026-02-26,India,Zimbabwe,India,Chennai,Cricsheet,1512766
+2026-02-26,South Africa,West Indies,South Africa,Ahmedabad,Cricsheet,1512765
+2026-02-27,Bahrain,Thailand,Bahrain,Bangkok,Cricsheet,1523003
+2026-02-27,Bhutan,Japan,Japan,Bangkok,Cricsheet,1523002
+2026-02-27,England,New Zealand,England,Colombo,Cricsheet,1512767
+2026-02-28,Bahrain,Japan,Bahrain,Bangkok,Cricsheet,1523005
+2026-02-28,Bhutan,Thailand,Bhutan,Bangkok,Cricsheet,1523004
+2026-02-28,Pakistan,Sri Lanka,Pakistan,Kandy,Cricsheet,1512768
+2026-03-01,Hong Kong,Kuwait,Kuwait,Mong Kok,Cricsheet,1525162
+2026-03-01,India,West Indies,India,Kolkata,Cricsheet,1512770
+2026-03-01,South Africa,Zimbabwe,South Africa,Delhi,Cricsheet,1512769
+2026-03-04,New Zealand,South Africa,New Zealand,Kolkata,Cricsheet,1512771
+2026-03-05,England,India,India,Mumbai,Cricsheet,1512772
+2026-03-07,Bahrain,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1527157
+2026-03-08,Argentina,Cayman Islands,Cayman Islands,George Town,Cricsheet,1525166
+2026-03-08,Bahrain,Malaysia,Bahrain,Kuala Lumpur,Cricsheet,1527158
+2026-03-08,India,New Zealand,India,Ahmedabad,Cricsheet,1512773
+2026-03-08,Mexico,Suriname,Mexico,George Town,Cricsheet,1525167
+2026-03-09,Argentina,Suriname,Argentina,George Town,Cricsheet,1525168
+2026-03-09,Botswana,Lesotho,Botswana,Gaborone,Cricsheet,1527277
+2026-03-09,Cayman Islands,Mexico,Cayman Islands,George Town,Cricsheet,1525169
+2026-03-10,Bahrain,Malaysia,Bahrain,Kuala Lumpur,Cricsheet,1527159
+2026-03-10,Botswana,Lesotho,Botswana,Gaborone,Cricsheet,1527278
+2026-03-11,Argentina,Mexico,Argentina,George Town,Cricsheet,1525171
+2026-03-11,Cayman Islands,Suriname,Cayman Islands,George Town,Cricsheet,1525170
+2026-03-12,Argentina,Suriname,Argentina,George Town,Cricsheet,1525173
+2026-03-12,Botswana,Lesotho,Botswana,Gaborone,Cricsheet,1527279
+2026-03-12,Cayman Islands,Mexico,Cayman Islands,George Town,Cricsheet,1525172
+2026-03-13,Botswana,Lesotho,Botswana,Gaborone,Cricsheet,1527280
+2026-03-14,Argentina,Mexico,Argentina,George Town,Cricsheet,1525174
+2026-03-14,Austria,Cyprus,Cyprus,Episkopi,Cricsheet,1527770
+2026-03-14,Cayman Islands,Suriname,Cayman Islands,George Town,Cricsheet,1525175
+2026-03-15,Argentina,Cayman Islands,Cayman Islands,George Town,Cricsheet,1525177
+2026-03-15,Botswana,Lesotho,Botswana,Gaborone,Cricsheet,1527281
+2026-03-15,Mexico,Suriname,Suriname,George Town,Cricsheet,1525176
+2026-03-15,New Zealand,South Africa,South Africa,Mount Maunganui,Cricsheet,1491735
+2026-03-16,Austria,Cyprus,Austria,Episkopi,Cricsheet,1527773
+2026-03-17,New Zealand,South Africa,New Zealand,Hamilton,Cricsheet,1491736
+2026-03-20,New Zealand,South Africa,New Zealand,Auckland,Cricsheet,1491737
+2026-03-22,New Zealand,South Africa,South Africa,Wellington,Cricsheet,1491738
+2026-03-24,Eswatini,St Helena,Eswatini,Accra,Cricsheet,1526841
+2026-03-24,Ghana,Seychelles,Ghana,Accra,Cricsheet,1526842
+2026-03-24,Malawi,Tanzania,Tanzania,Accra,Cricsheet,1526840
+2026-03-25,Eswatini,Tanzania,Tanzania,Accra,Cricsheet,1526844
+2026-03-25,Ghana,Malawi,Ghana,Accra,Cricsheet,1526845
+2026-03-25,New Zealand,South Africa,South Africa,Christchurch,Cricsheet,1491739
+2026-03-25,Seychelles,St Helena,Seychelles,Accra,Cricsheet,1526843
+2026-03-27,Eswatini,Malawi,Malawi,Accra,Cricsheet,1526847
+2026-03-27,Ghana,St Helena,Ghana,Accra,Cricsheet,1526846
+2026-03-27,Seychelles,Tanzania,Tanzania,Accra,Cricsheet,1526848
+2026-03-28,Eswatini,Ghana,Ghana,Accra,Cricsheet,1526851
+2026-03-28,Malawi,Seychelles,Malawi,Accra,Cricsheet,1526850
+2026-03-28,St Helena,Tanzania,Tanzania,Accra,Cricsheet,1526849
+2026-04-02,Costa Rica,Mexico,Mexico,Naucalpan,Cricsheet,1529377
+2026-04-03,Brazil,Costa Rica,Brazil,Naucalpan,Cricsheet,1529378
+2026-04-03,Brazil,Mexico,Mexico,Naucalpan,Cricsheet,1529379
+2026-04-04,Brazil,Costa Rica,Brazil,Naucalpan,Cricsheet,1529380
+2026-04-04,Costa Rica,Mexico,Mexico,Naucalpan,Cricsheet,1529381
+2026-04-05,Brazil,Mexico,Brazil,Naucalpan,Cricsheet,1529382
+2026-04-05,France,Norway,Norway,Albergaria,Cricsheet,1528299
+2026-04-05,France,Portugal,Portugal,Albergaria,Cricsheet,1528300
+2026-04-06,France,Portugal,Portugal,Albergaria,Cricsheet,1528302
+2026-04-06,Norway,Portugal,Portugal,Albergaria,Cricsheet,1528301
+2026-04-07,France,Norway,France,Albergaria,Cricsheet,1528303
+2026-04-07,Indonesia,Sweden,Sweden,Bali,Cricsheet,1529787
+2026-04-07,Indonesia,Sweden,Sweden,Bali,Cricsheet,1529788
+2026-04-08,France,Portugal,France,Albergaria,Cricsheet,1528306
+2026-04-08,Norway,Portugal,Portugal,Albergaria,Cricsheet,1528305
+2026-04-09,France,Norway,France,Albergaria,Cricsheet,1528307
+2026-04-09,France,Portugal,Portugal,Albergaria,Cricsheet,1528308
+2026-04-09,Indonesia,Sweden,Sweden,Bali,Cricsheet,1529789
+2026-04-09,Indonesia,Sweden,Sweden,Bali,Cricsheet,1529790
+2026-04-11,Indonesia,Sweden,Sweden,Bali,Cricsheet,1529791
+2026-04-11,Indonesia,Sweden,Sweden,Bali,Cricsheet,1529792
+2026-04-13,Indonesia,Sweden,Indonesia,Bali,Cricsheet,1529793
+2026-04-13,Indonesia,Sweden,Sweden,Bali,Cricsheet,1529794
+2026-04-15,Namibia,Scotland,Scotland,Windhoek,Cricsheet,1529145
+2026-04-17,Namibia,Scotland,Scotland,Windhoek,Cricsheet,1529146
+2026-04-18,Namibia,Scotland,Namibia,Windhoek,Cricsheet,1529147
+2026-04-20,Nepal,United Arab Emirates,United Arab Emirates,Kirtipur,Cricsheet,1531694
+2026-04-21,Nepal,United Arab Emirates,Nepal,Kirtipur,Cricsheet,1531695
+2026-04-27,Bangladesh,New Zealand,Bangladesh,Chattogram,Cricsheet,1528275
+2026-05-01,Austria,Germany,Germany,Krefeld,Cricsheet,1533385
+2026-05-01,Austria,Germany,Germany,Krefeld,Cricsheet,1533386
+2026-05-01,Indonesia,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1533390
+2026-05-02,Austria,Germany,Austria,Krefeld,Cricsheet,1533387
+2026-05-02,Bangladesh,New Zealand,New Zealand,Dhaka,Cricsheet,1528277
+2026-05-02,Guernsey,Isle of Man,Guernsey,Castel,Cricsheet,1533394
+2026-05-02,Indonesia,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1533391
+2026-05-03,Austria,Germany,Germany,Krefeld,Cricsheet,1533389
+2026-05-03,Guernsey,Isle of Man,Guernsey,Castel,Cricsheet,1533395
+2026-05-04,Indonesia,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1533392
+2026-05-05,Indonesia,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1533393
+2026-05-07,Gibraltar,Malta,Malta,Marsa,Cricsheet,1531681
+2026-05-07,Gibraltar,Malta,Malta,Marsa,Cricsheet,1531682
+2026-05-08,Bulgaria,Romania,Romania,Ilfov County,Cricsheet,1534590
+2026-05-08,Cook Islands,South Korea,Cook Islands,Nisshin,Cricsheet,1532639
+2026-05-08,Cyprus,Finland,Cyprus,Episkopi,Cricsheet,1533397
+2026-05-08,Cyprus,Finland,Finland,Episkopi,Cricsheet,1533398
+2026-05-08,Fiji,Vanuatu,Vanuatu,Nisshin,Cricsheet,1532638
+2026-05-08,Gibraltar,Malta,Malta,Marsa,Cricsheet,1531683
+2026-05-08,Gibraltar,Malta,Malta,Marsa,Cricsheet,1531684
+2026-05-08,Indonesia,Philippines,Indonesia,Sano,Cricsheet,1532637
+2026-05-09,Bulgaria,Romania,Romania,Ilfov County,Cricsheet,1534591
+2026-05-09,Bulgaria,Romania,Romania,Ilfov County,Cricsheet,1534592
+2026-05-09,Cyprus,Finland,Finland,Episkopi,Cricsheet,1533399
+2026-05-09,Cyprus,Finland,Finland,Episkopi,Cricsheet,1533400
+2026-05-09,Gibraltar,Malta,Malta,Marsa,Cricsheet,1531685
+2026-05-09,Gibraltar,Malta,Gibraltar,Marsa,Cricsheet,1531873
+2026-05-09,Indonesia,Samoa,Samoa,Sano,Cricsheet,1532640
+2026-05-09,Japan,Vanuatu,Japan,Nisshin,Cricsheet,1532641
+2026-05-09,Papua New Guinea,South Korea,Papua New Guinea,Nisshin,Cricsheet,1532642
+2026-05-10,Bulgaria,Romania,Romania,Ilfov County,Cricsheet,1534594
+2026-05-10,Cook Islands,Papua New Guinea,Papua New Guinea,Nisshin,Cricsheet,1532645
+2026-05-10,Fiji,Japan,Japan,Nisshin,Cricsheet,1532644
+2026-05-10,Philippines,Samoa,Samoa,Sano,Cricsheet,1532643
+2026-05-12,Indonesia,Japan,Japan,Sano,Cricsheet,1532648
+2026-05-12,Philippines,South Korea,Philippines,Sano,Cricsheet,1532647
+2026-05-12,Samoa,Vanuatu,Samoa,Sano,Cricsheet,1532646
+2026-05-13,Cook Islands,Vanuatu,Cook Islands,Sano,Cricsheet,1532651
+2026-05-13,Fiji,South Korea,South Korea,Sano,Cricsheet,1532649
+2026-05-13,Papua New Guinea,Samoa,Papua New Guinea,Sano,Cricsheet,1532650
+2026-05-14,Cook Islands,Japan,Cook Islands,Sano,Cricsheet,1532654
+2026-05-14,Fiji,Philippines,Philippines,Sano,Cricsheet,1532652
+2026-05-14,Indonesia,Papua New Guinea,Papua New Guinea,Sano,Cricsheet,1532653
+2026-05-16,Austria,Malta,Austria,Episkopi,Cricsheet,1534041
+2026-05-16,Cyprus,France,France,Episkopi,Cricsheet,1534038
+2026-05-16,Guernsey,Sweden,Guernsey,Episkopi,Cricsheet,1534039
+2026-05-16,Indonesia,Vanuatu,Vanuatu,Sano,Cricsheet,1532655
+2026-05-16,Japan,Samoa,Japan,Sano,Cricsheet,1532656
+2026-05-16,Jersey,Switzerland,Jersey,Episkopi,Cricsheet,1534040
+2026-05-16,Philippines,South Korea,South Korea,Sano,Cricsheet,1532657
+2026-05-17,Austria,Slovenia,Austria,Episkopi,Cricsheet,1534044
+2026-05-17,Cook Islands,Indonesia,Cook Islands,Sano,Cricsheet,1532659
+2026-05-17,Croatia,France,France,Episkopi,Cricsheet,1534043
+2026-05-17,Cyprus,Jersey,Jersey,Episkopi,Cricsheet,1534045
+2026-05-17,Fiji,South Korea,South Korea,Sano,Cricsheet,1532658
+2026-05-17,Guernsey,Malta,Guernsey,Episkopi,Cricsheet,1534042
+2026-05-17,Papua New Guinea,Vanuatu,Papua New Guinea,Sano,Cricsheet,1532660
+2026-05-18,Cook Islands,Samoa,Samoa,Sano,Cricsheet,1532662
+2026-05-18,Japan,Papua New Guinea,Japan,Sano,Cricsheet,1532663
+2026-05-19,Austria,Guernsey,Guernsey,Episkopi,Cricsheet,1534049
+2026-05-19,Croatia,Switzerland,Croatia,Episkopi,Cricsheet,1534048
+2026-05-19,France,Jersey,Jersey,Episkopi,Cricsheet,1534046
+2026-05-19,Slovenia,Sweden,Sweden,Episkopi,Cricsheet,1534047
+2026-05-20,Croatia,Jersey,Jersey,Episkopi,Cricsheet,1534053
+2026-05-20,Cyprus,Switzerland,Switzerland,Episkopi,Cricsheet,1534051
+2026-05-20,Guernsey,Slovenia,Guernsey,Episkopi,Cricsheet,1534050
+2026-05-20,Malta,Sweden,Malta,Episkopi,Cricsheet,1534052
+2026-05-22,Austria,Sweden,Sweden,Episkopi,Cricsheet,1534055
+2026-05-22,Croatia,Cyprus,Croatia,Episkopi,Cricsheet,1534056
+2026-05-22,France,Switzerland,France,Episkopi,Cricsheet,1534054
+2026-05-22,Malta,Slovenia,Malta,Episkopi,Cricsheet,1534057
+2026-05-23,Austria,Croatia,Austria,Episkopi,Cricsheet,1534060
+2026-05-23,Botswana,Sierra Leone,Botswana,Gaborone,Cricsheet,1535414
+2026-05-23,Cameroon,Rwanda,Rwanda,Gaborone,Cricsheet,1535413
+2026-05-23,France,Sweden,Sweden,Episkopi,Cricsheet,1534058
+2026-05-23,Guernsey,Jersey,Jersey,Episkopi,Cricsheet,1534061
+2026-05-23,Kenya,Mali,Kenya,Gaborone,Cricsheet,1535415
+2026-05-23,Malta,Switzerland,Switzerland,Episkopi,Cricsheet,1534059
+2026-05-24,Botswana,Mali,Botswana,Gaborone,Cricsheet,1535417
+2026-05-24,Cameroon,Sierra Leone,Cameroon,Gaborone,Cricsheet,1535418
+2026-05-24,Ivory Coast,Rwanda,Rwanda,Gaborone,Cricsheet,1535416
+2026-05-25,Botswana,Cameroon,Botswana,Gaborone,Cricsheet,1535420
+2026-05-25,Ivory Coast,Mali,Mali,Gaborone,Cricsheet,1535421
+2026-05-25,Kenya,Rwanda,Rwanda,Gaborone,Cricsheet,1535419
+2026-05-26,Cameroon,Ivory Coast,Cameroon,Gaborone,Cricsheet,1535424
+2026-05-26,Kenya,Sierra Leone,Kenya,Gaborone,Cricsheet,1535423
+2026-05-26,Mali,Rwanda,Rwanda,Gaborone,Cricsheet,1535422
+2026-05-28,Botswana,Ivory Coast,Botswana,Gaborone,Cricsheet,1535425
+2026-05-28,Cameroon,Kenya,Kenya,Gaborone,Cricsheet,1535427
+2026-05-28,Rwanda,Sierra Leone,Rwanda,Gaborone,Cricsheet,1535426
+2026-05-29,Botswana,Kenya,Kenya,Gaborone,Cricsheet,1535430
+2026-05-29,Cameroon,Mali,Cameroon,Gaborone,Cricsheet,1535428
+2026-05-29,Ivory Coast,Sierra Leone,Sierra Leone,Gaborone,Cricsheet,1535429
+2026-05-30,Botswana,Rwanda,Rwanda,Gaborone,Cricsheet,1535433
+2026-05-30,Ivory Coast,Kenya,Kenya,Gaborone,Cricsheet,1535432
+2026-05-30,Mali,Sierra Leone,Sierra Leone,Gaborone,Cricsheet,1535431
+2026-05-31,China,Nepal,Nepal,Singapore,Cricsheet,1538440
+2026-06-01,Bahrain,Hong Kong,Hong Kong,Singapore,Cricsheet,1538443
+2026-06-01,Oman,Singapore,Oman,Singapore,Cricsheet,1538442
+2026-06-02,China,Malaysia,Malaysia,Singapore,Cricsheet,1538445
+2026-06-02,Lesotho,Mozambique,Mozambique,Malkerns,Cricsheet,1538211
+2026-06-03,Bahrain,Oman,Oman,Singapore,Cricsheet,1538446
+2026-06-03,Eswatini,Mozambique,Mozambique,Malkerns,Cricsheet,1538213
+2026-06-03,Hong Kong,Singapore,Hong Kong,Singapore,Cricsheet,1538447
+2026-06-04,Eswatini,Lesotho,Eswatini,Malkerns,Cricsheet,1538215
+2026-06-04,Lesotho,Mozambique,Mozambique,Malkerns,Cricsheet,1538214
+2026-06-04,Malaysia,Nepal,Nepal,Singapore,Cricsheet,1538449
+2026-06-05,Bahrain,Singapore,Bahrain,Singapore,Cricsheet,1538450
+2026-06-05,Hong Kong,Oman,Hong Kong,Singapore,Cricsheet,1538451
+2026-06-06,Eswatini,Mozambique,Eswatini,Malkerns,Cricsheet,1538216
+2026-06-06,Lesotho,Mozambique,Mozambique,Malkerns,Cricsheet,1538217
+2026-06-07,Eswatini,Lesotho,Lesotho,Malkerns,Cricsheet,1538218
+2026-06-07,Eswatini,Mozambique,Eswatini,Malkerns,Cricsheet,1538219
+2026-06-07,Hong Kong,Malaysia,Hong Kong,Singapore,Cricsheet,1538453
+2026-06-07,Nepal,Oman,Nepal,Singapore,Cricsheet,1538452
+2026-06-08,Hong Kong,Nepal,Nepal,Singapore,Cricsheet,1538455
+2026-06-08,Malaysia,Oman,Malaysia,Singapore,Cricsheet,1538454
+2026-06-11,Austria,Finland,Finland,Stockholm,Cricsheet,1539465
+2026-06-11,Norway,Sweden,Sweden,Stockholm,Cricsheet,1539464
+2026-06-11,Sri Lanka,West Indies,West Indies,Kingston,Cricsheet,1538307
+2026-06-12,Austria,Norway,Norway,Stockholm,Cricsheet,1539467
+2026-06-12,Finland,Sweden,Finland,Stockholm,Cricsheet,1539466
+2026-06-13,Austria,Sweden,Sweden,Stockholm,Cricsheet,1539469
+2026-06-13,Finland,Norway,Finland,Stockholm,Cricsheet,1539468
+2026-06-13,Sri Lanka,West Indies,Sri Lanka,Kingston,Cricsheet,1538308
+2026-06-14,Austria,Norway,Austria,Stockholm,Cricsheet,1539470
+2026-06-14,Finland,Sweden,Sweden,Stockholm,Cricsheet,1539471
+2026-06-14,Sri Lanka,West Indies,West Indies,Kingston,Cricsheet,1538309
+2026-06-17,Australia,Bangladesh,Australia,Chattogram,Cricsheet,1532483
+2026-06-18,Denmark,Germany,Germany,Brondby,Cricsheet,1539472
+2026-06-18,Hong Kong,Nigeria,Hong Kong,Windhoek,Cricsheet,1539739
+2026-06-19,Australia,Bangladesh,Australia,Chattogram,Cricsheet,1532484
+2026-06-19,Belgium,Romania,Belgium,Ilfov County,Cricsheet,1540308
+2026-06-19,Denmark,Germany,Denmark,Brondby,Cricsheet,1539473
+2026-06-19,Denmark,Germany,Denmark,Brondby,Cricsheet,1539474
+2026-06-19,Hong Kong,Namibia,Namibia,Windhoek,Cricsheet,1539740
+2026-06-19,Hungary,Switzerland,Switzerland,Ilfov County,Cricsheet,1540310
+2026-06-19,Romania,Switzerland,Switzerland,Ilfov County,Cricsheet,1540309
+2026-06-20,Belgium,Hungary,Belgium,Ilfov County,Cricsheet,1540312
+2026-06-20,Belgium,Switzerland,Belgium,Ilfov County,Cricsheet,1540313
+2026-06-20,Denmark,Germany,Denmark,Brondby,Cricsheet,1539475
+2026-06-20,Hungary,Romania,Romania,Ilfov County,Cricsheet,1540311
+2026-06-20,Namibia,Nigeria,Namibia,Windhoek,Cricsheet,1539741
+2026-06-21,Australia,Bangladesh,Australia,Chattogram,Cricsheet,1532485
+2026-06-21,Belgium,Hungary,Belgium,Ilfov County,Cricsheet,1540314
+2026-06-21,Belgium,Romania,Belgium,Ilfov County,Cricsheet,1540316
+2026-06-21,Hong Kong,Nigeria,Hong Kong,Windhoek,Cricsheet,1539742
+2026-06-21,Romania,Switzerland,Romania,Ilfov County,Cricsheet,1540315
+2026-06-22,Belize,Bermuda,Bermuda,Hamilton,Cricsheet,1539731
+2026-06-22,Brazil,Panama,Panama,Hamilton,Cricsheet,1539732
+2026-06-22,Hong Kong,Namibia,Namibia,Windhoek,Cricsheet,1539743
+2026-06-22,Singapore,Uzbekistan,Singapore,Singapore,Cricsheet,1541804
+2026-06-23,Indonesia,Uzbekistan,Indonesia,Singapore,Cricsheet,1541805
+2026-06-23,Namibia,Nigeria,Namibia,Windhoek,Cricsheet,1539744
+2026-06-23,Singapore,Thailand,Singapore,Singapore,Cricsheet,1541806
+2026-06-24,Bahamas,Panama,Panama,Hamilton,Cricsheet,1539733
+2026-06-24,Belize,Brazil,Belize,Hamilton,Cricsheet,1539734
+2026-06-25,Bahamas,Brazil,Bahamas,Hamilton,Cricsheet,1539736
+2026-06-25,Bermuda,Panama,Bermuda,Hamilton,Cricsheet,1539735
+2026-06-25,Indonesia,Singapore,Singapore,Singapore,Cricsheet,1541808
+2026-06-25,Thailand,Uzbekistan,Thailand,Singapore,Cricsheet,1541807
+2026-06-26,Czech Republic,Luxembourg,Luxembourg,Prague,Cricsheet,1539477
+2026-06-26,India,Ireland,Ireland,Belfast,Cricsheet,1528548
+2026-06-26,Indonesia,Uzbekistan,Indonesia,Singapore,Cricsheet,1541809
+2026-06-26,Luxembourg,Serbia,Luxembourg,Prague,Cricsheet,1539476
+2026-06-26,Singapore,Thailand,Singapore,Singapore,Cricsheet,1541810
+2026-06-27,Austria,Hungary,Austria,Szodliget,Cricsheet,1542988
+2026-06-27,Bahamas,Belize,Bahamas,Hamilton,Cricsheet,1539737
+2026-06-27,Bermuda,Brazil,Bermuda,Hamilton,Cricsheet,1539738
+2026-06-27,Luxembourg,Serbia,Luxembourg,Prague,Cricsheet,1539479
+2026-06-28,Austria,Hungary,Austria,Szodliget,Cricsheet,1542989
+2026-06-28,Austria,Hungary,Austria,Szodliget,Cricsheet,1542990
+2026-06-28,Czech Republic,Luxembourg,Czech Republic,Prague,Cricsheet,1539480
+2026-06-28,India,Ireland,Ireland,Belfast,Cricsheet,1528549
+2026-07-01,Portugal,Sweden,Portugal,Stockholm,Cricsheet,1540317
+2026-07-01,Portugal,Sweden,Portugal,Stockholm,Cricsheet,1540318
+2026-07-02,Portugal,Sweden,Portugal,Stockholm,Cricsheet,1540319
+2026-07-03,Finland,Portugal,Portugal,Kerava,Cricsheet,1543356
+2026-07-04,England,India,England,Manchester,Cricsheet,1496575
+2026-07-04,Finland,Portugal,Portugal,Kerava,Cricsheet,1543358
+2026-07-07,England,India,England,Nottingham,Cricsheet,1496576
+2026-07-08,Belgium,Gibraltar,Belgium,Koge,Cricsheet,1543362
+2026-07-08,Denmark,Estonia,Denmark,Brondby,Cricsheet,1543361
+2026-07-08,Romania,Serbia,Romania,Koge,Cricsheet,1543364
+2026-07-09,Denmark,Turkey,Denmark,Koge,Cricsheet,1543365
+2026-07-09,England,India,England,Bristol,Cricsheet,1496577
+2026-07-09,Estonia,Norway,Norway,Koge,Cricsheet,1543366
+2026-07-10,Belgium,Serbia,Belgium,Brondby,Cricsheet,1543369
+2026-07-10,Estonia,Hungary,Hungary,Koge,Cricsheet,1543368
+2026-07-10,Gibraltar,Romania,Romania,Brondby,Cricsheet,1543367
+2026-07-10,Norway,Turkey,Norway,Koge,Cricsheet,1543370
+2026-07-11,England,India,England,Southampton,Cricsheet,1496578
+2026-07-12,Belgium,Romania,Romania,Koge,Cricsheet,1543372
+2026-07-12,Denmark,Norway,Denmark,Brondby,Cricsheet,1543371
+2026-07-12,Gibraltar,Serbia,Gibraltar,Koge,Cricsheet,1543374
+2026-07-12,Hungary,Turkey,Hungary,Brondby,Cricsheet,1543373
+2026-07-13,Denmark,Hungary,Denmark,Brondby,Cricsheet,1543375
+2026-07-13,Estonia,Turkey,Estonia,Brondby,Cricsheet,1543376
+2026-07-14,Belgium,Hungary,Belgium,Brondby,Cricsheet,1544120
+2026-07-14,Denmark,Romania,Denmark,Brondby,Cricsheet,1544121
+2026-07-14,Estonia,Serbia,Estonia,Koge,Cricsheet,1543377
+2026-07-14,Gibraltar,Norway,Norway,Koge,Cricsheet,1543378
+2026-07-15,Bangladesh,Zimbabwe,Zimbabwe,Bulawayo,Cricsheet,1538301
+2026-07-17,Bangladesh,Zimbabwe,Bangladesh,Bulawayo,Cricsheet,1538302
+2026-07-19,Bangladesh,Zimbabwe,Bangladesh,Bulawayo,Cricsheet,1538303
+2026-07-23,India,Zimbabwe,India,Harare,Cricsheet,1530060
+2026-07-25,Austria,Turkey,Austria,Ilfov County,Cricsheet,1546378
+2026-07-25,France,Romania,Romania,Ilfov County,Cricsheet,1546377
+2026-07-25,India,Zimbabwe,India,Harare,Cricsheet,1530061
+2026-07-26,Austria,Romania,Austria,Ilfov County,Cricsheet,1546379
+2026-07-26,India,Zimbabwe,India,Harare,Cricsheet,1530062
+2026-07-26,Romania,Turkey,Romania,Ilfov County,Cricsheet,1546380
+2026-07-27,France,Turkey,France,Ilfov County,Cricsheet,1546381
+2026-07-27,Israel,Romania,Romania,Ilfov County,Cricsheet,1546382
+2026-07-28,Austria,France,France,Ilfov County,Cricsheet,1546385
+2026-07-28,Austria,Israel,Austria,Ilfov County,Cricsheet,1546383
+2026-07-28,Israel,Turkey,Turkey,Ilfov County,Cricsheet,1546384
+2026-07-29,France,Israel,France,Ilfov County,Cricsheet,1546386
+2026-07-29,France,Turkey,France,Ilfov County,Cricsheet,1546387
+2026-07-30,Austria,Romania,Romania,Ilfov County,Cricsheet,1546388
+2026-07-30,France,Romania,France,Ilfov County,Cricsheet,1546389
+2026-07-31,Bahrain,Kenya,Bahrain,Nairobi,Cricsheet,1548122
+2026-08-01,Bahrain,Kenya,Kenya,Nairobi,Cricsheet,1548123
+2026-08-06,Mexico,Panama,Panama,Bogota,Cricsheet,1545655
+2026-08-07,Brazil,Panama,Brazil,Bogota,Cricsheet,1545656
+2026-08-08,Brazil,Mexico,Brazil,Bogota,Cricsheet,1545657
+2026-08-08,Mexico,Peru,Mexico,Bogota,Cricsheet,1545659
+2026-08-08,Panama,Peru,Panama,Bogota,Cricsheet,1545658
+2026-08-09,Brazil,Panama,Brazil,Bogota,Cricsheet,1549355
+2026-08-11,Finland,Germany,Germany,Kerava,Cricsheet,1549394
+2026-08-11,Malawi,Zambia,Malawi,Blantyre,Cricsheet,1547090
+2026-08-11,Rwanda,Zambia,Rwanda,Blantyre,Cricsheet,1547089
+2026-08-12,Malawi,Rwanda,Rwanda,Blantyre,Cricsheet,1547091
+2026-08-12,Rwanda,Zambia,Zambia,Blantyre,Cricsheet,1547092
+2026-08-14,Czech Republic,Germany,Germany,Vantaa,Cricsheet,1545663
+2026-08-14,Finland,Spain,Spain,Kerava,Cricsheet,1545660
+2026-08-14,Isle of Man,Luxembourg,Isle of Man,Kerava,Cricsheet,1545662
+2026-08-14,Israel,Portugal,Portugal,Vantaa,Cricsheet,1545661
+2026-08-14,Malawi,Rwanda,Malawi,Blantyre,Cricsheet,1547094
+2026-08-15,Bulgaria,Finland,Finland,Vantaa,Cricsheet,1545667
+2026-08-15,Czech Republic,Greece,Czech Republic,Kerava,Cricsheet,1545664
+2026-08-15,Germany,Portugal,Portugal,Kerava,Cricsheet,1545666
+2026-08-15,Isle of Man,Spain,Spain,Vantaa,Cricsheet,1545665
+2026-08-15,Malawi,Zambia,Zambia,Blantyre,Cricsheet,1547096
+2026-08-15,Rwanda,Zambia,Zambia,Blantyre,Cricsheet,1547095
+2026-08-16,Malawi,Rwanda,Rwanda,Blantyre,Cricsheet,1547097
+2026-08-17,Bulgaria,Isle of Man,Isle of Man,Vantaa,Cricsheet,1545669
+2026-08-17,Germany,Israel,Germany,Kerava,Cricsheet,1545668
+2026-08-17,Greece,Portugal,Portugal,Kerava,Cricsheet,1545670
+2026-08-17,Luxembourg,Spain,Spain,Vantaa,Cricsheet,1545671
+2026-08-18,Bulgaria,Spain,Spain,Vantaa,Cricsheet,1545675
+2026-08-18,Czech Republic,Israel,Israel,Kerava,Cricsheet,1545674
+2026-08-18,Finland,Luxembourg,Finland,Vantaa,Cricsheet,1545673
+2026-08-18,Germany,Greece,Germany,Kerava,Cricsheet,1545672
+2026-08-20,Bulgaria,Luxembourg,Bulgaria,Kerava,Cricsheet,1545676
+2026-08-20,Czech Republic,Portugal,Portugal,Vantaa,Cricsheet,1545677
+2026-08-20,Greece,Israel,Israel,Vantaa,Cricsheet,1545679
+2026-08-21,Bulgaria,Czech Republic,Czech Republic,Vantaa,Cricsheet,1545681
+2026-08-21,Finland,Germany,Germany,Kerava,Cricsheet,1545680
+2026-08-21,Isle of Man,Israel,Isle of Man,Vantaa,Cricsheet,1545682
+2026-08-21,Portugal,Spain,Portugal,Kerava,Cricsheet,1545683
+2026-08-28,Namibia,South Africa,Namibia,Windhoek,Cricsheet,1549524
+2026-08-29,South Africa,Zimbabwe,South Africa,Windhoek,Cricsheet,1549525
+2026-08-31,Namibia,Zimbabwe,Zimbabwe,Windhoek,Cricsheet,1549526
+2026-09-01,South Africa,Zimbabwe,South Africa,Windhoek,Cricsheet,1549527
+2026-09-03,Namibia,Zimbabwe,Zimbabwe,Windhoek,Cricsheet,1549528
+2026-09-04,Namibia,South Africa,South Africa,Windhoek,Cricsheet,1549529
+2026-09-06,South Africa,Zimbabwe,South Africa,Windhoek,Cricsheet,1549530
+2026-09-08,Botswana,Rwanda,Rwanda,Kigali City,Cricsheet,1552906
+2026-09-08,Kenya,Sierra Leone,Kenya,Kigali City,Cricsheet,1552907
+2026-09-09,Kenya,Rwanda,Kenya,Kigali City,Cricsheet,1552909
+2026-09-09,Sierra Leone,Uganda,Uganda,Kigali City,Cricsheet,1552908
+2026-09-10,Botswana,Uganda,Uganda,Kigali City,Cricsheet,1552910
+2026-09-10,Rwanda,Sierra Leone,Rwanda,Kigali City,Cricsheet,1552911
+2026-09-11,Botswana,Kenya,Kenya,Kigali City,Cricsheet,1552913
+2026-09-11,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1552912
+2026-09-12,Botswana,Sierra Leone,Botswana,Kigali City,Cricsheet,1552915
+2026-09-12,Kenya,Uganda,Kenya,Kigali City,Cricsheet,1552914
+2026-09-13,Afghanistan,India,India,Delhi,https://www.cricbuzz.com/cricket-series/12973/afghanistan-vs-india-t20i-series-2026/matches,Cricbuzz-local-12973-2026-09-13
+2026-09-13,Botswana,Rwanda,Rwanda,Kigali City,Cricsheet,1552917
+2026-09-13,Kenya,Sierra Leone,Kenya,Kigali City,Cricsheet,1552916
+2026-09-14,Malaysia,United Arab Emirates,United Arab Emirates,Kuala Lumpur,Cricsheet,1552895
+2026-09-15,Afghanistan,India,India,Delhi,https://www.cricbuzz.com/cricket-series/12973/afghanistan-vs-india-t20i-series-2026/matches,Cricbuzz-local-12973-2026-09-15
+2026-09-15,England,Sri Lanka,England,Southampton,Cricsheet,1496585
+2026-09-15,Kenya,Rwanda,Kenya,Kigali City,Cricsheet,1552919
+2026-09-15,Sierra Leone,Uganda,Uganda,Kigali City,Cricsheet,1552918
+2026-09-16,Botswana,Uganda,Uganda,Kigali City,Cricsheet,1552920
+2026-09-16,Malaysia,United Arab Emirates,United Arab Emirates,Kuala Lumpur,Cricsheet,1552896
+2026-09-16,Rwanda,Sierra Leone,Rwanda,Kigali City,Cricsheet,1552921
+2026-09-17,Afghanistan,India,India,Delhi,https://www.cricbuzz.com/cricket-series/12973/afghanistan-vs-india-t20i-series-2026/matches,Cricbuzz-local-12973-2026-09-17
+2026-09-17,Botswana,Kenya,Kenya,Kigali City,Cricsheet,1552923
+2026-09-17,England,Sri Lanka,England,Cardiff,Cricsheet,1496586
+2026-09-17,Malaysia,United Arab Emirates,United Arab Emirates,Kuala Lumpur,Cricsheet,1552897
+2026-09-17,Rwanda,Uganda,Uganda,Kigali City,Cricsheet,1552922
+2026-09-18,Botswana,Sierra Leone,Botswana,Kigali City,Cricsheet,1552925
+2026-09-18,Kenya,Uganda,Uganda,Kigali City,Cricsheet,1552924
+2026-09-19,England,Sri Lanka,England,Manchester,Cricsheet,1496587
+2026-09-19,Hong Kong,Japan,Hong Kong,Sano,Cricsheet,1552306
+2026-09-19,Kenya,Uganda,Kenya,Kigali City,Cricsheet,1552926
+2026-09-21,Ghana,Nigeria,Nigeria,Lagos,Cricsheet,1554583
+2026-09-22,Ghana,Sierra Leone,Sierra Leone,Lagos,Cricsheet,1554585
+2026-09-22,India,Japan,India,Sano,Cricsheet,1552859
+2026-09-23,Bermuda,Cayman Islands,Bermuda,George Town,Cricsheet,1552797
+2026-09-23,Bermuda,Cayman Islands,Cayman Islands,George Town,Cricsheet,1555386
+2026-09-24,Afghanistan,Japan,Afghanistan,Nisshin,https://www.cricbuzz.com/cricket-series/12563/asian-games-in-japan-2026/matches,Cricbuzz-local-12563-2026-09-24
+2026-09-24,Bahamas,Cayman Islands,Cayman Islands,George Town,Cricsheet,1552795
+2026-09-24,Hong Kong,Malaysia,Malaysia,Nisshin,Cricsheet,1552767
+2026-09-25,Afghanistan,Nepal,Nepal,Nisshin,https://www.cricbuzz.com/cricket-series/12563/asian-games-in-japan-2026/matches,Cricbuzz-local-12563-2026-09-25
+2026-09-25,Ghana,Sierra Leone,Sierra Leone,Lagos,Cricsheet,1554589
+2026-09-25,Hong Kong,Oman,Hong Kong,Nisshin,Cricsheet,1552768
+2026-09-26,Bahamas,Bermuda,Bermuda,George Town,Cricsheet,1552800
+2026-09-26,Ghana,Nigeria,Nigeria,Lagos,Cricsheet,1554592
+2026-09-27,Bermuda,Cayman Islands,Bermuda,George Town,Cricsheet,1552801
+2026-09-27,Nigeria,Sierra Leone,Nigeria,Lagos,Cricsheet,1554594
+2026-10-01,Bangladesh,Pakistan,Pakistan,Nisshin,Cricsheet,1552776
+2026-10-01,India,Sri Lanka,India,Nisshin,Cricsheet,1552777
+2026-10-03,Bangladesh,Sri Lanka,Sri Lanka,Nisshin,Cricsheet,1552778
+2026-10-03,India,Pakistan,India,Nisshin,Cricsheet,1552779
+2026-10-03,Indonesia,South Korea,South Korea,Incheon,Cricsheet,1555135
+2026-10-04,Indonesia,South Korea,South Korea,Incheon,Cricsheet,1555136
+2026-10-05,Bahrain,Thailand,Bahrain,Bangi,Cricsheet,1554534
+2026-10-05,Bhutan,Myanmar,Bhutan,Kuala Lumpur,Cricsheet,1554533
+2026-10-05,Indonesia,South Korea,South Korea,Incheon,Cricsheet,1555137
+2026-10-05,Indonesia,South Korea,South Korea,Incheon,Cricsheet,1555138
+2026-10-05,Kuwait,Qatar,Kuwait,Kuala Lumpur,Cricsheet,1554535
+2026-10-06,Bahrain,Bhutan,Bahrain,Kuala Lumpur,Cricsheet,1554537
+2026-10-06,India,West Indies,India,Lucknow,Cricsheet,1529230
+2026-10-06,Kuwait,Mongolia,Kuwait,Bangi,Cricsheet,1554538
+2026-10-06,Qatar,Thailand,Qatar,Kuala Lumpur,Cricsheet,1554536
+2026-10-08,Bahrain,Myanmar,Bahrain,Kuala Lumpur,Cricsheet,1554541
+2026-10-08,Bhutan,Mongolia,Bhutan,Bangi,Cricsheet,1554540
+2026-10-08,China,Maldives,Maldives,Kuala Lumpur,Cricsheet,1554568
+2026-10-08,Hong Kong,Malaysia,Hong Kong,Kuala Lumpur,Cricsheet,1554570
+2026-10-08,Kuwait,Thailand,Kuwait,Kuala Lumpur,Cricsheet,1554539
+2026-10-08,Saudi Arabia,Singapore,Saudi Arabia,Bangi,Cricsheet,1554569
+2026-10-09,Bahrain,Kuwait,Bahrain,Bangi,Cricsheet,1554543
+2026-10-09,China,Hong Kong,Hong Kong,Bangi,Cricsheet,1554572
+2026-10-09,India,West Indies,West Indies,Ranchi,Cricsheet,1529231
+2026-10-09,Malaysia,Saudi Arabia,Saudi Arabia,Kuala Lumpur,Cricsheet,1554571
+2026-10-09,Maldives,Singapore,Singapore,Kuala Lumpur,Cricsheet,1554573
+2026-10-09,Mongolia,Thailand,Thailand,Kuala Lumpur,Cricsheet,1554542
+2026-10-09,Myanmar,Qatar,Qatar,Kuala Lumpur,Cricsheet,1554544
+2026-10-09,Pakistan,Sri Lanka,Pakistan,Rawalpindi,Cricsheet,1550708
+2026-10-11,Bahrain,Mongolia,Bahrain,Kuala Lumpur,Cricsheet,1554547
+2026-10-11,Bhutan,Qatar,Qatar,Bangi,Cricsheet,1554546
+2026-10-11,China,Singapore,Singapore,Kuala Lumpur,Cricsheet,1554576
+2026-10-11,Hong Kong,Saudi Arabia,Saudi Arabia,Kuala Lumpur,Cricsheet,1554574
+2026-10-11,India,West Indies,India,Indore,Cricsheet,1529232
+2026-10-11,Kuwait,Myanmar,Kuwait,Kuala Lumpur,Cricsheet,1554545
+2026-10-11,Malaysia,Maldives,Malaysia,Bangi,Cricsheet,1554575
+2026-10-11,Pakistan,Sri Lanka,Pakistan,Rawalpindi,Cricsheet,1550709
+2026-10-12,Bhutan,Kuwait,Kuwait,Kuala Lumpur,Cricsheet,1554550
+2026-10-12,China,Saudi Arabia,Saudi Arabia,Kuala Lumpur,Cricsheet,1554579
+2026-10-12,Malaysia,Singapore,Malaysia,Kuala Lumpur,Cricsheet,1554577
+2026-10-12,Myanmar,Thailand,Thailand,Bangi,Cricsheet,1554549
+2026-10-13,Pakistan,Sri Lanka,Sri Lanka,Rawalpindi,Cricsheet,1550710
+2026-10-14,Bahrain,Qatar,Qatar,Kuala Lumpur,Cricsheet,1554552
+2026-10-14,Bhutan,Thailand,Thailand,Kuala Lumpur,Cricsheet,1554553
+2026-10-14,China,Malaysia,Malaysia,Kuala Lumpur,Cricsheet,1554580
+2026-10-14,Hong Kong,Singapore,Hong Kong,Kuala Lumpur,Cricsheet,1554581
+2026-10-14,India,West Indies,West Indies,Hyderabad,Cricsheet,1529233
+2026-10-14,Maldives,Saudi Arabia,Saudi Arabia,Bangi,Cricsheet,1554582
+2026-10-14,Mongolia,Myanmar,Myanmar,Bangi,Cricsheet,1554551
+2026-10-20,Gambia,Nigeria,Nigeria,Abuja,Cricsheet,1557522
+2026-10-20,Lesotho,Mozambique,Lesotho,Abuja,Cricsheet,1557521
+2026-10-20,Uganda,Zambia,Uganda,Abuja,Cricsheet,1557520
+2026-10-21,Gambia,Mozambique,Mozambique,Abuja,Cricsheet,1557523
+2026-10-21,Lesotho,Uganda,Uganda,Abuja,Cricsheet,1557524
+2026-10-21,Nigeria,Zambia,Nigeria,Abuja,Cricsheet,1557525
+2026-10-22,India,New Zealand,India,Christchurch,Cricsheet,1539432
+2026-10-23,Gambia,Uganda,Uganda,Abuja,Cricsheet,1557528
+2026-10-23,Lesotho,Zambia,Zambia,Abuja,Cricsheet,1557527
+2026-10-23,Mozambique,Nigeria,Nigeria,Abuja,Cricsheet,1557526
+2026-10-24,Gambia,Zambia,Zambia,Abuja,Cricsheet,1557530
+2026-10-24,India,New Zealand,India,Christchurch,Cricsheet,1539433
+2026-10-24,Lesotho,Nigeria,Nigeria,Abuja,Cricsheet,1557531
+2026-10-24,Mozambique,Uganda,Uganda,Abuja,Cricsheet,1557529
+2026-10-25,Gambia,Lesotho,Gambia,Abuja,Cricsheet,1557532
+2026-10-25,Mozambique,Zambia,Mozambique,Abuja,Cricsheet,1557533
+2026-10-25,Nigeria,Uganda,Nigeria,Abuja,Cricsheet,1557534
+2026-10-27,Afghanistan,Zimbabwe,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/13201/thu-29-oct-2026/matches,Cricbuzz-local-13201-2026-10-27
+2026-10-27,India,New Zealand,India,Wellington,Cricsheet,1539434
+2026-10-29,Afghanistan,Zimbabwe,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/13201/thu-29-oct-2026/matches,Cricbuzz-local-13201-2026-10-29
+2026-10-30,India,New Zealand,New Zealand,Auckland,Cricsheet,1539435
+2026-11-01,Afghanistan,Zimbabwe,Afghanistan,Sharjah,https://www.cricbuzz.com/cricket-series/13201/thu-29-oct-2026/matches,Cricbuzz-local-13201-2026-11-01
+2026-11-01,India,New Zealand,New Zealand,Hamilton,Cricsheet,1539436
+2026-11-15,Costa Rica,Falkland Islands,Falkland Islands,Stanley,Cricsheet,1562227
+2026-11-15,Costa Rica,Falkland Islands,Falkland Islands,Stanley,Cricsheet,1562228
+2026-11-16,Costa Rica,Falkland Islands,Falkland Islands,Stanley,Cricsheet,1562229
+2026-11-17,Costa Rica,Falkland Islands,Falkland Islands,Stanley,Cricsheet,1562231
+2026-11-18,Costa Rica,Falkland Islands,Costa Rica,Stanley,Cricsheet,1562233
+2026-11-18,Costa Rica,Falkland Islands,Falkland Islands,Stanley,Cricsheet,1562234
+2026-11-21,Australia,England,Australia,Melbourne,Cricsheet,1528706
+2026-11-24,Australia,England,England,Carrara,Cricsheet,1528707
+2026-11-27,Australia,England,England,Brisbane,Cricsheet,1528708
+2026-11-29,Australia,England,England,Sydney,Cricsheet,1528709
+2026-12-02,Australia,England,Australia,Canberra,Cricsheet,1528710
+2026-12-04,Maldives,Thailand,Thailand,Gelephu,Cricsheet,1565442
+2026-12-05,Bahrain,Bhutan,Bahrain,Gelephu,Cricsheet,1565443
+2026-12-07,Bahrain,Maldives,Bahrain,Gelephu,Cricsheet,1565445
+2026-12-07,Bhutan,Thailand,Thailand,Gelephu,Cricsheet,1565446
+2026-12-08,Bhutan,Maldives,Bhutan,Gelephu,Cricsheet,1565448
+2026-12-09,Bahrain,Thailand,Bahrain,Gelephu,Cricsheet,1565449
+2026-12-09,Singapore,Uzbekistan,Singapore,Singapore,Cricsheet,1564828
+2026-12-10,Bangladesh,South Africa,South Africa,Kimberley,Cricsheet,1525667
+2026-12-10,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1565669
+2026-12-11,Bhutan,Thailand,Bhutan,Gelephu,Cricsheet,1565452
+2026-12-11,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1565670
+2026-12-11,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1565671
+2026-12-12,Gambia,Mali,Gambia,Serrekunda,Cricsheet,1563762
+2026-12-13,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1565672
+2026-12-13,Gambia,Mali,Mali,Serrekunda,Cricsheet,1563763
+2026-12-13,Maldives,Thailand,Maldives,Gelephu,Cricsheet,1565454
+2026-12-14,Cambodia,Indonesia,Indonesia,Bali,Cricsheet,1565673
+2026-12-15,Bahrain,Bhutan,Bahrain,Gelephu,Cricsheet,1565662
+2026-12-15,Bhutan,Maldives,Maldives,Gelephu,Cricsheet,1565661
+2026-12-15,Gambia,Mali,Mali,Serrekunda,Cricsheet,1563764
+2026-12-16,Bahrain,Bhutan,Bahrain,Gelephu,Cricsheet,1565664
+2026-12-16,Bahrain,Maldives,Bahrain,Gelephu,Cricsheet,1565663
+2026-12-16,Gambia,Mali,Gambia,Serrekunda,Cricsheet,1563765
+2026-12-17,Gambia,Mali,Gambia,Serrekunda,Cricsheet,1563766
+2026-12-18,Bahrain,Maldives,Bahrain,Gelephu,Cricsheet,1565666
+2026-12-18,Bhutan,Maldives,Bhutan,Gelephu,Cricsheet,1565665
+2026-12-18,Philippines,Thailand,Thailand,Bangkok,Cricsheet,1566845
+2026-12-18,Singapore,Thailand,Singapore,Bangkok,Cricsheet,1566844
+2026-12-19,Bahrain,Bhutan,Bahrain,Gelephu,Cricsheet,1565668
+2026-12-19,Bhutan,Maldives,Bhutan,Gelephu,Cricsheet,1565667
+2026-12-19,Philippines,Singapore,Singapore,Bangkok,Cricsheet,1566846
+2026-12-19,Singapore,Thailand,Thailand,Bangkok,Cricsheet,1566847
+2026-12-20,Philippines,Singapore,Philippines,Bangkok,Cricsheet,1566849
+2026-12-20,Philippines,Thailand,Philippines,Bangkok,Cricsheet,1566848
+2026-12-21,Philippines,Thailand,Thailand,Bangkok,Cricsheet,1566850
+2026-12-22,India,Sri Lanka,India,Rajkot,https://www.bcci.tv/matches/18d813c0-a7e3-42dd-a3a2-382251cc41ee/india-vs-sri-lanka/scorecard,BCCI-237265
+2026-12-24,India,Sri Lanka,India,Cuttack,https://www.bcci.tv/matches/0a730b9a-7b9e-4b07-a4d8-8a1986606856/india-vs-sri-lanka/scorecard,BCCI-237266

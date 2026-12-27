@@ -1,0 +1,41 @@
+/* The Cricket Decoded dashboard */
+.stApp { background: #f3f6fc; }
+[data-testid="stHeader"] { background: rgba(243,246,252,.92); }
+[data-testid="stSidebar"] { background: #102039; color: #f1f5ff; }
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3, [data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:#f1f5ff; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color:#c2d0e6; }
+[data-testid="stSidebar"] [data-baseweb="select"] > div { background:#fff; color:#13243c; border:1px solid #b6c7e1; border-radius:9px; }
+[data-testid="stSidebar"] [data-baseweb="select"] span { color:#13243c; }
+.block-container { max-width: 1320px; padding-top: 2.25rem; padding-bottom: 3rem; }
+.hero { padding: 26px 30px 27px; border-radius: 19px; color: #fff; background: linear-gradient(120deg,#101f3b 0%,#173a72 65%,#264eb2 100%); box-shadow:0 10px 26px rgba(16,31,59,.14); }
+.hero .brand { font-size: 12px; font-weight: 750; color:#b9d7ff; text-transform:uppercase; letter-spacing:.12em; }
+.hero h1 { margin: 10px 0 6px; padding:0; color:white; font-weight:800; font-size:clamp(26px,4.1vw,43px); line-height:1.13; }
+.hero p { color:#dbe7ff; margin:0; font-size:14px; }
+.score-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:4px; }
+.score-team { min-width:0; border-radius:16px; padding:20px 22px; box-shadow:0 5px 16px rgba(16,31,59,.07); border:1px solid #dbe5f4; background:white; }
+.score-team.a { border-top:5px solid #245dd8; }
+.score-team.b { border-top:5px solid #b7780c; }
+.score-team .team { color:#13243c; font-weight:750; font-size:18px; overflow-wrap:anywhere; }
+.score-team .p { font-weight:850; font-variant-numeric:tabular-nums; font-size:clamp(33px,5.4vw,52px); line-height:1.2; margin:8px 0 2px; letter-spacing:-.045em; }
+.score-team.a .p {color:#245dd8;} .score-team.b .p {color:#9b6200;}
+.score-team .sub { color:#526583; font-size:13px; }
+.probbar { display:flex; width:100%; height:14px; border-radius:10px; overflow:hidden; background:#e0e7f3; margin:16px 0 8px; }
+.probbar .first { background:#245dd8; } .probbar .second { background:#d79a28; }
+.bar-label { display:flex; justify-content:space-between; gap:12px; color:#465a78; font-size:12px; font-weight:650; }
+[data-testid="stMetric"] { background:white; border:1px solid #dce5f2; border-radius:13px; padding:15px 16px; box-shadow:0 3px 10px #142b5d09; min-height:104px; }
+[data-testid="stMetricLabel"] p { color:#506583; font-size:13px; font-weight:650; }
+[data-testid="stMetricValue"] { color:#13243c; font-weight:750; font-variant-numeric:tabular-nums; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-radius:15px; border-color:#dce5f2; background:#fff; }
+[data-testid="stTabs"] [role="tablist"] { gap:5px; border-bottom:1px solid #cfdaec; }
+[data-testid="stTabs"] button[role="tab"] { font-weight:650; padding:8px 12px; min-height:43px; white-space:normal; }
+[data-testid="stTabs"] button[aria-selected="true"] { color:#245dd8; background:#e7efff; border-radius:8px 8px 0 0; }
+[data-testid="stPlotlyChart"] { background:#fff; border-radius:12px; border:1px solid #dce5f2; padding:5px; }
+[data-testid="stDataFrame"] { border-radius:12px; overflow:hidden; border:1px solid #dce5f2; }
+.form-strip { display:flex; gap:6px; flex-wrap:wrap; margin: 4px 0 10px; }
+.form-pill { min-width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:7px; font-size:13px; font-weight:750; }
+.form-win { color:#126343; background:#d9f5e8; border:1px solid #a8ddc4; }
+.form-loss { color:#a12639; background:#ffe5e9; border:1px solid #f7bec9; }
+.section-note { color:#506583; font-size:13px; line-height:1.5; }
+@media(max-width:650px) { .hero {padding:20px;} .score-grid {gap:8px;} .score-team {padding:13px 10px;} .score-team .team {font-size:15px;} .block-container{padding-top:1.3rem;} }
